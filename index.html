@@ -275,6 +275,52 @@
   }
   @media (max-height:700px){.hero{height:300px}.plate{top:76px;width:160px;height:170px;margin-left:-80px}.halo{top:80px}.who .mw{width:80px;height:100px}.wart{height:130px}.wart .m{font-size:6rem}}
   @media (display-mode:standalone){main{padding-top:calc(20px + env(safe-area-inset-top))}}
+
+  /* ===== 화면 크기에 맞춰 유기적으로: 폰 → 태블릿 → 데스크톱 ===== */
+  :focus-visible{outline:3px solid var(--acc1);outline-offset:3px}
+  @media (min-width:640px){
+    main{max-width:700px}
+    .tiles{grid-template-columns:repeat(4,1fr)}
+    .hl{font-size:2.9rem}
+  }
+  @media (min-width:960px){
+    main{max-width:1180px;padding:calc(18px + env(safe-area-inset-top)) 44px 56px}
+    .top{height:60px}.brand{font-size:1.2rem}.chip{font-size:1rem;padding:9px 16px}
+    #s-home.on,#s-pick.on,#s-res.on{display:grid;column-gap:48px;align-items:start}
+    .dock{position:static;padding:0;margin-top:18px;justify-content:flex-start;pointer-events:auto;grid-area:dock}
+    .dock>*{max-width:none}.dock .big{max-width:420px}.dock .sq{flex:0 0 62px;max-width:62px}
+    .dock .big:disabled{opacity:.7}
+    /* 홈: 왼쪽 정보 · 오른쪽 큰 모찌 */
+    #s-home.on{grid-template-columns:minmax(380px,1fr) minmax(0,1.1fr);grid-template-areas:"hl hero" "bento hero" "dock hero";grid-template-rows:auto auto 1fr}
+    .hl{grid-area:hl;font-size:4rem;margin:44px 0 6px}
+    .bento{grid-area:bento;margin-top:18px}
+    .hero{grid-area:hero;height:474px;margin:0;align-self:center}
+    .halo{top:132px;width:320px;height:320px;margin-left:-160px}
+    .plate{top:128px;width:262px;height:274px;margin-left:-131px}
+    .heroPop{top:104px;font-size:4.2rem}
+    .say{font-size:1.1rem;padding:12px 22px}
+    /* 취향 선택: 왼쪽 모찌·선택 트레이 · 오른쪽 큰 타일 */
+    #s-pick.on{grid-template-columns:400px minmax(0,1fr);grid-template-areas:"steps steps" "who seg" "tray tiles" "dock tiles";grid-template-rows:auto auto auto 1fr}
+    .steps{grid-area:steps;margin-top:10px}
+    .who{grid-area:who;margin-top:20px}.who .mw{width:120px;height:150px}.bubble{font-size:1.15rem}
+    .seg{grid-area:seg;margin-top:20px;align-self:center}
+    .tray{grid-area:tray}
+    .tiles{grid-area:tiles;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+    .tile{padding:20px 6px 16px;font-size:1.05rem}.tile .e{width:64px;height:64px;font-size:2.4rem}
+    @media (hover:hover){.tile:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(20,30,60,.16)}.tile.like:hover{transform:translateY(-6px)}}
+    /* 결과: 왼쪽 3D 카드 · 오른쪽 추천 이유 */
+    #s-res.on{grid-template-columns:minmax(0,1.2fr) minmax(340px,.9fr);grid-template-areas:"rhead why" "stage why" "nav why" "dock why";grid-template-rows:auto auto auto 1fr}
+    .rhead{grid-area:rhead;margin-top:22px}.rhead h2{font-size:2.1rem}
+    .stage{grid-area:stage;margin:8px 0 0;height:480px}
+    .card{width:254px;height:380px;margin-left:-127px;top:32px}
+    .art{height:176px;margin-top:58px}.art .main{font-size:7.4rem}.name{font-size:2.2rem}.rk{font-size:3rem}.ring{width:62px;height:62px}
+    .nav{grid-area:nav}
+    .why{grid-area:why;position:sticky;top:20px;margin-top:22px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+    .why::-webkit-scrollbar{display:none}
+    .msheet{width:min(100%,420px)}
+    .toast{bottom:40px}
+  }
+  @media (min-width:1400px){main{max-width:1260px}.hl{font-size:4.4rem}.hero{height:500px}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -637,7 +683,7 @@ const oitems = [...orbit.children]; let oang = 0, ovel = .008;
 function orbitLoop() {
   if ($('#s-home').classList.contains('on')) {
     ovel += (.008 - ovel) * .03; oang += ovel;
-    const rx = Math.min(128, hero.clientWidth * .36), ry = 13, cy = 34; // 머리 위쪽 띠에서만 돌아서 문구를 가리지 않아요
+    const big = hero.clientHeight > 400, rx = Math.min(big ? 200 : 128, hero.clientWidth * .36), ry = big ? 17 : 13, cy = big ? 52 : 34; // 머리 위쪽 띠에서만 돌아서 문구를 가리지 않아요
     oitems.forEach((el, i) => {
       const a = oang + i * 6.2832 / oitems.length, s = Math.sin(a);
       el.style.transform = `translate(${Math.cos(a) * rx}px,${cy + s * ry}px) scale(${.78 + .3 * (s + 1) / 2})`;
@@ -777,10 +823,10 @@ function renderStage() {
   $('#pos').innerHTML = R.map(() => '<i></i>').join('');
 }
 function place() {
-  const n = R.length;
+  const n = R.length, SP = stage.clientWidth > 560 ? 180 : 150;
   document.querySelectorAll('.card').forEach((el, i) => {
     const d = ((i - cur + 2 + n * 10) % n) - 2, a = Math.abs(d);
-    el.style.transform = `translateX(${d * 150}px) translateZ(${-a * 140}px) rotateY(${-d * 36}deg) scale(${1 - a * .04})`;
+    el.style.transform = `translateX(${d * SP}px) translateZ(${-a * 140}px) rotateY(${-d * 36}deg) scale(${1 - a * .04})`;
     el.style.zIndex = 10 - a; el.style.opacity = a > 1 ? .5 : 1;
     el.style.filter = a ? 'brightness(.88) saturate(.85)' : 'none';
     el.classList.toggle('active', d === 0);
@@ -954,6 +1000,8 @@ function enableTilt() {
   else on();
 }
 $('#start').addEventListener('click', enableTilt);
+['#n0', '#n1'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('#start').click(); }));
+addEventListener('resize', () => place && R.length && place());
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 startWeather(); checkRecv();
