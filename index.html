@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#efe9ff">
+<meta name="theme-color" content="#7cc8ff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,91 +16,133 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
-  /* 톤앤매너: 파스텔 메쉬 그라데이션 + 리퀴드 글래스 + 말랑 젤리 + 마스코트 */
-  :root{--ink:#2a2350;--sub:#6e6890;--coral:#ff6f8a;--coral2:#ff9a6b;--butter:#ffe27a;--lav:#b9a6ff;--mint:#7be0b8;--sky:#8cc8ff;--pink:#ff9bb8;
-    --glass:rgba(255,255,255,.58);--edge:rgba(255,255,255,.85);--soft:0 12px 32px rgba(90,70,170,.16);
-    --b1:#ffd6e7;--b2:#d9ccff;--b3:#ffeeb0;--base:#f6f1ff}
-  body[data-kind=cold]{--b1:#bfe0ff;--b2:#d9ccff;--b3:#d5f3ff;--base:#eef5ff}
-  body[data-kind=cool]{--b1:#cdf2d3;--b2:#fff0b8;--b3:#e0d6ff;--base:#f3faee}
-  body[data-kind=mild]{--b1:#ffd6e7;--b2:#d9ccff;--b3:#ffeeb0;--base:#f6f1ff}
-  body[data-kind=hot]{--b1:#ffd0a8;--b2:#ffe6a0;--b3:#ffc2d6;--base:#fff4e6}
-  body[data-rain=true]{--b1:#c3d3ea;--b2:#d7d3f0;--b3:#bfe0f2;--base:#eaeef6}
+  /* 톤앤매너: 오늘의 날씨가 곧 배경이 되는 '포근한 동화 풍경' + 말랑한 점토 카드 + 고양이 셰프 밥냥이 */
+  :root{--brown:#4a3528;--sub:#8a7566;--cream:#fffaf0;--paper:#fff4e0;--orange:#ff8a3d;--orange2:#ffb56e;--green:#8fd37a;--sky:#8cc8ff;--pink:#ff9bb0;--butter:#ffe27a;--lav:#c9b6ff;
+    --clay:0 8px 0 rgba(120,80,40,.2),0 18px 28px rgba(60,40,20,.2),inset 0 4px 0 #fff;
+    --g1:#9ad66f;--g2:#7cc255;--cc:#fff}
+  body[data-wx=cloud]{--g1:#8cc77a;--g2:#72b166}
+  body[data-wx=rain]{--g1:#6f9a7c;--g2:#5a8668;--cc:#aab6c4}
+  body[data-wx=snow]{--g1:#ffffff;--g2:#e3eef8;--cc:#f4f8fc}
+  body[data-wx=night]{--g1:#38437f;--g2:#2c3566}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-synthesis:none}
   html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
   html,body{margin:0}
-  body{min-height:100vh;min-height:100dvh;font-family:"Jua","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);overflow-x:hidden;background:var(--base);
-    -webkit-touch-callout:none;touch-action:manipulation;transition:background .8s}
+  body{min-height:100vh;min-height:100dvh;font-family:"Jua","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--brown);overflow-x:hidden;background:#7cc8ff;
+    -webkit-touch-callout:none;touch-action:manipulation}
   input{-webkit-user-select:text;user-select:text}
-  .blobs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-  .blobs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.9;transition:background-color .9s}
-  .blobs i:nth-child(1){width:70vmax;height:70vmax;left:-20vmax;top:-18vmax;background:var(--b1);animation:drift 18s ease-in-out infinite}
-  .blobs i:nth-child(2){width:60vmax;height:60vmax;right:-22vmax;top:25vh;background:var(--b2);animation:drift 22s ease-in-out infinite reverse}
-  .blobs i:nth-child(3){width:55vmax;height:55vmax;left:5vmax;bottom:-25vmax;background:var(--b3);animation:drift 26s ease-in-out infinite}
-  @keyframes drift{50%{transform:translate(8vmax,-6vmax) scale(1.12)}}
+
+  /* ---- 날씨 풍경 ---- */
+  .sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .L{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
+  .L.sun{background:linear-gradient(#6cc3ff,#bfe7ff 62%,#fff1cf)}
+  .L.hot{background:linear-gradient(#ffa95c,#ffd39a 55%,#fff0c8)}
+  .L.cloud{background:linear-gradient(#92b9db,#d7e5f1 70%,#eef3f7)}
+  .L.rain{background:linear-gradient(#566e89,#8ea3b8 60%,#bccad8)}
+  .L.snow{background:linear-gradient(#aecbe9,#e4f0fa 60%,#fbfdff)}
+  .L.night{background:linear-gradient(#1b1e52,#43428c 65%,#7a6bb3)}
+  body[data-wx=sun] .L.sun,body[data-wx=cloud] .L.cloud,body[data-wx=rain] .L.rain,body[data-wx=snow] .L.snow,body[data-wx=night] .L.night{opacity:1}
+  body[data-wx=sun][data-hot=true] .L.hot{opacity:1}
+  .sunball{position:absolute;right:8vw;top:5vh;width:104px;height:104px;opacity:0;transition:opacity 1s}
+  .sunball::before{content:"";position:absolute;inset:-70px;border-radius:50%;background:repeating-conic-gradient(rgba(255,238,140,.6) 0 7deg,transparent 7deg 22deg);
+    -webkit-mask:radial-gradient(circle,transparent 28%,#000 32%,transparent 70%);mask:radial-gradient(circle,transparent 28%,#000 32%,transparent 70%);animation:spin 50s linear infinite}
+  .sunball::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbc4,#ffd83f 60%,#ffb62a);box-shadow:0 0 70px 24px rgba(255,225,110,.65)}
+  body[data-wx=sun] .sunball{opacity:1}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .moon{position:absolute;right:9vw;top:6vh;width:66px;height:66px;border-radius:50%;box-shadow:inset -17px -4px 0 0 #fff1b0;filter:drop-shadow(0 0 18px rgba(255,240,170,.8));opacity:0;transition:opacity 1s;transform:rotate(-20deg)}
+  body[data-wx=night] .moon{opacity:1}
+  .stars{position:absolute;inset:0 0 30% 0;opacity:0;transition:opacity 1s;animation:twinkle 3s ease-in-out infinite;
+    background:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(2px 2px at 28% 8%,#fff,transparent),radial-gradient(3px 3px at 46% 22%,#ffe9a8,transparent),radial-gradient(2px 2px at 62% 10%,#fff,transparent),
+    radial-gradient(2px 2px at 78% 28%,#fff,transparent),radial-gradient(3px 3px at 90% 14%,#ffe9a8,transparent),radial-gradient(2px 2px at 20% 36%,#fff,transparent),radial-gradient(2px 2px at 54% 40%,#fff,transparent),radial-gradient(2px 2px at 8% 48%,#fff,transparent)}
+  body[data-wx=night] .stars{opacity:1}
+  @keyframes twinkle{50%{opacity:.45}}
+  .cl{position:absolute;left:0;width:150px;height:44px;border-radius:44px;background:var(--cc);opacity:0;transition:opacity 1s,background 1s;animation:cloud linear infinite;box-shadow:0 10px 0 rgba(0,0,0,.04)}
+  .cl::before,.cl::after{content:"";position:absolute;background:inherit;border-radius:50%}
+  .cl::before{width:66px;height:66px;left:24px;top:-32px}.cl::after{width:52px;height:52px;right:26px;top:-22px}
+  .cl.c1{top:7vh;animation-duration:70s}.cl.c2{top:19vh;animation-duration:95s;animation-delay:-40s;transform:scale(.8)}.cl.c3{top:30vh;animation-duration:120s;animation-delay:-80s;transform:scale(.65)}
+  @keyframes cloud{from{margin-left:-220px}to{margin-left:110vw}}
+  body[data-wx=cloud] .cl,body[data-wx=rain] .cl,body[data-wx=snow] .cl{opacity:.95}
+  body[data-wx=sun] .cl.c3{opacity:.9}
+  body[data-wx=rain] .cl{filter:brightness(.92)}
+  .hill{position:absolute;left:-10%;width:75%;bottom:-6vh;height:20vh;border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--g1);transition:background 1s}
+  .hill.b{left:auto;right:-15%;width:80%;bottom:-9vh;height:17vh;background:var(--g2)}
   #bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
   main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) calc(124px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
-  h1{font-size:2rem;text-align:center;margin:2px 0 0;font-weight:400;letter-spacing:-.5px;line-height:1.2}
-  h1 b{font-weight:400;background:linear-gradient(135deg,var(--coral),var(--coral2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .tag{text-align:center;font-size:1rem;color:var(--sub);margin:4px 0 0}
+  h1{font-size:2.1rem;text-align:center;margin:2px 0 0;font-weight:400;color:#fff;-webkit-text-stroke:7px var(--brown);paint-order:stroke fill;letter-spacing:-.5px;line-height:1.2;text-shadow:0 4px 0 rgba(74,53,40,.35)}
+  h1 b{font-weight:400;color:var(--butter)}
+  .tag{text-align:center;margin:8px 0 0}
+  .tag span{display:inline-block;background:var(--cream);border-radius:999px;padding:5px 14px;font-size:.98rem;color:var(--sub);box-shadow:0 4px 0 rgba(120,80,40,.18)}
   .screen{display:none}
   .screen.on{display:block;animation:in .55s cubic-bezier(.2,1.3,.4,1)}
   @keyframes in{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
 
-  .glass{background:var(--glass);border:1.5px solid var(--edge);border-radius:28px;box-shadow:var(--soft),inset 0 2px 0 rgba(255,255,255,.7);
-    -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);padding:16px;margin-top:14px}
+  .glass{position:relative;background:var(--cream);border-radius:30px;box-shadow:var(--clay);padding:16px;margin-top:16px}
+  /* 눈 오는 날엔 카드 위에 눈이 쌓여요 */
+  body[data-wx=snow] .glass::before{content:"";position:absolute;left:12%;right:12%;top:-11px;height:20px;border-radius:14px 14px 10px 10px;background:#fff;box-shadow:0 3px 0 #dbe9f5,-26px 5px 0 -3px #fff,30px 4px 0 -2px #fff;pointer-events:none}
+  body[data-wx=rain] .glass::after{content:"💧";position:absolute;right:20px;bottom:-16px;font-size:1.2rem;animation:drip 2.4s ease-in infinite;pointer-events:none}
+  @keyframes drip{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(26px);opacity:0}}
 
-  /* ---- 마스코트 ---- */
+  /* ---- 마스코트 밥냥이 ---- */
   .mascot{width:100%;height:100%;overflow:visible;display:block}
   .mascot .body{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
-  @keyframes breathe{50%{transform:scale(1.04,.96)}}
+  @keyframes breathe{50%{transform:scale(1.03,.97)}}
+  .mascot .tail{transform-box:fill-box;transform-origin:0% 100%;animation:wag 2.4s ease-in-out infinite}
+  @keyframes wag{50%{transform:rotate(14deg)}}
   .mascot .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
   @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-  .mascot .m-happy,.mascot .m-wow,.mascot .m-sad{display:none}
+  .mascot .e-h,.mascot .m-happy,.mascot .m-wow,.mascot .m-sad,.mascot .tear{display:none}
+  .mascot[data-mood=happy] .e-n{display:none}.mascot[data-mood=happy] .e-h{display:block}
   .mascot[data-mood=happy] .m-idle,.mascot[data-mood=wow] .m-idle,.mascot[data-mood=sad] .m-idle{display:none}
-  .mascot[data-mood=happy] .m-happy,.mascot[data-mood=wow] .m-wow,.mascot[data-mood=sad] .m-sad{display:block}
-  .mascot[data-mood=happy] .eye{animation:none;transform:scaleY(.3)}
-  .mascot[data-mood=sad] .eye{animation:none;transform:scaleY(.8)}
+  .mascot[data-mood=happy] .m-happy,.mascot[data-mood=wow] .m-wow,.mascot[data-mood=sad] .m-sad,.mascot[data-mood=sad] .tear{display:block}
+  .mascot[data-mood=wow] .e-n{transform:scale(1.18);transform-box:fill-box;transform-origin:center}
+  .mascot .acc{display:none}
+  body[data-wx=rain] .mascot .a-rain,body[data-wx=snow] .mascot .a-snow,body[data-wx=snow] .mascot .a-scarf,body[data-cold=true] .mascot .a-scarf,
+  body[data-wx=sun] .mascot .a-sun,body[data-wx=night] .mascot .a-night,body[data-hot=true] .mascot .a-hot{display:block}
+  body[data-wx=rain] .mascot .hat,body[data-wx=night] .mascot .hat{display:none}
+  .mascot .a-hot{animation:sweat 1.6s ease-in infinite}
+  @keyframes sweat{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+  .mascot .a-night .zz{animation:bob 2s ease-in-out infinite}
   .jump{animation:jump .6s cubic-bezier(.3,1.5,.5,1)}
   @keyframes jump{0%{transform:scale(1,1)}20%{transform:scale(1.2,.8)}50%{transform:translateY(-26px) scale(.92,1.1)}80%{transform:scale(1.1,.9)}100%{transform:none}}
 
   /* ---- 홈 ---- */
   .hero{position:relative;height:310px;perspective:900px;margin-top:2px}
-  .fl{position:absolute;font-size:2.3rem;cursor:pointer;transition:transform .25s ease-out;filter:drop-shadow(0 6px 8px rgba(90,70,170,.25))}
+  .fl{position:absolute;font-size:2.3rem;cursor:pointer;transition:transform .25s ease-out;filter:drop-shadow(0 6px 6px rgba(60,40,20,.25))}
   .fl span{display:block;animation:bob 3.4s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(-10px) rotate(9deg)}}
-  .plate{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-110px 0 0 -100px;transform-style:preserve-3d;transform:rotateX(var(--hx,0deg)) rotateY(var(--hy,0deg));transition:transform .12s;cursor:pointer}
-  .plate .disc{position:absolute;left:-14%;right:-14%;bottom:-8%;height:34%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fff,#f0e8ff);box-shadow:0 18px 30px rgba(90,70,170,.22),inset 0 -6px 0 rgba(185,166,255,.35);transform:translateZ(-20px)}
+  .plate{position:absolute;left:50%;top:50%;width:210px;height:210px;margin:-112px 0 0 -105px;transform-style:preserve-3d;transform:rotateX(var(--hx,0deg)) rotateY(var(--hy,0deg));transition:transform .12s;cursor:pointer}
+  .plate .disc{position:absolute;left:-12%;right:-12%;bottom:-10%;height:30%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fff,#f3e6d0);box-shadow:0 16px 24px rgba(60,40,20,.25),inset 0 -6px 0 rgba(200,150,90,.35);transform:translateZ(-20px)}
   .plate .mw{position:absolute;inset:0;transform:translateZ(50px)}
-  .heroPop{position:absolute;left:50%;top:-6px;font-size:3.4rem;transform:translate(-50%,0) scale(0);pointer-events:none;filter:drop-shadow(0 8px 6px rgba(90,70,170,.3));z-index:3}
+  .heroPop{position:absolute;left:50%;top:-6px;font-size:3.4rem;transform:translate(-50%,0) scale(0);pointer-events:none;filter:drop-shadow(0 8px 6px rgba(60,40,20,.3));z-index:3}
   .heroPop.go{animation:popup 1.3s cubic-bezier(.3,1.6,.5,1) forwards}
   @keyframes popup{0%{transform:translate(-50%,40px) scale(0) rotate(-20deg)}30%{transform:translate(-50%,-20px) scale(1.2) rotate(8deg)}80%{transform:translate(-50%,-26px) scale(1)}100%{transform:translate(-50%,-26px) scale(1)}}
-  .heroName{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);background:var(--glass);border:1.5px solid var(--edge);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:999px;padding:8px 18px;font-size:1.1rem;white-space:nowrap;box-shadow:var(--soft)}
+  .heroName{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:var(--cream);border-radius:20px;padding:9px 18px;font-size:1.08rem;text-align:center;width:max-content;max-width:94%;box-shadow:0 5px 0 rgba(120,80,40,.2),0 12px 20px rgba(60,40,20,.15)}
+  .heroName::before{content:"";position:absolute;left:50%;top:-9px;margin-left:-9px;border:9px solid transparent;border-bottom-color:var(--cream);border-top:0}
 
   .wx{display:flex;align-items:center;gap:14px}
   .wx .ico{font-size:3.2rem;animation:bob 3s ease-in-out infinite}
   .wx .t{font-size:2.1rem;line-height:1}
   .wx .l{font-size:.98rem;margin-top:4px;color:var(--sub)}
   .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .pill{border:0;background:rgba(255,255,255,.75);color:var(--ink);border-radius:999px;padding:0 14px;min-height:42px;font:inherit;font-size:.98rem;cursor:pointer;box-shadow:0 3px 0 rgba(120,100,200,.25);transition:transform .12s cubic-bezier(.3,1.8,.5,1),box-shadow .1s}
-  .pill:active{transform:translateY(3px) scale(.96);box-shadow:none}
-  .pill.on{background:linear-gradient(135deg,var(--mint),#a6f0d2);box-shadow:0 3px 0 #3fb68a}
+  .pill{border:0;background:var(--paper);color:var(--brown);border-radius:999px;padding:0 14px;min-height:42px;font:inherit;font-size:.98rem;cursor:pointer;box-shadow:0 4px 0 rgba(120,80,40,.2);transition:transform .12s cubic-bezier(.3,1.8,.5,1),box-shadow .1s}
+  .pill:active{transform:translateY(4px) scale(.96);box-shadow:none}
+  .pill.on{background:linear-gradient(#b5f0a0,var(--green));box-shadow:0 4px 0 #5ea84b}
   .names{display:flex;gap:12px}
   .names label{flex:1;font-size:1rem;color:var(--sub)}
-  .names input{width:100%;margin-top:6px;padding:13px;border-radius:18px;border:2px solid transparent;background:rgba(255,255,255,.85);color:var(--ink);font:inherit;font-size:1.2rem;text-align:center;outline:none;transition:.2s;box-shadow:inset 0 2px 6px rgba(90,70,170,.12)}
-  .names input:focus{border-color:var(--lav);background:#fff;transform:scale(1.03)}
+  .names input{width:100%;margin-top:6px;padding:13px;border-radius:18px;border:3px solid transparent;background:var(--paper);color:var(--brown);font:inherit;font-size:1.2rem;text-align:center;outline:none;transition:.2s;box-shadow:inset 0 3px 6px rgba(120,80,40,.15)}
+  .names input:focus{border-color:var(--orange2);background:#fff;transform:scale(1.03)}
 
-  /* ---- 젤리 버튼 ---- */
+  /* ---- 점토 버튼 ---- */
   .big{display:block;width:100%;border:0;border-radius:26px;padding:16px;font:inherit;font-size:1.3rem;color:#fff;cursor:pointer;
-    background:linear-gradient(180deg,#ff9bb0,var(--coral));text-shadow:0 2px 0 rgba(160,40,80,.4);
-    box-shadow:0 7px 0 #d6476a,0 16px 26px rgba(255,111,138,.4),inset 0 3px 0 rgba(255,255,255,.5);transition:transform .12s cubic-bezier(.3,1.8,.5,1),box-shadow .1s}
+    background:linear-gradient(180deg,var(--orange2),var(--orange));text-shadow:0 2px 0 rgba(140,60,10,.45);
+    box-shadow:0 8px 0 #d3601f,0 16px 24px rgba(255,138,61,.4),inset 0 4px 0 rgba(255,255,255,.45);transition:transform .12s cubic-bezier(.3,1.8,.5,1),box-shadow .1s}
   .big:hover{transform:translateY(-2px) scale(1.01)}
-  .big:active{transform:translateY(6px) scale(.98);box-shadow:0 1px 0 #d6476a,0 4px 8px rgba(255,111,138,.3),inset 0 3px 0 rgba(255,255,255,.5)}
-  .big:disabled{background:linear-gradient(180deg,#e4dff0,#cfc8e0);text-shadow:none;color:#8f88a8;box-shadow:0 5px 0 #b8b0cc;cursor:not-allowed;transform:none}
-  .big.ghost{background:rgba(255,255,255,.8);color:var(--ink);text-shadow:none;box-shadow:0 6px 0 rgba(120,100,200,.3),inset 0 3px 0 #fff}
-  .big.ghost:active{box-shadow:0 1px 0 rgba(120,100,200,.3)}
+  .big:active{transform:translateY(7px) scale(.98);box-shadow:0 1px 0 #d3601f,0 4px 8px rgba(255,138,61,.3),inset 0 4px 0 rgba(255,255,255,.45)}
+  .big:disabled{background:linear-gradient(180deg,#e9dfd0,#d6c9b6);text-shadow:none;color:#9a8d7a;box-shadow:0 6px 0 #bdae96;cursor:not-allowed;transform:none}
+  .big.ghost{background:var(--cream);color:var(--brown);text-shadow:none;box-shadow:0 7px 0 rgba(120,80,40,.25),inset 0 4px 0 #fff}
+  .big.ghost:active{box-shadow:0 1px 0 rgba(120,80,40,.25)}
   .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;justify-content:center;
-    padding:30px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
-    background:linear-gradient(to bottom,transparent,var(--base) 48%);pointer-events:none}
+    padding:12px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));pointer-events:none}
   .dock>*{pointer-events:auto;max-width:520px}
   .dock .big{flex:1;min-height:58px;padding:14px 10px}
   .dock .sq{flex:0 0 60px;font-size:1.5rem;padding:0;text-shadow:none}
@@ -108,37 +150,38 @@
 
   /* ---- 취향 선택 ---- */
   .dots{display:flex;justify-content:center;gap:8px;margin:2px 0 4px}
-  .dots i{width:34px;height:10px;border-radius:5px;background:rgba(255,255,255,.7);box-shadow:inset 0 1px 3px rgba(90,70,170,.2);transition:.3s}
-  .dots i.on{background:linear-gradient(90deg,var(--coral2),var(--coral));width:48px}
+  .dots i{width:34px;height:12px;border-radius:6px;background:rgba(255,255,255,.65);box-shadow:inset 0 2px 3px rgba(60,40,20,.2);transition:.3s}
+  .dots i.on{background:var(--orange);width:50px}
   .who{display:flex;align-items:center;gap:6px;margin-top:4px}
-  .who .mw{width:104px;height:112px;flex:none;cursor:pointer}
-  .bubble{position:relative;background:#fff;border-radius:22px;padding:12px 16px;box-shadow:var(--soft);flex:1;font-size:1.15rem;line-height:1.4}
-  .bubble::before{content:"";position:absolute;left:-10px;top:30px;border:9px solid transparent;border-right:12px solid #fff;border-left:0}
+  .who .mw{width:112px;height:128px;flex:none;cursor:pointer}
+  .bubble{position:relative;background:var(--cream);border-radius:24px;padding:12px 16px;box-shadow:0 5px 0 rgba(120,80,40,.2),0 12px 20px rgba(60,40,20,.15);flex:1;font-size:1.15rem;line-height:1.4}
+  .bubble::before{content:"";position:absolute;left:-10px;top:34px;border:9px solid transparent;border-right:12px solid var(--cream);border-left:0}
   .bubble small{display:block;color:var(--sub);font-size:.9rem;margin-top:3px}
   .tray{padding:12px 14px}
   .slots{display:flex;justify-content:space-between;gap:7px}
-  .slot{flex:1;aspect-ratio:1;max-width:62px;border-radius:50%;border:2.5px dashed rgba(120,100,200,.4);display:flex;align-items:center;justify-content:center;font-size:1.9rem;background:rgba(255,255,255,.4);transition:.2s;cursor:pointer}
-  .slot.f{border-style:solid;border-color:#fff;background:linear-gradient(135deg,#fff,#ffeaf1);box-shadow:0 5px 12px rgba(255,111,138,.3);animation:slotin .5s cubic-bezier(.3,1.9,.5,1)}
+  .slot{flex:1;aspect-ratio:1;max-width:62px;border-radius:50%;border:3px dashed #e0cfb4;display:flex;align-items:center;justify-content:center;font-size:1.9rem;background:var(--paper);transition:.2s;cursor:pointer}
+  .slot.f{border:3px solid #fff;background:linear-gradient(135deg,#fff,#ffe9c9);box-shadow:0 5px 0 rgba(255,138,61,.35);animation:slotin .5s cubic-bezier(.3,1.9,.5,1)}
   @keyframes slotin{from{transform:scale(0) rotate(-90deg)}}
-  .trayInfo{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:.95rem;color:var(--sub);gap:8px}
+  .trayInfo{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.95rem;color:var(--sub);gap:8px}
   .nopes{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-  .nopes span{background:#e9e4f3;border-radius:999px;padding:2px 10px;cursor:pointer;color:var(--ink);font-size:.9rem}
-  .seg{display:flex;background:rgba(255,255,255,.6);border-radius:999px;padding:5px;margin-top:14px;box-shadow:inset 0 2px 5px rgba(90,70,170,.12);position:relative}
+  .nopes span{background:#efe3d0;border-radius:999px;padding:2px 10px;cursor:pointer;color:var(--brown);font-size:.9rem}
+  .seg{display:flex;background:var(--cream);border-radius:999px;padding:5px;margin-top:16px;box-shadow:inset 0 3px 6px rgba(120,80,40,.15),0 4px 0 rgba(120,80,40,.15);position:relative}
   .seg button{flex:1;border:0;background:transparent;font:inherit;font-size:1.1rem;color:var(--sub);padding:11px 4px;border-radius:999px;cursor:pointer;position:relative;z-index:1;transition:color .25s}
   .seg button.on{color:#fff}
-  .seg .knob{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:linear-gradient(135deg,var(--coral2),var(--coral));box-shadow:0 4px 10px rgba(255,111,138,.45);transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .3s}
-  .seg[data-m=nope] .knob{transform:translateX(100%);background:linear-gradient(135deg,#8f88b8,#6e6890);box-shadow:0 4px 10px rgba(80,70,130,.4)}
-  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:14px}
-  .tile{position:relative;border:0;border-radius:24px;padding:14px 4px 11px;font:inherit;font-size:1.08rem;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;
-    background:var(--c);box-shadow:0 6px 0 rgba(0,0,0,.08),0 10px 18px rgba(90,70,170,.12),inset 0 3px 0 rgba(255,255,255,.7);transition:transform .2s cubic-bezier(.3,1.9,.5,1),box-shadow .12s,filter .2s}
-  .tile .e{font-size:2.5rem;line-height:1.1;filter:drop-shadow(0 4px 3px rgba(0,0,0,.15));transition:transform .3s cubic-bezier(.3,1.9,.5,1)}
-  .tile:hover .e{transform:scale(1.15) rotate(-6deg)}
-  .tile:active{transform:translateY(5px) scale(.95);box-shadow:0 1px 0 rgba(0,0,0,.08),inset 0 3px 0 rgba(255,255,255,.7)}
-  .tile .bd{position:absolute;top:-7px;right:-5px;width:28px;height:28px;border-radius:50%;background:#fff;display:none;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 3px 8px rgba(0,0,0,.2)}
-  .tile.like{transform:translateY(-4px) rotate(-2deg);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--coral),0 12px 20px rgba(255,111,138,.35)}
+  .seg .knob{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:linear-gradient(var(--orange2),var(--orange));box-shadow:0 4px 0 #d3601f;transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .3s,box-shadow .3s}
+  .seg[data-m=nope] .knob{transform:translateX(100%);background:linear-gradient(#a99a8c,#82746a);box-shadow:0 4px 0 #5f534b}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .tile{position:relative;border:0;border-radius:26px;padding:12px 4px 11px;font:inherit;font-size:1.08rem;color:var(--brown);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;
+    background:var(--cream);box-shadow:0 6px 0 rgba(120,80,40,.2),0 12px 18px rgba(60,40,20,.12),inset 0 3px 0 #fff;transition:transform .2s cubic-bezier(.3,1.9,.5,1),box-shadow .12s,filter .2s}
+  .tile .e{width:58px;height:58px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:2.1rem;box-shadow:inset 0 -4px 0 rgba(0,0,0,.07),inset 0 3px 0 rgba(255,255,255,.7);transition:transform .3s cubic-bezier(.3,1.9,.5,1)}
+  .tile:hover .e{transform:scale(1.12) rotate(-8deg)}
+  .tile:active{transform:translateY(5px) scale(.95);box-shadow:0 1px 0 rgba(120,80,40,.2),inset 0 3px 0 #fff}
+  .tile .bd{position:absolute;top:-8px;right:-5px;width:30px;height:30px;border-radius:50%;background:#fff;display:none;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+  .tile.like{background:var(--c);transform:translateY(-4px) rotate(-2deg);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--orange),0 14px 20px rgba(255,138,61,.35)}
   .tile.like:nth-child(even){transform:translateY(-4px) rotate(2deg)}
+  .tile.like .e{background:#fff}
   .tile.like .bd,.tile.nope .bd{display:flex;animation:slotin .4s cubic-bezier(.3,1.9,.5,1)}
-  .tile.nope{filter:grayscale(.85) brightness(.95);opacity:.7}
+  .tile.nope{filter:grayscale(.9);opacity:.65}
   .tile.nope .e{transform:scale(.8)}
   .shake{animation:shake .32s}
   @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
@@ -147,12 +190,12 @@
   .load{text-align:center;padding:40px 0 30px}
   .scene{width:112px;height:112px;margin:34px auto;perspective:600px}
   .cube{position:relative;width:112px;height:112px;transform-style:preserve-3d;animation:cube 3s linear infinite}
-  .cube div{position:absolute;inset:0;border-radius:26px;background:rgba(255,255,255,.7);border:2px solid #fff;box-shadow:inset 0 0 20px rgba(185,166,255,.5);display:flex;align-items:center;justify-content:center;font-size:3.6rem}
+  .cube div{position:absolute;inset:0;border-radius:26px;background:var(--cream);border:3px solid #fff;box-shadow:inset 0 0 18px rgba(255,170,90,.5);display:flex;align-items:center;justify-content:center;font-size:3.6rem}
   .cube div:nth-child(1){transform:translateZ(56px)} .cube div:nth-child(2){transform:rotateY(90deg) translateZ(56px)}
   .cube div:nth-child(3){transform:rotateY(180deg) translateZ(56px)} .cube div:nth-child(4){transform:rotateY(-90deg) translateZ(56px)}
   .cube div:nth-child(5){transform:rotateX(90deg) translateZ(56px)} .cube div:nth-child(6){transform:rotateX(-90deg) translateZ(56px)}
   @keyframes cube{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
-  .load p{font-size:1.3rem;margin:26px 0 0}
+  .load p{display:inline-block;background:var(--cream);border-radius:999px;padding:10px 22px;font-size:1.25rem;margin:26px 0 0;box-shadow:0 5px 0 rgba(120,80,40,.2)}
 
   /* ---- 결과: 3D 카드 ---- */
   .stage{position:relative;height:396px;perspective:1100px;margin:0 -16px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -161,82 +204,87 @@
   .card.active .tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
   .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.3,1.35,.5,1)}
   .card.down .flip{transform:rotateY(180deg)}
-  .front,.back{position:absolute;inset:0;border-radius:34px;border:3px solid rgba(255,255,255,.95);box-shadow:0 22px 40px rgba(70,50,150,.3),inset 0 3px 0 rgba(255,255,255,.7);backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d;text-align:center;padding:16px 12px}
-  .back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:5.6rem;text-shadow:0 5px 0 rgba(90,60,190,.45);
-    background:radial-gradient(circle at 30% 25%,#e4d9ff,transparent 50%),radial-gradient(rgba(255,255,255,.45) 3px,transparent 3.5px) 0 0/26px 26px,linear-gradient(160deg,#b9a6ff,#ff9bb8)}
-  .back small{font-size:1.1rem;text-shadow:none;opacity:.9}
-  .front::after{content:"";position:absolute;inset:0;border-radius:30px;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.65),transparent 55%);pointer-events:none}
-  .rank{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.9);border-radius:999px;padding:4px 12px;font-size:.95rem;z-index:2;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+  .front,.back{position:absolute;inset:0;border-radius:34px;border:5px solid #fff;box-shadow:0 10px 0 rgba(120,80,40,.22),0 22px 36px rgba(40,30,20,.3);backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d;text-align:center;padding:14px 12px}
+  .back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:5.4rem;text-shadow:0 5px 0 rgba(150,80,20,.45);
+    background:radial-gradient(rgba(255,255,255,.4) 3px,transparent 3.5px) 0 0/26px 26px,linear-gradient(160deg,#ffc27a,#ff8a3d)}
+  .back small{font-size:1.15rem;text-shadow:none;opacity:.95;margin-top:4px}
+  .front::after{content:"";position:absolute;inset:0;border-radius:29px;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.6),transparent 55%);pointer-events:none}
+  .rank{position:absolute;top:12px;left:12px;background:#fff;border-radius:999px;padding:4px 12px;font-size:.95rem;z-index:2;box-shadow:0 3px 0 rgba(120,80,40,.2)}
   .art{position:relative;height:152px;margin-top:26px;transform:translateZ(55px)}
-  .art .main{position:absolute;left:50%;top:50%;font-size:6.6rem;transform:translate(-50%,-50%);filter:drop-shadow(0 0 0 #fff) drop-shadow(0 14px 8px rgba(60,40,120,.35));animation:float 3s ease-in-out infinite;line-height:1}
+  .art .main{position:absolute;left:50%;top:50%;font-size:6.6rem;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 8px rgba(60,40,20,.35));animation:float 3s ease-in-out infinite;line-height:1}
   @keyframes float{50%{transform:translate(-50%,-56%)}}
   .art .acc{position:absolute;right:6px;top:2px;font-size:2.3rem;animation:bob 2.2s ease-in-out infinite}
-  .art .shadow{position:absolute;left:50%;bottom:4px;width:110px;height:16px;margin-left:-55px;border-radius:50%;background:rgba(60,40,120,.22);filter:blur(5px)}
+  .art .shadow{position:absolute;left:50%;bottom:4px;width:110px;height:16px;margin-left:-55px;border-radius:50%;background:rgba(60,40,20,.22);filter:blur(5px)}
   .name{font-size:2.1rem;margin-top:2px;transform:translateZ(35px)}
-  .match{display:inline-block;margin-top:6px;background:#fff;border-radius:999px;padding:4px 14px;font-size:1rem;transform:translateZ(35px);box-shadow:0 4px 10px rgba(0,0,0,.1)}
+  .match{display:inline-block;margin-top:6px;background:#fff;border-radius:999px;padding:4px 14px;font-size:1rem;transform:translateZ(35px);box-shadow:0 3px 0 rgba(120,80,40,.2)}
   .tags{margin-top:10px;display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
-  .tags span{background:rgba(255,255,255,.7);border-radius:999px;padding:2px 10px;font-size:.85rem}
+  .tags span{background:rgba(255,255,255,.75);border-radius:999px;padding:2px 10px;font-size:.85rem}
   .nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:4px}
-  .nav button{width:54px;height:54px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--ink);font-size:1.15rem;cursor:pointer;box-shadow:0 5px 0 rgba(120,100,200,.3),inset 0 2px 0 #fff;transition:.12s cubic-bezier(.3,1.8,.5,1)}
-  .nav button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(120,100,200,.3)}
+  .nav button{width:54px;height:54px;border-radius:50%;border:0;background:var(--cream);color:var(--brown);font-size:1.15rem;cursor:pointer;box-shadow:0 6px 0 rgba(120,80,40,.25),inset 0 3px 0 #fff;transition:.12s cubic-bezier(.3,1.8,.5,1)}
+  .nav button:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(120,80,40,.25)}
   .nav .pos{display:flex;gap:8px}
-  .nav .pos i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.8);transition:.35s cubic-bezier(.3,1.8,.5,1)}
-  .nav .pos i.on{background:var(--coral);transform:scale(1.5)}
+  .nav .pos i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.7);transition:.35s cubic-bezier(.3,1.8,.5,1)}
+  .nav .pos i.on{background:var(--orange);transform:scale(1.5)}
   .banner{display:none;text-align:center;font-size:1.5rem;margin:16px 0 0}
-  .banner span{display:inline-block;background:linear-gradient(135deg,var(--butter),#ffc99a);border-radius:999px;padding:9px 22px;box-shadow:0 6px 0 #e6a64f,0 14px 24px rgba(255,170,80,.4),inset 0 3px 0 rgba(255,255,255,.6)}
+  .banner span{display:inline-block;background:linear-gradient(135deg,var(--butter),#ffc99a);border-radius:999px;padding:9px 22px;box-shadow:0 7px 0 #e6a64f,0 14px 24px rgba(255,170,80,.4),inset 0 3px 0 rgba(255,255,255,.6)}
   .banner.on{display:block;animation:pop .6s cubic-bezier(.3,1.8,.5,1)}
   @keyframes pop{from{transform:scale(.3);opacity:0}}
   .why{padding:18px}
   .whyHead{display:flex;align-items:center;gap:8px}
-  .whyHead .mw{width:62px;height:66px;flex:none}
+  .whyHead .mw{width:70px;height:84px;flex:none}
   .whyHead h4{margin:0;font-size:1.55rem;font-weight:400;line-height:1.2}
   .why .lead{font-size:.95rem;color:var(--sub);margin-top:2px}
   .meters{display:grid;gap:9px;margin:12px 0 6px}
   .meter{display:flex;align-items:center;gap:10px;font-size:.95rem}
   .meter b{width:70px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .meter .tr{flex:1;height:16px;border-radius:9px;background:rgba(255,255,255,.8);overflow:hidden;box-shadow:inset 0 2px 4px rgba(90,70,170,.15)}
-  .meter .tr i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#9bf0cf,var(--mint));transition:width .9s cubic-bezier(.2,1.2,.3,1);box-shadow:inset 0 3px 0 rgba(255,255,255,.5)}
+  .meter .tr{flex:1;height:16px;border-radius:9px;background:#efe3d0;overflow:hidden;box-shadow:inset 0 2px 4px rgba(120,80,40,.2)}
+  .meter .tr i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#b5f0a0,var(--green));transition:width .9s cubic-bezier(.2,1.2,.3,1);box-shadow:inset 0 3px 0 rgba(255,255,255,.5)}
   .meter:nth-child(2) .tr i{background:linear-gradient(90deg,#b5dcff,var(--sky))}
   .meter:nth-child(3) .tr i{background:linear-gradient(90deg,#ffc4d6,var(--pink))}
   .msgs{display:grid;gap:10px;margin-top:12px}
   .msg{display:flex;gap:10px;align-items:flex-start;animation:msgin .5s cubic-bezier(.3,1.6,.5,1) both}
   @keyframes msgin{from{opacity:0;transform:translateY(14px) scale(.9)}}
-  .msg .ic{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 10px rgba(90,70,170,.18)}
-  .msg .tx{background:#fff;border-radius:6px 22px 22px 22px;padding:11px 15px;font-size:1.1rem;line-height:1.5;word-break:keep-all;box-shadow:0 4px 12px rgba(90,70,170,.12)}
-  .msg.warn .tx{background:#ffe3e3;color:#b3261e}
+  .msg .ic{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 3px 0 rgba(120,80,40,.2)}
+  .msg .tx{background:var(--paper);border-radius:6px 22px 22px 22px;padding:11px 15px;font-size:1.1rem;line-height:1.5;word-break:keep-all;box-shadow:0 3px 0 rgba(120,80,40,.15)}
+  .msg.warn .tx{background:#ffe0dc;color:#a3281e}
   .conf{position:fixed;top:-30px;font-size:1.7rem;pointer-events:none;z-index:99;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
   .burst{position:fixed;pointer-events:none;z-index:99;font-size:1.4rem}
   @media (max-width:420px){
-    h1{font-size:1.75rem}
-    .hero{height:272px}.plate{width:170px;height:170px;margin:-96px 0 0 -85px}
-    .fl{font-size:2.1rem}.tiles{gap:9px}.tile .e{font-size:2.3rem}
+    h1{font-size:1.85rem}
+    .hero{height:276px}.plate{width:180px;height:180px;margin:-98px 0 0 -90px}
+    .fl{font-size:2.1rem}.tiles{gap:10px}.tile .e{width:52px;height:52px;font-size:1.9rem}
     .stage{height:376px}.card{width:206px;height:314px;margin-left:-103px}
     .name{font-size:1.95rem}.art .main{font-size:6.1rem}.why{padding:15px}.meter b{width:62px}
   }
-  @media (max-height:700px){.hero{height:230px}.plate{width:140px;height:140px;margin:-80px 0 0 -70px}.who .mw{width:84px;height:90px}}
+  @media (max-height:700px){.hero{height:236px}.plate{width:150px;height:150px;margin:-82px 0 0 -75px}.who .mw{width:90px;height:104px}}
   @media (display-mode:standalone){main{padding-top:calc(22px + env(safe-area-inset-top))}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-kind="mild">
-<div class="blobs"><i></i><i></i><i></i></div>
+<body data-wx="sun">
+<div class="sky">
+  <div class="L sun"></div><div class="L hot"></div><div class="L cloud"></div><div class="L rain"></div><div class="L snow"></div><div class="L night"></div>
+  <div class="stars"></div><div class="moon"></div><div class="sunball"></div>
+  <div class="cl c1"></div><div class="cl c2"></div><div class="cl c3"></div>
+  <div class="hill"></div><div class="hill b"></div>
+</div>
 <canvas id="bg"></canvas>
 <main>
   <h1>오늘 저녁 <b>뭐 먹지?</b></h1>
-  <p class="tag">날씨 + 우리 취향 = 오늘의 메뉴 ✨</p>
+  <p class="tag"><span>날씨 + 우리 취향 = 오늘의 메뉴 🍽️</span></p>
 
   <!-- 홈 -->
   <section class="screen on" id="s-home">
     <div class="hero" id="hero">
       <div class="fl" data-d="30" style="left:3%;top:8%"><span>🍕</span></div>
       <div class="fl" data-d="-24" style="right:5%;top:4%"><span style="animation-delay:-1s">🍣</span></div>
-      <div class="fl" data-d="40" style="left:0;bottom:24%"><span style="animation-delay:-2s">🍗</span></div>
-      <div class="fl" data-d="-34" style="right:1%;bottom:22%"><span style="animation-delay:-.5s">🥟</span></div>
-      <div class="fl" data-d="18" style="left:20%;bottom:0"><span style="animation-delay:-1.5s">🍔</span></div>
+      <div class="fl" data-d="40" style="left:0;bottom:26%"><span style="animation-delay:-2s">🍗</span></div>
+      <div class="fl" data-d="-34" style="right:1%;bottom:24%"><span style="animation-delay:-.5s">🥟</span></div>
+      <div class="fl" data-d="18" style="left:18%;bottom:6%"><span style="animation-delay:-1.5s">🍔</span></div>
       <div class="fl" data-d="-18" style="right:22%;top:0"><span style="animation-delay:-2.5s">🌮</span></div>
       <div class="plate" id="plate"><div class="disc"></div><div class="mw" id="heroM"></div><div class="heroPop" id="heroE">🍜</div></div>
-      <div class="heroName" id="heroName">냠이를 눌러보세요 👆</div>
+      <div class="heroName" id="heroName">밥냥이를 눌러보냥 👆</div>
     </div>
     <div class="glass">
       <div class="wx"><div class="ico" id="wxIco">⏳</div><div><div class="t" id="wxT">날씨 확인 중…</div><div class="l" id="wxL"></div></div></div>
@@ -293,25 +341,45 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const hasBatchim = s => { const c = String(s).trim().slice(-1).charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
 const josa = (s, withB, noB) => s + (hasBatchim(s) ? withB : noB);
 
-// ---------- 마스코트 '냠이' ----------
+// ---------- 마스코트 '밥냥이' (고양이 셰프, 날씨에 따라 옷차림이 바뀌어요) ----------
 let MID = 0;
-function mascot(c1 = '#fff0a8', c2 = '#ffc94d', hat = true) {
-  const id = 'mg' + (MID++);
-  return `<svg class="mascot" viewBox="0 -8 120 128" data-mood="idle">
-  <defs><radialGradient id="${id}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
-  <ellipse cx="60" cy="112" rx="36" ry="6" fill="rgba(60,40,120,.18)"/>
-  <ellipse cx="42" cy="108" rx="11" ry="6" fill="${c2}" stroke="#2a2350" stroke-width="3"/><ellipse cx="78" cy="108" rx="11" ry="6" fill="${c2}" stroke="#2a2350" stroke-width="3"/>
+const CAT = [['#ffc27a', '#ff9d3d', '#d9731c'], ['#e4e9f5', '#b3bdd6', '#8390b0']];
+function mascot(c1 = CAT[0][0], c2 = CAT[0][1], c3 = CAT[0][2]) {
+  const id = 'mg' + (MID++), K = '#4a3528';
+  return `<svg class="mascot" viewBox="0 -34 140 174" data-mood="idle">
+  <defs><radialGradient id="${id}" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+  <ellipse cx="70" cy="136" rx="42" ry="6" fill="rgba(60,40,20,.22)"/>
+  <g class="tail"><path d="M98 116 Q134 116 128 84 Q126 74 116 78" fill="none" stroke="${K}" stroke-width="19" stroke-linecap="round"/><path d="M98 116 Q134 116 128 84 Q126 74 116 78" fill="none" stroke="${c2}" stroke-width="12" stroke-linecap="round"/></g>
   <g class="body">
-    <path d="M60 24 C92 24 107 54 105 80 C103 101 83 108 60 108 C37 108 17 101 15 80 C13 54 28 24 60 24Z" fill="url(#${id})" stroke="#2a2350" stroke-width="3.5"/>
-    <ellipse cx="40" cy="42" rx="12" ry="6.5" fill="#fff" opacity=".6" transform="rotate(-28 40 42)"/>
-    <ellipse cx="32" cy="80" rx="9" ry="6" fill="#ff8fae" opacity=".75"/><ellipse cx="88" cy="80" rx="9" ry="6" fill="#ff8fae" opacity=".75"/>
-    <g transform="translate(44 64)"><g class="eye"><ellipse rx="7.5" ry="9" fill="#2a2350"/><circle class="pu" r="3" cx="-1.5" cy="-3" fill="#fff"/></g></g>
-    <g transform="translate(76 64)"><g class="eye"><ellipse rx="7.5" ry="9" fill="#2a2350"/><circle class="pu" r="3" cx="-1.5" cy="-3" fill="#fff"/></g></g>
-    <path class="m-idle" d="M52 80 Q60 88 68 80" fill="none" stroke="#2a2350" stroke-width="3.5" stroke-linecap="round"/>
-    <path class="m-happy" d="M49 77 Q60 98 71 77 Z" fill="#ff6f8a" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round"/>
-    <ellipse class="m-wow" cx="60" cy="83" rx="5.5" ry="7" fill="#ff6f8a" stroke="#2a2350" stroke-width="3"/>
-    <path class="m-sad" d="M52 88 Q60 78 68 88" fill="none" stroke="#2a2350" stroke-width="3.5" stroke-linecap="round"/>
-    ${hat ? `<g stroke="#2a2350" stroke-width="3" fill="#fff"><circle cx="46" cy="16" r="10"/><circle cx="74" cy="16" r="10"/><circle cx="60" cy="9" r="12"/><rect x="44" y="20" width="32" height="12" rx="4"/></g><rect x="45.5" y="19" width="29" height="4" fill="#fff"/>` : ''}
+    <ellipse cx="70" cy="114" rx="30" ry="22" fill="url(#${id})" stroke="${K}" stroke-width="3.5"/>
+    <ellipse cx="70" cy="119" rx="17" ry="13" fill="#fff6ea"/>
+    <ellipse cx="50" cy="132" rx="12" ry="6.5" fill="#fff6ea" stroke="${K}" stroke-width="3"/><ellipse cx="90" cy="132" rx="12" ry="6.5" fill="#fff6ea" stroke="${K}" stroke-width="3"/>
+    <path d="M26 58 L28 16 Q29 11 34 14 L62 36 Z" fill="${c2}" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/><path d="M114 58 L112 16 Q111 11 106 14 L78 36 Z" fill="${c2}" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M36 50 L36 26 L54 40 Z" fill="#ffb0c0"/><path d="M104 50 L104 26 L86 40 Z" fill="#ffb0c0"/>
+    <ellipse cx="70" cy="72" rx="51" ry="43" fill="url(#${id})" stroke="${K}" stroke-width="3.5"/>
+    <path d="M70 31 v11 M58 33 l2 9 M82 33 l-2 9" stroke="${c3}" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <ellipse cx="45" cy="52" rx="11" ry="5.5" fill="#fff" opacity=".45" transform="rotate(-25 45 52)"/>
+    <ellipse cx="70" cy="90" rx="19" ry="12" fill="#fff6ea"/>
+    <ellipse cx="34" cy="86" rx="8" ry="5" fill="#ff8fa5" opacity=".7"/><ellipse cx="106" cy="86" rx="8" ry="5" fill="#ff8fa5" opacity=".7"/>
+    <g stroke="${K}" stroke-width="2.5" stroke-linecap="round" opacity=".45"><path d="M28 80 L8 75"/><path d="M28 88 L8 90"/><path d="M112 80 L132 75"/><path d="M112 88 L132 90"/></g>
+    <g class="e-n">
+      <g transform="translate(48 70)"><g class="eye"><ellipse rx="8.5" ry="10.5" fill="${K}"/><circle class="pu" cx="-2" cy="-3.5" r="3.8" fill="#fff"/><circle cx="3" cy="3.5" r="1.9" fill="#fff"/></g></g>
+      <g transform="translate(92 70)"><g class="eye"><ellipse rx="8.5" ry="10.5" fill="${K}"/><circle class="pu" cx="-2" cy="-3.5" r="3.8" fill="#fff"/><circle cx="3" cy="3.5" r="1.9" fill="#fff"/></g></g>
+    </g>
+    <g class="e-h" fill="none" stroke="${K}" stroke-width="4.5" stroke-linecap="round"><path d="M38 74 Q48 62 58 74"/><path d="M82 74 Q92 62 102 74"/></g>
+    <path d="M65 81 Q70 86 75 81 Q70 78 65 81Z" fill="#ff8fa5" stroke="${K}" stroke-width="1.8" stroke-linejoin="round"/>
+    <path class="m-idle" d="M60 90 Q65 96 70 90 Q75 96 80 90" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>
+    <path class="m-happy" d="M59 88 Q70 106 81 88 Z" fill="#ff6f8a" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse class="m-wow" cx="70" cy="94" rx="5" ry="6.5" fill="#ff6f8a" stroke="${K}" stroke-width="3"/>
+    <path class="m-sad" d="M60 98 Q70 89 80 98" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>
+    <path class="tear" d="M104 80 Q110 90 104 96 Q98 90 104 80Z" fill="#8cc8ff" stroke="${K}" stroke-width="2"/>
+    <g class="hat" transform="rotate(-8 70 34)" stroke="${K}" stroke-width="3" fill="#fff"><circle cx="56" cy="14" r="10"/><circle cx="84" cy="14" r="10"/><circle cx="70" cy="7" r="12"/><rect x="54" y="18" width="32" height="14" rx="4"/></g>
+    <g class="acc a-scarf" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"><path d="M32 104 Q70 126 108 104 L110 118 Q70 140 30 118Z" fill="#ff6f6f"/><path d="M94 124 L102 146 L86 148 L84 128Z" fill="#ff6f6f"/><path d="M50 118 l2 14 M70 123 l0 14" stroke="#fff" stroke-width="3" opacity=".7"/></g>
+    <g class="acc a-snow"><circle cx="66" cy="-6" r="9" fill="#fff"/><circle cx="80" cy="-1" r="7" fill="#fff"/><circle cx="54" cy="0" r="6" fill="#fff"/><text x="106" y="14" font-size="16">❄️</text><text x="14" y="26" font-size="13">❄️</text></g>
+    <g class="acc a-rain"><path d="M14 22 Q70 -48 126 22 Q110 10 98 22 Q84 10 70 22 Q56 10 42 22 Q28 10 14 22Z" fill="#7cc4ff" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/><path d="M70 -20 L44 20 M70 -20 L96 20 M70 -20 L70 20" stroke="${K}" stroke-width="2.5" opacity=".5"/><circle cx="70" cy="-21" r="4" fill="${K}"/><text x="8" y="40" font-size="14">💧</text><text x="116" y="44" font-size="14">💧</text></g>
+    <g class="acc a-sun"><rect x="33" y="58" width="33" height="23" rx="10" fill="#2f2a52" stroke="${K}" stroke-width="3"/><rect x="74" y="58" width="33" height="23" rx="10" fill="#2f2a52" stroke="${K}" stroke-width="3"/><path d="M66 66 H74" stroke="${K}" stroke-width="3.5"/><path d="M40 64 l9 0 M81 64 l9 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>
+    <g class="acc a-night"><path d="M32 44 Q42 -10 100 6 Q94 26 108 44 Q70 32 32 44Z" fill="#7d71e6" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="100" cy="6" r="7.5" fill="#fff" stroke="${K}" stroke-width="3"/><g class="zz" fill="#fff" font-size="16"><text x="112" y="-6">z</text><text x="122" y="-18" font-size="12">z</text></g></g>
+    <path class="acc a-hot" d="M112 46 Q119 57 112 64 Q105 57 112 46Z" fill="#8cc8ff" stroke="${K}" stroke-width="2.5"/>
   </g></svg>`;
 }
 function setMood(el, mood, ms = 1000) {
@@ -323,7 +391,7 @@ function hop(el) { el.classList.remove('jump'); void el.offsetWidth; el.classLis
 function lookAt(x, y) {
   document.querySelectorAll('.mascot').forEach(m => {
     const b = m.getBoundingClientRect(); if (!b.width) return;
-    const dx = x - (b.left + b.width / 2), dy = y - (b.top + b.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) * 3.2;
+    const dx = x - (b.left + b.width / 2), dy = y - (b.top + b.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) * 3.4;
     m.querySelectorAll('.pu').forEach(p => p.setAttribute('transform', `translate(${dx / d * k} ${dy / d * k})`));
   });
 }
@@ -387,18 +455,34 @@ async function loadWeather() {
   const lat = pos ? pos.latitude : 37.5665, lon = pos ? pos.longitude : 126.9780;
   W.place = pos ? '현재 위치' : '서울 (기본값)';
   try {
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=temperature_2m,apparent_temperature,precipitation,weather_code&timezone=auto`);
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=temperature_2m,apparent_temperature,precipitation,weather_code,is_day&timezone=auto`);
     const c = (await r.json()).current;
     const [ico, label] = codeInfo(c.weather_code);
     const wet = c.precipitation > 0 || (c.weather_code >= 51 && c.weather_code <= 67) || (c.weather_code >= 80 && c.weather_code <= 82) || c.weather_code >= 95;
     const snow = (c.weather_code >= 71 && c.weather_code <= 77) || c.weather_code === 85 || c.weather_code === 86;
-    W = { ...W, temp:Math.round(c.temperature_2m), feel:Math.round(c.apparent_temperature), rain:wet || snow, ico, label, kind:kindOf(c.apparent_temperature), auto:true };
+    W = { ...W, temp:Math.round(c.temperature_2m), feel:Math.round(c.apparent_temperature), rain:wet || snow, snow, clear:c.weather_code <= 1, day:c.is_day === 1, ico, label, kind:kindOf(c.apparent_temperature), auto:true };
   } catch (e) { W.auto = false; }
   renderWeather();
 }
+// 오늘 날씨를 한 단어로: 비 · 눈 · 해(맑음) · 구름 · 밤  → 배경, 밥냥이 옷차림, 카드 장식이 모두 이 값을 따라가요
+function wxOf() {
+  if (W.rain) return (W.snow || W.kind === 'cold') ? 'snow' : 'rain';
+  if (!W.manual && W.day === false) return 'night';
+  if (W.manual) return (W.kind === 'cool' || W.kind === 'cold') ? 'cloud' : 'sun';
+  if (W.kind === 'hot') return 'sun';
+  return W.clear ? 'sun' : 'cloud';
+}
+const HERO_LINE = {sun:'해가 쨍쨍! 기분 좋은 저녁이냥 ☀️', rain:'비 오는 날엔 따끈한 국물이지냥 ☔', snow:'눈이 온다냥! 뜨끈한 거 먹자 ⛄', cloud:'구름 낀 날엔 든든하게 먹자냥 ☁️', night:'깜깜한 저녁, 배고프다냥 🌙'};
+function heroLine() {
+  const w = wxOf(); let t = HERO_LINE[w];
+  if (w === 'sun' && W.kind === 'hot') t = '더워서 땀 뻘뻘… 시원한 게 땡기냥 🥵';
+  if (W.kind === 'cold' && w !== 'snow') t = '으슬으슬 추워냥… 따뜻한 게 최고다냥 🧣';
+  $('#heroName').textContent = t;
+}
 function renderWeather() {
   if (W.temp === null && W.auto !== false) return;
-  document.body.dataset.kind = W.kind; document.body.dataset.rain = W.rain;
+  const b = document.body; b.dataset.wx = wxOf(); b.dataset.hot = W.kind === 'hot'; b.dataset.cold = W.kind === 'cold';
+  heroLine();
   $('#wxIco').textContent = W.rain ? (W.kind === 'cold' ? '❄️' : '🌧️') : (W.auto && !W.manual ? W.ico : KINDS[W.kind][0]);
   $('#wxT').textContent = W.temp !== null && !W.manual ? `${W.temp}°C` : KINDS[W.kind][1];
   $('#wxL').textContent = W.manual ? '직접 선택한 날씨' : W.auto ? `${W.place} · ${W.label} · 체감 ${W.feel}°C` : '자동으로 못 불러와서 직접 골라주세요';
@@ -417,9 +501,9 @@ $('#wxPills').onclick = e => {
 const bg = $('#bg'), bx = bg.getContext('2d');
 let BW, BH, P = [], bmode = '', mx = -999, my = -999;
 function bgResize() { const d = Math.min(devicePixelRatio || 1, 2); BW = innerWidth; BH = innerHeight; bg.width = BW * d; bg.height = BH * d; bx.setTransform(d, 0, 0, d, 0, 0); }
-const bgKind = () => W.rain ? (W.kind === 'cold' ? 'snow' : 'rain') : ({cold:'snow', cool:'leaf', mild:'spark', hot:'sun'})[W.kind];
+const bgKind = () => ({rain:'rain', snow:'snow', sun:'sun', night:'spark', cloud: W.kind === 'cool' ? 'leaf' : 'spark'})[document.body.dataset.wx] || 'spark';
 function seed() {
-  bmode = bgKind(); const n = Math.round((bmode === 'rain' ? 100 : bmode === 'sun' ? 10 : 30) * (matchMedia('(pointer:coarse)').matches ? .6 : 1));
+  bmode = bgKind(); const n = Math.round((bmode === 'rain' ? 130 : bmode === 'snow' ? 60 : bmode === 'sun' ? 8 : 26) * (matchMedia('(pointer:coarse)').matches ? .6 : 1));
   P = Array.from({length:n}, () => ({x:Math.random()*BW, y:Math.random()*BH, s:.5 + Math.random(), r:Math.random()*6.28}));
 }
 function bgLoop() {
@@ -431,11 +515,11 @@ function bgLoop() {
     if (d < 100 && d > 0) { p.x += dx / d * 3.5; p.y += dy / d * 2; }
     if (bmode === 'rain') {
       p.y += 14 * p.s + 6; p.x -= 2;
-      bx.strokeStyle = 'rgba(70,110,180,.4)'; bx.lineWidth = 2; bx.lineCap = 'round'; bx.beginPath(); bx.moveTo(p.x, p.y); bx.lineTo(p.x + 3, p.y - 14 * p.s); bx.stroke();
+      bx.strokeStyle = 'rgba(230,240,255,.75)'; bx.lineWidth = 2; bx.lineCap = 'round'; bx.beginPath(); bx.moveTo(p.x, p.y); bx.lineTo(p.x + 3, p.y - 14 * p.s); bx.stroke();
     } else if (bmode === 'sun') {
       p.y -= .35 * p.s; p.r += .01;
       const R = 40 + p.s * 50, g = bx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
-      g.addColorStop(0, 'rgba(255,200,90,.35)'); g.addColorStop(1, 'rgba(255,200,90,0)');
+      g.addColorStop(0, 'rgba(255,255,255,.28)'); g.addColorStop(1, 'rgba(255,255,255,0)');
       bx.fillStyle = g; bx.beginPath(); bx.arc(p.x, p.y, R, 0, 7); bx.fill();
     } else {
       p.r += .02; p.y += bmode === 'spark' ? -.15 : .5 + p.s * .7; p.x += Math.sin(p.r) * .6;
@@ -500,7 +584,7 @@ hero.querySelectorAll('.fl').forEach(f => f.onclick = e => { burst(e.clientX, e.
 // ---------- 취향 선택 (좋아요 최대 5개 · 싫어요 최대 3개) ----------
 const MAXL = 5, MAXN = 3;
 const TCOL = {spicy:'#ffc9c2', soup:'#ffe0b5', meat:'#ffc7d6', noodle:'#fff0b0', rice:'#e6f6c4', light:'#c9f2dd', heavy:'#ffd9b3', seafood:'#c6e6ff', fried:'#ffe79a', western:'#e2d4ff', korean:'#ffd3c4', japan:'#ffd6e8'};
-const names = ['나','친구'], SKIN = [['#fff0a8','#ffc94d'], ['#d9ffee','#6fdcae']];
+const names = ['나','친구'], SKIN = CAT;
 const likes = [new Set(), new Set()], nopes = [new Set(), new Set()];
 let who = 0, mode = 'like';
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo({top:0}); }
@@ -508,7 +592,7 @@ function renderPick(keepM) {
   $('#dots').innerHTML = [0,1].map(i => `<i class="${i<=who?'on':''}"></i>`).join('');
   if (!keepM) $('#pM').innerHTML = mascot(...SKIN[who]);
   const n = likes[who].size, me = esc(names[who]), other = esc(names[1 - who]);
-  $('#bubble').innerHTML = (n === 0 ? `<b>${me}</b>, 오늘 뭐가 당겨?<br>5개까지 골라봐!` : n < MAXL ? `좋아! 더 골라도 돼 (${n}/${MAXL})` : `꽉 찼어! 이제 다음으로 가자 🎉`)
+  $('#bubble').innerHTML = (n === 0 ? `<b>${me}</b>, 오늘 뭐가 당기냥?<br>5개까지 골라보냥!` : n < MAXL ? `좋다냥! 더 골라도 돼 (${n}/${MAXL})` : `꽉 찼다냥! 이제 다음으로 가자 🎉`)
     + `<small>🙈 ${josa(other, '은', '는')} 화면을 볼 수 없어요</small>`;
   $('#slots').innerHTML = Array.from({length:MAXL}, (_, i) => { const k = [...likes[who]][i], t = k && TAGS.find(x => x[0] === k);
     return `<div class="slot ${t?'f':''}" ${t?`data-k="${k}"`:''}>${t ? t[1] : ''}</div>`; }).join('');
@@ -624,7 +708,7 @@ function renderWhy(fate) {
   const w = clamp(Math.round((r.w.s + 3) / 6 * 100), 8, 100), a = clamp(Math.round((r.a + 3) / 12 * 100), 8, 100), b = clamp(Math.round((r.b + 3) / 12 * 100), 8, 100);
   const el = $('#why'); el.style.display = 'block';
   el.innerHTML = `<div class="whyHead"><div class="mw" id="wM">${mascot(...SKIN[0])}</div><div><h4>${r.m.e} ${r.m.n}${cur === 0 ? ' · 1순위' : ''}</h4>
-    <div class="lead">${fate ? '🎲 운명이 이 메뉴를 골랐어요!' : '냠이가 이 메뉴를 추천하는 이유'}</div></div></div>
+    <div class="lead">${fate ? '🎲 운명이 이 메뉴를 골랐다냥!' : '밥냥이가 이 메뉴를 추천하는 이유냥'}</div></div></div>
     <div class="meters">
       <div class="meter"><b>🌤️ 날씨</b><div class="tr"><i data-w="${w}"></i></div></div>
       <div class="meter"><b>${A}</b><div class="tr"><i data-w="${a}"></i></div></div>
@@ -678,7 +762,7 @@ $('#spin').onclick = async () => {
   $('#banner').innerHTML = `<span>🎉 오늘 저녁은 ${R[target].m.n}! 🎉</span>`; $('#banner').classList.add('on');
   confetti(); busy = false; $('#spin').disabled = false;
 };
-$('#again').onclick = () => show('s-home');
+$('#again').onclick = () => { show('s-home'); heroLine(); };
 
 // ---------- 모바일 기능 ----------
 const coarse = matchMedia('(pointer:coarse)').matches;
