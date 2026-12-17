@@ -108,6 +108,11 @@
   .wxcard .wxl{font-size:.95rem;color:var(--sub);margin-top:6px;font-weight:600}
   .wxico{font-size:4.4rem;line-height:1;filter:drop-shadow(0 10px 14px rgba(20,30,60,.25));animation:bob 3.4s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+  .locrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+  .locname{font-weight:800;font-size:.95rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lochint{margin:10px 0 0;font-size:.86rem;line-height:1.45;color:var(--sub);font-weight:600}
+  .pill .rf{display:inline-block}.pill.spin .rf{animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
   .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .pill{border:1px solid var(--edge);background:var(--tile);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;font-size:.92rem;font-weight:700;cursor:pointer;transition:transform .2s var(--spring),background .2s}
   .pill:active{transform:scale(.93)}
@@ -293,7 +298,7 @@
     <div class="bento">
       <div class="glass span2">
         <div class="wxcard"><div><div class="k">오늘의 날씨</div><div class="bigt" id="wxT">--°</div><div class="wxl" id="wxL">불러오는 중…</div></div><div class="wxico" id="wxIco">⏳</div></div>
-        <div class="pills" id="wxPills"></div>
+        <div class="locrow"><span class="locname" id="locName">📍 위치 확인 중…</span><button class="pill" id="locBtn" aria-label="날씨 새로고침"><span class="rf">↻</span> 새로고침</button></div><p class="lochint" id="locHint" style="display:none"></p>
       </div>
       <div class="glass nm"><label for="n0">🙋 친구 1</label><input id="n0" value="나" maxlength="6"></div>
       <div class="glass nm"><label for="n1">🙋 친구 2</label><input id="n1" value="친구" maxlength="6"></div>
@@ -455,8 +460,8 @@ const MENUS = [
 ];
 
 
-// ---------- 날씨 ----------
-let W = { temp:null, feel:null, kind:'mild', rain:false, ico:'🌤️', label:'', place:'' };
+// ---------- 날씨 (내 위치 기반, 자동 반영) ----------
+let W = { temp:null, feel:null, kind:'mild', rain:false, snow:false, clear:true, day:true, ico:'🌤️', label:'', place:'' };
 const KINDS = {cold:['🥶','추워요'], cool:['🍃','선선해요'], mild:['🙂','포근해요'], hot:['🥵','더워요']};
 const WXICON = {sun:'☀️', cloud:'☁️', rain:'🌧️', snow:'❄️', night:'🌙'}, WXLABEL = {sun:'맑음', cloud:'흐림', rain:'비', snow:'눈', night:'밤'};
 const kindOf = f => f <= 5 ? 'cold' : f <= 15 ? 'cool' : f <= 24 ? 'mild' : 'hot';
@@ -470,28 +475,42 @@ function codeInfo(c) {
   if (c >= 95) return ['⛈️','천둥번개'];
   return ['🌤️','구름'];
 }
-async function loadWeather() {
-  const pos = await new Promise(res => {
-    if (!navigator.geolocation) return res(null);
-    navigator.geolocation.getCurrentPosition(p => res(p.coords), () => res(null), {timeout:6000, maximumAge:600000});
-  });
-  const lat = pos ? pos.latitude : 37.5665, lon = pos ? pos.longitude : 126.9780;
-  W.place = pos ? '현재 위치' : '서울 (기본값)';
+const WKEY = 'dp_wx_v1';
+let lastFetch = 0, coords = null, locState = 'pending', prevWx = null, firstLive = true;
+const getPos = () => new Promise(res => {
+  if (!navigator.geolocation) return res({ err:'unsupported' });
+  navigator.geolocation.getCurrentPosition(p => res({ c:p.coords }), e => res({ err: e.code === 1 ? 'denied' : 'fail' }), { timeout:8000, maximumAge:300000 });
+});
+// 좌표는 약 1km 단위로만 뭉개서 날씨·지역명 조회에 쓰고, 저장하지 않아요
+async function placeName(lat, lon) {
+  try { const j = await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&localityLanguage=ko`)).json();
+    return j.locality || j.city || j.principalSubdivision || ''; } catch (e) { return ''; }
+}
+async function fetchWx(lat, lon) {
+  const j = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=temperature_2m,apparent_temperature,precipitation,snowfall,weather_code,is_day&timezone=auto`)).json();
+  const c = j.current, code = c.weather_code, [ico, label] = codeInfo(code);
+  const snow = c.snowfall > 0 || (code >= 71 && code <= 77) || code === 85 || code === 86;
+  const wet = snow || c.precipitation > 0 || (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
+  return { temp:Math.round(c.temperature_2m), feel:Math.round(c.apparent_temperature), rain:wet, snow, clear:code <= 1, day:c.is_day === 1, ico, label, kind:kindOf(c.apparent_temperature), auto:true };
+}
+async function refreshWeather(userInit) {
+  const btn = $('#locBtn'); btn.classList.add('spin');
+  const r = await getPos(); let lat = 37.5665, lon = 126.978, place = '서울 (기본값)';
+  if (r.c) { locState = 'ok'; lat = r.c.latitude; lon = r.c.longitude; coords = { lat, lon }; }
+  else { locState = r.err; if (coords) { lat = coords.lat; lon = coords.lon; } }
   try {
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=temperature_2m,apparent_temperature,precipitation,weather_code,is_day&timezone=auto`);
-    const c = (await r.json()).current;
-    const [ico, label] = codeInfo(c.weather_code);
-    const wet = c.precipitation > 0 || (c.weather_code >= 51 && c.weather_code <= 67) || (c.weather_code >= 80 && c.weather_code <= 82) || c.weather_code >= 95;
-    const snow = (c.weather_code >= 71 && c.weather_code <= 77) || c.weather_code === 85 || c.weather_code === 86;
-    W = { ...W, temp:Math.round(c.temperature_2m), feel:Math.round(c.apparent_temperature), rain:wet || snow, snow, clear:c.weather_code <= 1, day:c.is_day === 1, ico, label, kind:kindOf(c.apparent_temperature), auto:true };
-  } catch (e) { W.auto = false; }
-  renderWeather();
+    const [wx, name] = await Promise.all([fetchWx(lat, lon), r.c || coords ? placeName(lat, lon) : Promise.resolve('')]);
+    place = (r.c || coords) ? (name || '현재 위치') : place;
+    W = { ...W, ...wx, place }; lastFetch = Date.now();
+    try { localStorage.setItem(WKEY, JSON.stringify({ t:Date.now(), W })); } catch (e) {}
+  } catch (e) { if (W.temp === null) W.auto = false; }
+  btn.classList.remove('spin'); renderWeather(true);
+  if (userInit && locState === 'denied') toast('위치 권한이 꺼져 있어요. 브라우저 설정에서 허용해 주세요');
 }
 // 오늘 날씨를 한 단어로: 비 · 눈 · 해(맑음) · 구름 · 밤 → 배경, 모찌 옷차림, 장식이 모두 이 값을 따라가요
 function wxOf() {
   if (W.rain) return (W.snow || W.kind === 'cold') ? 'snow' : 'rain';
-  if (!W.manual && W.day === false) return 'night';
-  if (W.manual) return (W.kind === 'cool' || W.kind === 'cold') ? 'cloud' : 'sun';
+  if (W.day === false) return 'night';
   if (W.kind === 'hot') return 'sun';
   return W.clear ? 'sun' : 'cloud';
 }
@@ -502,27 +521,49 @@ function heroLine() {
   if (W.kind === 'cold' && w !== 'snow') t = '으슬으슬 추워요 🧣 따뜻한 게 필요해요';
   $('#say').textContent = t;
 }
-function wxText() { const w = wxOf(); return WXLABEL[w] + (!W.manual && W.feel !== null ? ` 체감 ${W.feel}°C` : ''); }
-function renderWeather() {
-  if (W.temp === null && W.auto !== false) return;
+function wxText() { const w = wxOf(); return WXLABEL[w] + (W.feel !== null ? ` 체감 ${W.feel}°C` : ''); }
+// 날씨가 바뀌는 순간: 아이콘이 쏟아지고 모찌가 반응해요
+function weatherBurst(w) {
+  const ic = {rain:'💧', snow:'❄️', sun:'☀️', night:'⭐', cloud:'☁️'}[w];
+  for (let i = 0; i < 18; i++) { const s = document.createElement('span'); s.className = 'conf'; s.textContent = ic;
+    s.style.left = Math.random() * 100 + 'vw'; s.style.animationDuration = 1.4 + Math.random() * 1.4 + 's'; s.style.animationDelay = Math.random() * .6 + 's'; s.style.fontSize = 1 + Math.random() * 1.2 + 'rem';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 3600); }
+}
+function renderWeather(live) {
+  if (W.temp === null) { if (live) { $('#locName').textContent = '📍 날씨를 불러오지 못했어요'; $('#wxL').textContent = '잠시 후 ↻ 를 눌러 다시 시도해 주세요'; } return; }
   const b = document.body, w = wxOf(); b.dataset.wx = w; b.dataset.hot = W.kind === 'hot'; b.dataset.cold = W.kind === 'cold';
   document.querySelector('meta[name=theme-color]').content = ({rain:'#18212f', night:'#0f1230'})[w] || '#eaf6ff';
   heroLine();
-  const ico = (W.auto && !W.manual && w !== 'night') ? W.ico : WXICON[w];
-  $('#wxIco').textContent = ico;
-  $('#wxT').textContent = W.temp !== null && !W.manual ? `${W.temp}°` : KINDS[W.kind][1];
-  $('#wxL').textContent = W.manual ? '직접 선택한 날씨' : W.auto ? `${W.place} · ${W.label} · 체감 ${W.feel}°C` : '자동으로 못 불러와서 직접 골라주세요';
-  const chip = $('#wxChip'); chip.textContent = `${ico} ${W.temp !== null && !W.manual ? W.temp + '°' : KINDS[W.kind][1]}`; chip.classList.add('on');
-  $('#wxPills').innerHTML = Object.entries(KINDS).map(([k,[e,l]]) => `<button class="pill ${W.kind===k?'on':''}" data-k="${k}">${e} ${l}</button>`).join('')
-    + `<button class="pill ${W.rain?'on':''}" data-rain="1">🌧️ 비·눈</button>`;
+  const ico = w === 'night' ? WXICON.night : W.ico;
+  $('#wxIco').textContent = ico; $('#wxT').textContent = `${W.temp}°`;
+  $('#wxL').textContent = `${W.label} · 체감 ${W.feel}°C`;
+  $('#locName').textContent = `📍 ${W.place}`;
+  $('#locHint').textContent = locState === 'denied' ? '위치 권한을 허용하면 지금 계신 곳의 날씨로 바로 바뀌어요. (지금은 서울 기준)' : locState === 'fail' ? '위치를 확인하지 못해서 서울 기준이에요.' : '';
+  $('#locHint').style.display = $('#locHint').textContent ? 'block' : 'none';
+  const chip = $('#wxChip'); chip.textContent = `${ico} ${W.temp}°`; chip.classList.add('on');
+  if (live) {
+    const changed = w !== prevWx;
+    if (changed) { weatherBurst(w); hop($('#heroM')); setMood(hero, 'wow', 1200); }
+    if (firstLive) toast(`📍 ${W.place} · 지금 ${W.label} ${ico}`); else if (changed) toast(`날씨가 바뀌었어요 · ${W.label} ${ico}`);
+    prevWx = w; firstLive = false;
+  }
 }
-$('#wxPills').onclick = e => {
-  const b = e.target.closest('.pill'); if (!b) return;
-  W.manual = true;
-  if (b.dataset.rain) W.rain = !W.rain; else W.kind = b.dataset.k;
-  burst(e.clientX, e.clientY, [W.rain ? '💧' : KINDS[W.kind][0], '✨'], 6); tick(560);
-  renderWeather();
-};
+$('#locBtn').onclick = () => { tick(560); refreshWeather(true); };
+// 앱을 다시 열거나 위치 권한을 바꾸면 곧바로 다시 확인해요
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastFetch > 5 * 60e3) refreshWeather(); });
+setInterval(() => { if (!document.hidden) refreshWeather(); }, 10 * 60e3);
+try { navigator.permissions && navigator.permissions.query({ name:'geolocation' }).then(p => { p.onchange = () => refreshWeather(); }); } catch (e) {}
+function startWeather() {
+  // 미리보기용: ?demo=rain | snow | sun | hot | cold | cloud | night
+  const demo = new URLSearchParams(location.search).get('demo');
+  const D = { rain:{temp:12,feel:10,rain:true,snow:false,clear:false,day:true,ico:'🌧️',label:'비'}, snow:{temp:-2,feel:-6,rain:true,snow:true,clear:false,day:true,ico:'❄️',label:'눈'},
+    sun:{temp:21,feel:21,rain:false,snow:false,clear:true,day:true,ico:'☀️',label:'맑음'}, hot:{temp:32,feel:35,rain:false,snow:false,clear:true,day:true,ico:'☀️',label:'맑음'},
+    cold:{temp:2,feel:-1,rain:false,snow:false,clear:true,day:true,ico:'☀️',label:'맑음'}, cloud:{temp:14,feel:13,rain:false,snow:false,clear:false,day:true,ico:'☁️',label:'구름'},
+    night:{temp:15,feel:14,rain:false,snow:false,clear:true,day:false,ico:'🌙',label:'맑음'} };
+  if (D[demo]) { W = { ...W, ...D[demo], kind:kindOf(D[demo].feel), auto:true, place:'미리보기' }; locState = 'ok'; renderWeather(true); return; }
+  try { const c = JSON.parse(localStorage.getItem(WKEY)); if (c && Date.now() - c.t < 3 * 3600e3) { W = { ...W, ...c.W }; renderWeather(false); prevWx = wxOf(); } } catch (e) {} // 지난번 날씨로 먼저 즉시 보여줘요
+  refreshWeather();
+}
 
 // ---------- 날씨 파티클 (마우스에 반응) ----------
 const bg = $('#bg'), bx = bg.getContext('2d');
@@ -915,7 +956,7 @@ function enableTilt() {
 $('#start').addEventListener('click', enableTilt);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-loadWeather(); checkRecv();
+startWeather(); checkRecv();
 </script>
 </body>
 </html>
