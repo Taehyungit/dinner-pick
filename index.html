@@ -276,6 +276,24 @@
   @media (max-height:700px){.hero{height:300px}.plate{top:76px;width:160px;height:170px;margin-left:-80px}.halo{top:80px}.who .mw{width:80px;height:100px}.wart{height:130px}.wart .m{font-size:6rem}}
   @media (display-mode:standalone){main{padding-top:calc(20px + env(safe-area-inset-top))}}
 
+
+  /* ===== 실시간 방 (친구 초대) ===== */
+  .center{text-align:center}
+  .dock.stack{flex-direction:column;align-items:stretch}
+  .dock.stack .big{flex:none}
+  .big.sm{min-height:50px;font-size:.98rem}
+  #s-home{padding-bottom:84px}
+  .k2{font-size:.85rem;font-weight:700;color:var(--sub);margin-top:8px}
+  .code{font-size:3.3rem;font-weight:800;letter-spacing:.18em;text-indent:.18em;line-height:1.1;margin:2px 0 10px;background:var(--acc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .linkbox{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:.8rem;font-weight:600;color:var(--sub);word-break:break-all;user-select:all;-webkit-user-select:all}
+  .rstatus{margin-top:16px;font-weight:800;font-size:1.05rem;display:inline-flex;align-items:center;gap:8px;background:var(--soft);padding:10px 16px;border-radius:999px}
+  .rstatus.ok{background:rgba(52,199,89,.18)}
+  .rstatus .dot{width:9px;height:9px;border-radius:50%;background:var(--sub);animation:blinkdot 1.2s ease-in-out infinite}
+  .rstatus.ok .dot{background:#34c759;animation:none}
+  @keyframes blinkdot{50%{opacity:.25}}
+  .rowbtn{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .rowbtn .big{width:auto;flex:1;min-width:150px;max-width:260px}
+
   /* ===== 화면 크기에 맞춰 유기적으로: 폰 → 태블릿 → 데스크톱 ===== */
   :focus-visible{outline:3px solid var(--acc1);outline-offset:3px}
   @media (min-width:640px){
@@ -287,6 +305,8 @@
     main{max-width:1180px;padding:calc(18px + env(safe-area-inset-top)) 44px 56px}
     .top{height:60px}.brand{font-size:1.2rem}.chip{font-size:1rem;padding:9px 16px}
     #s-home.on,#s-pick.on,#s-res.on{display:grid;column-gap:48px;align-items:start}
+    #s-home{padding-bottom:0}
+    #s-lobby.on,#s-join.on,#s-wait.on{max-width:560px;margin-left:auto;margin-right:auto}
     .dock{position:static;padding:0;margin-top:18px;justify-content:flex-start;pointer-events:auto;grid-area:dock}
     .dock>*{max-width:none}.dock .big{max-width:420px}.dock .sq{flex:0 0 62px;max-width:62px}
     .dock .big:disabled{opacity:.7}
@@ -346,10 +366,48 @@
         <div class="wxcard"><div><div class="k">오늘의 날씨</div><div class="bigt" id="wxT">--°</div><div class="wxl" id="wxL">불러오는 중…</div></div><div class="wxico" id="wxIco">⏳</div></div>
         <div class="locrow"><span class="locname" id="locName">📍 위치 확인 중…</span><button class="pill" id="locBtn" aria-label="날씨 새로고침"><span class="rf">↻</span> 새로고침</button></div><p class="lochint" id="locHint" style="display:none"></p>
       </div>
-      <div class="glass nm"><label for="n0">🙋 친구 1</label><input id="n0" value="나" maxlength="6"></div>
-      <div class="glass nm"><label for="n1">🙋 친구 2</label><input id="n1" value="친구" maxlength="6"></div>
+      <div class="glass nm"><label for="n0">🙋 내 이름</label><input id="n0" value="나" maxlength="6"></div>
+      <div class="glass nm"><label for="n1">👫 친구 (한 폰으로 할 때만)</label><input id="n1" value="친구" maxlength="6"></div>
+      <p class="lochint span2" style="margin:0">친구를 초대하면 친구가 자기 폰에서 직접 취향을 골라요. 서로의 선택은 결과가 나올 때까지 볼 수 없어요.</p>
     </div>
-    <div class="dock"><button class="big" id="start">시작하기 🚀</button></div>
+    <div class="dock stack"><button class="big" id="invite">👫 친구 초대해서 같이 하기</button><button class="big ghost sm" id="start">📱 한 폰으로 같이 하기</button></div>
+  </section>
+
+  <!-- 친구 초대 (방장) -->
+  <section class="screen" id="s-lobby">
+    <div class="rhead" style="margin-top:14px"><h2>친구를 초대하세요</h2></div>
+    <div class="glass center">
+      <div class="mw" id="lbM" style="width:112px;height:140px;margin:0 auto"></div>
+      <div class="k2">방 코드</div><div class="code" id="lbCode">-----</div>
+      <div class="linkbox" id="lbLink"></div>
+      <div class="shareRow">
+        <button class="sbtn kk" id="lbKakao"><i>💬</i>카카오톡</button>
+        <button class="sbtn sm" id="lbSms"><i>✉️</i>문자</button>
+        <button class="sbtn mo" id="lbCopy"><i>🔗</i>링크 복사</button>
+      </div>
+      <div class="rstatus" id="lbStatus"><span class="dot"></span>친구를 기다리는 중…</div>
+    </div>
+    <p class="lochint">친구가 링크로 들어와서 자기 폰에서 취향을 고르면, 둘 다 끝났을 때 두 폰에 결과가 동시에 나와요. 친구를 기다리는 동안 내 취향을 먼저 골라도 돼요.</p>
+    <div class="dock"><button class="big" id="lbGo">내 취향 고르러 가기 →</button><button class="big ghost sq" id="lbBack" aria-label="취소">✕</button></div>
+  </section>
+
+  <!-- 초대받은 친구 입장 -->
+  <section class="screen" id="s-join">
+    <div class="who" style="margin-top:28px"><div class="mw" id="jM" style="width:104px;height:130px"></div><div class="bubble" id="jInfo">방에 연결하는 중…</div></div>
+    <div class="glass nm"><label for="jName">🙋 내 이름</label><input id="jName" value="친구" maxlength="6"></div>
+    <p class="lochint">내가 고른 취향은 결과가 나올 때까지 방장에게도 보이지 않아요.</p>
+    <div class="rowbtn" id="jMissing" style="display:none"><button class="big ghost sm" id="jNew">내가 새로 시작하기</button></div>
+    <div class="dock"><button class="big" id="jGo" disabled>입장하기 →</button></div>
+  </section>
+
+  <!-- 상대를 기다리는 중 -->
+  <section class="screen" id="s-wait">
+    <div class="load center">
+      <div class="mw" id="wtM" style="width:150px;height:186px;margin:20px auto 0"></div>
+      <p id="wtTxt">기다리는 중…</p>
+      <p class="lochint" id="wtSub"></p>
+      <div class="rowbtn"><button class="big ghost sm" id="wtShare" style="display:none">🔗 초대 링크 다시 보내기</button><button class="big ghost sm" id="wtLeave">나가기</button></div>
+    </div>
   </section>
 
   <!-- 취향 선택 -->
@@ -716,14 +774,14 @@ const MAXL = 5, MAXN = 3;
 const TCOL = {spicy:'#ffc9c2', soup:'#ffe0b5', meat:'#ffc7d6', noodle:'#fff0b0', rice:'#e6f6c4', light:'#c9f2dd', heavy:'#ffd9b3', seafood:'#c6e6ff', fried:'#ffe79a', western:'#e2d4ff', korean:'#ffd3c4', japan:'#ffd6e8'};
 const names = ['나','친구'], SKIN = MOCHI;
 const likes = [new Set(), new Set()], nopes = [new Set(), new Set()];
-let who = 0, mode = 'like';
+let who = 0, mode = 'like', ROOM = null, resWx = { w:'sun', t:'' };
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo({top:0}); }
 function renderPick(keepM) {
-  $('#steps').innerHTML = [0,1].map(i => `<i class="${i<=who?'on':''}"></i>`).join('');
+  $('#steps').innerHTML = ROOM ? '<i class="on"></i>' : [0,1].map(i => `<i class="${i<=who?'on':''}"></i>`).join('');
   if (!keepM) $('#pM').innerHTML = mascot(...SKIN[who]);
-  const n = likes[who].size, me = esc(names[who]), other = esc(names[1 - who]);
+  const n = likes[who].size, me = esc(names[who]), other = ROOM ? esc(ROOM.role === 'host' ? (ROOM.guest && ROOM.guest.name) || '친구' : names[0]) : esc(names[1 - who]);
   $('#bubble').innerHTML = (n === 0 ? `<b>${me}</b>님, 오늘 뭐가 당겨요?<br>5개까지 골라보세요!` : n < MAXL ? `좋아요! 더 골라도 돼요 (${n}/${MAXL})` : `꽉 찼어요! 이제 다음으로 가요 🎉`)
-    + `<small>🙈 ${josa(other, '은', '는')} 화면을 볼 수 없어요</small>`;
+    + (ROOM ? `<small>🔒 ${josa(other, '은', '는')} 결과가 나올 때까지 내 선택을 볼 수 없어요</small>` : `<small>🙈 ${josa(other, '은', '는')} 화면을 볼 수 없어요</small>`);
   $('#slots').innerHTML = Array.from({length:MAXL}, (_, i) => { const k = [...likes[who]][i], t = k && TAGS.find(x => x[0] === k);
     return `<div class="slot ${t?'f':''}" ${t?`data-k="${k}"`:''}>${t ? t[1] : ''}</div>`; }).join('');
   $('#lc').textContent = `😋 좋아요 ${n}/${MAXL}`;
@@ -732,7 +790,7 @@ function renderPick(keepM) {
     return `<button class="tile ${st}" data-k="${k}" style="--c:${TCOL[k]}"><span class="bd">${st === 'like' ? '♥' : '✕'}</span><span class="e">${e}</span>${l}</button>`; }).join('');
   $('#seg').dataset.m = mode; document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
   $('#pNext').disabled = n === 0;
-  $('#pNext').textContent = who === 0 ? `${names[1]}에게 넘기기 →` : '🔍 메뉴 분석하기';
+  $('#pNext').textContent = ROOM ? '✅ 선택 완료' : who === 0 ? `${names[1]}에게 넘기기 →` : '🔍 메뉴 분석하기';
 }
 function pickTile(e) {
   const b = e.target.closest('.tile'); if (!b) return;
@@ -753,17 +811,21 @@ $('#slots').onclick = e => { const s = e.target.closest('.slot[data-k]'); if (!s
 $('#nopeRow').onclick = e => { const s = e.target.closest('span[data-k]'); if (!s) return; nopes[who].delete(s.dataset.k); tick(380); renderPick(true); };
 $('#pM').onclick = () => { hop($('#pM')); setMood($('#pM'), 'happy', 900); tick(700); };
 $('#start').onclick = e => {
+  leaveRoom();
   names[0] = $('#n0').value.trim() || '나'; names[1] = $('#n1').value.trim() || '친구';
   if (names[0] === names[1]) names[1] += '2';
   who = 0; mode = 'like'; likes.forEach(s => s.clear()); nopes.forEach(s => s.clear());
   burst(e.clientX, e.clientY, ['🍕','🍣','🍗','🍜','💖'], 9); tick(660); renderPick(); show('s-pick');
 };
-$('#pNext').onclick = async () => {
-  if (who === 0) { who = 1; mode = 'like'; renderPick(); window.scrollTo({top:0}); tick(500); return; }
+async function analyzing() {
   show('s-load');
   const msgs = ['날씨를 살펴보는 중… 🌤️', `${josa(names[0], '과', '와')} ${names[1]}의 취향을 비교하는 중… 👫`, '딱 맞는 메뉴를 고르는 중… 🍽️'];
   for (const m of msgs) { $('#loadTxt').textContent = m; tick(400 + msgs.indexOf(m) * 150); await wait(750); }
-  compute(); show('s-res'); reveal();
+}
+$('#pNext').onclick = async () => {
+  if (ROOM) return submitPicks();
+  if (who === 0) { who = 1; mode = 'like'; renderPick(); window.scrollTo({top:0}); tick(500); return; }
+  await analyzing(); compute(); show('s-res'); reveal();
 };
 
 // ---------- 점수 계산 ----------
@@ -788,6 +850,10 @@ function compute() {
   }).sort((x, y) => y.total - x.total).slice(0, 5);
   const max = raw[0].total;
   R = raw.map(r => ({ ...r, pct: max > 0 ? Math.max(30, Math.round(r.total / max * 97)) : 50, reasons: reasons(r) }));
+  resWx = { w:wxOf(), t:wxText() };
+  setupResult();
+}
+function setupResult() {
   cur = 0; busy = true; winner = null;
   $('#why').style.display = 'none'; $('#spin').disabled = true; $('#trophy').disabled = true;
   renderStage(); place();
@@ -883,23 +949,31 @@ async function reveal() {
 function announce(r) { winner = r; confetti(30); [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tick(f, .1), i * 90)); setTimeout(() => openWinner(buildWinner(r)), 500); }
 
 // ---------- 룰렛 ----------
-$('#spin').onclick = async () => {
-  if (busy) return; busy = true; $('#spin').disabled = true; $('#trophy').disabled = true;
-  $('#why').style.display = 'none';
+function pickTarget() {
   const top = R.slice(0, 3), wts = top.map(r => Math.pow(r.pct, 3)), sum = wts.reduce((a, b) => a + b, 0);
   let x = Math.random() * sum, target = 0;
   while (x > wts[target]) { x -= wts[target]; target++; }
+  return target;
+}
+$('#spin').onclick = () => {
+  if (busy) return; const t = pickTarget();
+  if (ROOM) ROOM.ch.send({ type:'broadcast', event:'spin', payload:{ target:t } }); // 친구 폰에서도 똑같이 돌아가요
+  runSpin(t);
+};
+async function runSpin(target) {
+  if (busy) return; busy = true; $('#spin').disabled = true; $('#trophy').disabled = true;
+  $('#why').style.display = 'none';
   const n = R.length, steps = n * 3 + ((target - cur + n) % n);
   for (let i = 0; i < steps; i++) { go(cur + 1, false, true); tick(500 + i * 12); await wait(60 + i * 10 + i * i * .4); }
   go(target, true); busy = false; $('#spin').disabled = false; $('#trophy').disabled = false;
   announce(R[target]);
-};
-$('#again').onclick = () => { closeWinner(); show('s-home'); heroLine(); };
+}
+$('#again').onclick = () => { closeWinner(); leaveRoom(); show('s-home'); heroLine(); };
 $('#trophy').onclick = () => winner && openWinner(buildWinner(winner));
 
 // ---------- 1등 팝업 카드 + 공유 ----------
 const modal = $('#modal'), wcard = $('#wcard');
-const buildWinner = r => ({ m:r.m, pct:r.pct, why:r.reasons[0].t, wx:wxOf(), wxl:wxText(), names:[names[0], names[1]] });
+const buildWinner = r => ({ m:r.m, pct:r.pct, why:r.reasons[0].t, wx:resWx.w, wxl:resWx.t, names:[names[0], names[1]] });
 function openWinner(w, opt = {}) {
   window._w = w;
   wcard.style.background = `linear-gradient(160deg,${w.m.c[0]},${w.m.c[1]})`;
@@ -932,19 +1006,21 @@ function shareUrl(w) {
   return u.toString();
 }
 async function copyText(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } }
-$('#shKakao').onclick = async () => {
-  const w = window._w, text = shareText(w), url = shareUrl(w);
-  if (navigator.share) { try { await navigator.share({ title: '오늘 저녁 뭐 먹지?', text, url }); } catch (e) {} return; } // 공유 시트에서 카카오톡을 고르면 돼요
-  const ok = await copyText(text + '\n' + url);
-  toast(ok ? '복사했어요! 카카오톡 대화방에 붙여넣기 하세요' : '이 브라우저에선 복사가 안 돼요');
-  if (ok && mobileUA) setTimeout(() => { location.href = 'kakaotalk://launch'; }, 700);
-};
-$('#shSms').onclick = async () => {
-  const w = window._w, body = shareText(w) + '\n' + shareUrl(w);
-  if (!mobileUA) { const ok = await copyText(body); return toast(ok ? '문자는 휴대폰에서 보낼 수 있어요. 내용은 복사했어요' : '문자는 휴대폰에서 보낼 수 있어요'); }
-  location.href = `sms:${iosUA ? '&' : '?'}body=${encodeURIComponent(body)}`;
-};
-$('#shCopy').onclick = async () => { const w = window._w; toast(await copyText(shareText(w) + '\n' + shareUrl(w)) ? '링크를 복사했어요 🔗' : '복사에 실패했어요'); };
+async function doShare(kind, text, url) {
+  if (kind === 'kakao') {
+    if (navigator.share) { try { await navigator.share({ title: '오늘 저녁 뭐 먹지?', text, url }); } catch (e) {} return; } // 공유 시트에서 카카오톡을 고르면 돼요
+    const ok = await copyText(text + '\n' + url);
+    toast(ok ? '복사했어요! 카카오톡 대화방에 붙여넣기 하세요' : '이 브라우저에선 복사가 안 돼요');
+    if (ok && mobileUA) setTimeout(() => { location.href = 'kakaotalk://launch'; }, 700);
+  } else if (kind === 'sms') {
+    const body = text + '\n' + url;
+    if (!mobileUA) { const ok = await copyText(body); return toast(ok ? '문자는 휴대폰에서 보낼 수 있어요. 내용은 복사했어요' : '문자는 휴대폰에서 보낼 수 있어요'); }
+    location.href = `sms:${iosUA ? '&' : '?'}body=${encodeURIComponent(body)}`;
+  } else toast(await copyText(text + '\n' + url) ? '링크를 복사했어요 🔗' : '복사에 실패했어요');
+}
+$('#shKakao').onclick = () => doShare('kakao', shareText(window._w), shareUrl(window._w));
+$('#shSms').onclick = () => doShare('sms', shareText(window._w), shareUrl(window._w));
+$('#shCopy').onclick = () => doShare('copy', shareText(window._w), shareUrl(window._w));
 // 카드를 이미지(1080×1350)로 그려요
 async function makeImage(w) {
   try { await document.fonts.ready; } catch (e) {}
@@ -982,6 +1058,133 @@ function checkRecv() {
   openWinner({ m, pct, why:m.d, wx, wxl:WXLABEL[wx], names:[nm('a'), nm('b')] }, { recv:true });
 }
 
+
+// ---------- 실시간 방: 친구가 자기 폰에서 직접 취향을 골라요 (Supabase Realtime · 데이터는 저장하지 않아요) ----------
+const SB_URL = 'https://gdpijktainvzrdwlsbqp.supabase.co', SB_KEY = 'sb_publishable_mn3XaGtlfUlvWMvjaOmTYQ_tayINnCv';
+const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const newCode = () => Array.from({ length:5 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('');
+const inviteUrl = code => `${location.origin}${location.pathname}?room=${code}`;
+const inviteText = () => `🍽️ ${names[0]}님이 오늘 저녁 메뉴를 같이 고르자고 해요!\n링크로 들어와서 내 취향을 골라주세요 👇`;
+let sbLib = null;
+const loadSb = () => sbLib || (sbLib = new Promise((res, rej) => {
+  if (window.supabase) return res(window.supabase);
+  const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js';
+  sc.onload = () => res(window.supabase); sc.onerror = () => { sbLib = null; rej(new Error('load')); }; document.head.appendChild(sc);
+}));
+async function openRoom(role, code, name) {
+  const lib = await loadSb(), client = lib.createClient(SB_URL, SB_KEY);
+  const ch = client.channel('dp-room-' + code, { config:{ broadcast:{ self:false }, presence:{ key: role + Math.random().toString(36).slice(2, 8) } } });
+  const room = ROOM = { role, code, client, ch, me:{ role, name, done:false }, host:null, guest:null, computed:false, shown:false };
+  ch.on('presence', { event:'sync' }, () => { if (ROOM === room) onSync(); });
+  ch.on('broadcast', { event:'spin' }, p => { if (ROOM === room && !busy && R.length && p.payload) runSpin(clamp(+p.payload.target || 0, 0, R.length - 1)); });
+  await new Promise((res, rej) => ch.subscribe(st => { if (st === 'SUBSCRIBED') res(); else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') rej(new Error(st)); }));
+  await ch.track(room.me);
+}
+const setMe = patch => { if (!ROOM) return; Object.assign(ROOM.me, patch); return ROOM.ch.track(ROOM.me); };
+function leaveRoom() {
+  if (!ROOM) return; const r = ROOM; ROOM = null; clearTimeout(r.timer);
+  try { r.ch.untrack(); r.client.removeChannel(r.ch); } catch (e) {}
+  if (new URLSearchParams(location.search).get('room')) history.replaceState(null, '', location.pathname);
+}
+function onSync() {
+  const all = Object.values(ROOM.ch.presenceState()).flat();
+  ROOM.host = all.find(m => m.role === 'host') || null; ROOM.guest = all.find(m => m.role === 'guest') || null;
+  if (ROOM.role === 'host') hostSync(); else guestSync();
+}
+const onScreen = id => $('#' + id).classList.contains('on');
+// --- 방장 ---
+function hostSync() {
+  const g = ROOM.guest;
+  if (g) { names[1] = String(g.name || '친구').slice(0, 6); if (names[1] === names[0]) names[1] += '2'; }
+  renderLobby(); renderWait();
+  if (ROOM.me.done && g && g.done && g.picks && !ROOM.computed) hostCompute(g);
+}
+function renderLobby() {
+  if (!ROOM || ROOM.role !== 'host') return;
+  $('#lbCode').textContent = ROOM.code; $('#lbLink').textContent = inviteUrl(ROOM.code);
+  const st = $('#lbStatus'), g = ROOM.guest;
+  st.classList.toggle('ok', !!g);
+  st.innerHTML = g ? `<span class="dot"></span>👋 ${esc(names[1])}님이 들어왔어요!` : '<span class="dot"></span>친구를 기다리는 중…';
+}
+async function hostCompute(g) {
+  ROOM.computed = true; const room = ROOM;
+  const okK = a => new Set((Array.isArray(a) ? a : []).filter(k => TN[k]));
+  likes[1] = new Set([...okK(g.picks.likes)].slice(0, MAXL)); nopes[1] = new Set([...okK(g.picks.nopes)].slice(0, MAXN));
+  if (!likes[1].size) { ROOM.computed = false; return; }
+  compute();
+  const payload = { names:[names[0], names[1]], wx:resWx, R:R.map(r => ({ i:MENUS.indexOf(r.m), pct:r.pct, w:{ s:r.w.s, why:r.w.why }, a:r.a, b:r.b, reasons:r.reasons })) };
+  setMe({ res:payload });
+  await analyzing(); if (ROOM !== room) return; show('s-res'); reveal();
+}
+// --- 초대받은 친구 ---
+function guestSync() {
+  const h = ROOM.host;
+  if (h) { names[0] = String(h.name || '친구').slice(0, 6); clearTimeout(ROOM.timer); }
+  if (onScreen('s-join')) renderJoin();
+  renderWait();
+  if (h && h.res && !ROOM.shown) applyResult(h.res);
+}
+function renderJoin() {
+  const h = ROOM.host;
+  $('#jInfo').innerHTML = h ? `<b>${esc(names[0])}</b>님이 저녁 메뉴를 같이 고르자고 해요 🍽️<small>이름을 확인하고 입장해 주세요</small>` : '방에 연결하는 중…';
+  $('#jGo').disabled = !h; $('#jMissing').style.display = 'none';
+}
+async function applyResult(res) {
+  ROOM.shown = true; const room = ROOM;
+  names[0] = res.names[0]; names[1] = res.names[1]; resWx = res.wx;
+  R = res.R.map(x => ({ m:MENUS[x.i], pct:x.pct, w:x.w, a:x.a, b:x.b, reasons:x.reasons }));
+  setupResult(); await analyzing(); if (ROOM !== room) return; show('s-res'); reveal();
+}
+// --- 취향 제출 ---
+function submitPicks() {
+  tick(700);
+  setMe({ done:true, ...(ROOM.role === 'guest' ? { picks:{ likes:[...likes[who]], nopes:[...nopes[who]] } } : {}) });
+  show('s-wait'); renderWait(); onSync();
+}
+function renderWait() {
+  if (!ROOM || !onScreen('s-wait')) return;
+  const host = ROOM.role === 'host', o = host ? ROOM.guest : ROOM.host, oname = esc(host ? names[1] : names[0]);
+  $('#wtM').innerHTML = $('#wtM').innerHTML || mascot(...SKIN[host ? 0 : 1]);
+  let t, sub = '', mood = 'idle';
+  if (!o) { t = host ? '친구가 아직 입장하지 않았어요' : '방장과 연결이 끊겼어요'; sub = host ? '링크를 다시 보내 볼까요?' : '방장에게 다시 링크를 받아 주세요'; mood = 'sad'; }
+  else if (!o.done) { t = `${oname}님이 고르는 중이에요 ✍️`; sub = '둘 다 끝나면 결과가 바로 나와요'; }
+  else { t = '둘 다 완료! 결과를 만드는 중…'; mood = 'happy'; }
+  $('#wtTxt').innerHTML = t; $('#wtSub').textContent = sub; $('#wtShare').style.display = host && !o ? '' : 'none';
+  setMood($('#wtM'), mood, 1800);
+}
+$('#wtShare').onclick = () => doShare('kakao', inviteText(), inviteUrl(ROOM.code));
+$('#wtLeave').onclick = () => { leaveRoom(); show('s-home'); heroLine(); };
+// --- 버튼 연결 ---
+$('#invite').onclick = async e => {
+  const b = $('#invite'); names[0] = $('#n0').value.trim() || '나'; names[1] = '친구';
+  likes.forEach(s => s.clear()); nopes.forEach(s => s.clear()); who = 0; mode = 'like';
+  b.disabled = true; b.textContent = '방 만드는 중…'; leaveRoom();
+  try { await openRoom('host', newCode(), names[0]); $('#lbM').innerHTML = mascot(...SKIN[0]); renderLobby(); show('s-lobby'); burst(e.clientX, e.clientY, ['💌','🍽️','✨'], 8); tick(660); }
+  catch (err) { ROOM = null; toast('연결에 실패했어요. 잠시 후 다시 시도해 주세요'); }
+  b.disabled = false; b.textContent = '👫 친구 초대해서 같이 하기';
+};
+$('#lbKakao').onclick = () => doShare('kakao', inviteText(), inviteUrl(ROOM.code));
+$('#lbSms').onclick = () => doShare('sms', inviteText(), inviteUrl(ROOM.code));
+$('#lbCopy').onclick = () => doShare('copy', inviteText(), inviteUrl(ROOM.code));
+$('#lbGo').onclick = () => { who = 0; renderPick(); show('s-pick'); tick(500); };
+$('#lbBack').onclick = () => { leaveRoom(); show('s-home'); heroLine(); };
+$('#jGo').onclick = () => {
+  let nm = $('#jName').value.trim() || '친구'; if (nm === names[0]) nm += '2'; names[1] = nm;
+  who = 1; mode = 'like'; likes[1].clear(); nopes[1].clear(); setMe({ name:nm });
+  renderPick(); show('s-pick'); tick(600);
+};
+$('#jNew').onclick = () => { leaveRoom(); show('s-home'); heroLine(); };
+async function joinFlow(code) {
+  $('#jM').innerHTML = mascot(...SKIN[1]); show('s-join'); $('#jGo').disabled = true;
+  try { await openRoom('guest', code, '친구'); }
+  catch (e) { ROOM = null; $('#jInfo').textContent = '연결에 실패했어요. 잠시 후 다시 열어 주세요'; $('#jMissing').style.display = 'flex'; return; }
+  ROOM.timer = setTimeout(() => { if (ROOM && !ROOM.host) { $('#jInfo').innerHTML = '방을 찾을 수 없어요<small>방장이 방을 닫았거나 링크가 달라요</small>'; $('#jMissing').style.display = 'flex'; setMood($('#jM'), 'sad', 4000); } }, 7000);
+}
+function checkRoom() {
+  const code = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
+  if (/^[A-Z0-9]{5}$/.test(code)) joinFlow(code);
+}
+
 // ---------- 모바일 기능 ----------
 const coarse = matchMedia('(pointer:coarse)').matches;
 function enableTilt() {
@@ -1004,7 +1207,7 @@ $('#start').addEventListener('click', enableTilt);
 addEventListener('resize', () => place && R.length && place());
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-startWeather(); checkRecv();
+startWeather(); checkRecv(); checkRoom();
 </script>
 </body>
 </html>
