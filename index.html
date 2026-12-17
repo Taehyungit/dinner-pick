@@ -202,6 +202,9 @@
   .art{position:relative;height:150px;margin-top:50px;transform:translateZ(55px)}
   .art .main{position:absolute;left:50%;top:50%;font-size:6.4rem;transform:translate(-50%,-50%);filter:drop-shadow(0 16px 10px rgba(20,30,60,.3));animation:float 3.2s ease-in-out infinite;line-height:1}
   @keyframes float{50%{transform:translate(-50%,-57%)}}
+  svg.art-i{width:1em;height:1em;display:block;overflow:visible}
+  h4 svg.art-i,.msg svg.art-i{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.14em}
+  .heroPop svg.art-i{filter:none}
   .art .acc{position:absolute;right:2px;bottom:10px;font-size:2.2rem;animation:bob 2.4s ease-in-out infinite}
   .art .shadow{position:absolute;left:50%;bottom:2px;width:104px;height:14px;margin-left:-52px;border-radius:50%;background:rgba(20,30,60,.22);filter:blur(6px)}
   .name{font-size:2rem;font-weight:800;letter-spacing:-.05em;margin-top:4px;transform:translateZ(35px)}
@@ -534,12 +537,17 @@ const TAGS = [['spicy','🌶️','매콤'],['soup','🍲','국물'],['meat','�
               ['light','🥗','가벼운'],['heavy','🧈','든든·기름진'],['seafood','🦐','해산물'],['fried','🍗','튀김'],['western','🍕','양식'],['korean','🥘','한식'],['japan','🍣','일식']];
 const TN = Object.fromEntries(TAGS.map(t => [t[0], t[2]]));
 // w: warm=추울 때 좋음 / cool=더울 때 좋음, r: 비 오는 날 인기
+const ART = {
+  ttk: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sc" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#ff8a55"/><stop offset="1" stop-color="#d93a1c"/></radialGradient><linearGradient id="rk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf3"/><stop offset="1" stop-color="#ffd8c4"/></linearGradient><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eadccf"/></linearGradient></defs><ellipse cx="50" cy="90" rx="38" ry="5" fill="rgba(0,0,0,.16)"/><path d="M8 52 Q10 90 50 91 Q90 90 92 52Z" fill="url(#bw)" stroke="#d9c6b4" stroke-width="2"/><ellipse cx="50" cy="52" rx="42" ry="21" fill="#fff" stroke="#d9c6b4" stroke-width="2"/><ellipse cx="50" cy="53" rx="36" ry="16.5" fill="url(#sc)"/><g stroke="#e0775a" stroke-width="1.2"><rect x="22" y="44" width="26" height="11" rx="5.5" fill="url(#rk)" transform="rotate(-18 35 49)"/><rect x="48" y="40" width="26" height="11" rx="5.5" fill="url(#rk)" transform="rotate(12 61 45)"/><rect x="60" y="52" width="24" height="11" rx="5.5" fill="url(#rk)" transform="rotate(-14 72 57)"/><rect x="26" y="56" width="26" height="11" rx="5.5" fill="url(#rk)" transform="rotate(8 39 61)"/><rect x="46" y="55" width="24" height="11" rx="5.5" fill="url(#rk)" transform="rotate(-24 58 60)"/></g><path d="M18 52 l12 -4 l-3 11 z" fill="#f5b85a" stroke="#d28a2c" stroke-width="1.2" stroke-linejoin="round"/><path d="M70 44 l12 4 l-10 7 z" fill="#f5b85a" stroke="#d28a2c" stroke-width="1.2" stroke-linejoin="round"/><g fill="none" stroke="#5cc45c" stroke-width="2.4"><circle cx="42" cy="50" r="2.4"/><circle cx="66" cy="49" r="2.4"/><circle cx="52" cy="64" r="2.4"/><circle cx="30" cy="62" r="2.4"/></g><g fill="#fff3d6"><circle cx="38" cy="47" r="1"/><circle cx="56" cy="45" r="1"/><circle cx="70" cy="58" r="1"/><circle cx="46" cy="62" r="1"/><circle cx="62" cy="57" r="1"/></g><path d="M40 28 q-4 -6 0 -12 M52 26 q-4 -6 0 -12 M64 28 q-4 -6 0 -12" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3" stroke-linecap="round"/></svg>`,
+  katsu: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8c862"/><stop offset="1" stop-color="#d98a22"/></linearGradient><linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e9e1d8"/></linearGradient></defs><ellipse cx="50" cy="90" rx="42" ry="5" fill="rgba(0,0,0,.16)"/><ellipse cx="50" cy="66" rx="45" ry="24" fill="url(#pl)" stroke="#d9cfc4" stroke-width="2"/><ellipse cx="50" cy="64" rx="37" ry="18" fill="#fffaf1" stroke="#eee3d4" stroke-width="1.5"/><g fill="none" stroke="#8fd36a" stroke-width="3" stroke-linecap="round"><path d="M12 66 q6 -10 12 -2"/><path d="M14 72 q7 -9 14 -1"/><path d="M10 60 q7 -8 12 -1"/><path d="M18 62 q6 -9 12 0"/><path d="M20 70 q6 -8 12 -1"/></g><g transform="rotate(-8 39.0 72)"><rect x="30.0" y="30" width="11" height="40" rx="4.5" fill="url(#gd)" stroke="#bf7a1e" stroke-width="1.4"/><rect x="32.0" y="64" width="7" height="4" rx="2" fill="#fff0cf"/><circle cx="35.0" cy="40" r="1" fill="#a8661a"/><circle cx="34.0" cy="52" r="1" fill="#a8661a"/><path d="M32.0 36 q3 -3 6 0" fill="none" stroke="#ffe19a" stroke-width="1.6" stroke-linecap="round"/></g><g transform="rotate(-4 50.5 72)"><rect x="41.5" y="30" width="11" height="40" rx="4.5" fill="url(#gd)" stroke="#bf7a1e" stroke-width="1.4"/><rect x="43.5" y="64" width="7" height="4" rx="2" fill="#fff0cf"/><circle cx="46.5" cy="40" r="1" fill="#a8661a"/><circle cx="45.5" cy="52" r="1" fill="#a8661a"/><path d="M43.5 36 q3 -3 6 0" fill="none" stroke="#ffe19a" stroke-width="1.6" stroke-linecap="round"/></g><g transform="rotate(0 62.0 72)"><rect x="53.0" y="30" width="11" height="40" rx="4.5" fill="url(#gd)" stroke="#bf7a1e" stroke-width="1.4"/><rect x="55.0" y="64" width="7" height="4" rx="2" fill="#fff0cf"/><circle cx="58.0" cy="40" r="1" fill="#a8661a"/><circle cx="57.0" cy="52" r="1" fill="#a8661a"/><path d="M55.0 36 q3 -3 6 0" fill="none" stroke="#ffe19a" stroke-width="1.6" stroke-linecap="round"/></g><g transform="rotate(4 73.5 72)"><rect x="64.5" y="30" width="11" height="40" rx="4.5" fill="url(#gd)" stroke="#bf7a1e" stroke-width="1.4"/><rect x="66.5" y="64" width="7" height="4" rx="2" fill="#fff0cf"/><circle cx="69.5" cy="40" r="1" fill="#a8661a"/><circle cx="68.5" cy="52" r="1" fill="#a8661a"/><path d="M66.5 36 q3 -3 6 0" fill="none" stroke="#ffe19a" stroke-width="1.6" stroke-linecap="round"/></g><g transform="rotate(8 85.0 72)"><rect x="76.0" y="30" width="11" height="40" rx="4.5" fill="url(#gd)" stroke="#bf7a1e" stroke-width="1.4"/><rect x="78.0" y="64" width="7" height="4" rx="2" fill="#fff0cf"/><circle cx="81.0" cy="40" r="1" fill="#a8661a"/><circle cx="80.0" cy="52" r="1" fill="#a8661a"/><path d="M78.0 36 q3 -3 6 0" fill="none" stroke="#ffe19a" stroke-width="1.6" stroke-linecap="round"/></g><path d="M30 44 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l4 4" fill="none" stroke="#6b3a1d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><path d="M72 80 a12 12 0 0 1 20 -2 z" fill="#ffe45c" stroke="#e0b81c" stroke-width="1.5" transform="rotate(-8 82 80)"/></svg>`
+};
+const artHTML = (m, cls = '') => m.svg ? ART[m.svg].replace('<svg ', `<svg class="art-i ${cls}" `) : m.e;
 const MENUS = [
  {n:'김치찌개',e:'🍲',a:'🔥',t:['spicy','soup','rice','meat','korean'],w:'warm',d:'칼칼한 국물에 밥 한 공기, 실패 확률이 가장 낮은 메뉴예요.',c:['#ffd1c4','#ff8f70']},
  {n:'된장찌개',e:'🥘',a:'🌿',t:['soup','rice','light','korean'],w:'warm',d:'구수하고 속이 편해서 누구와 가도 무난해요.',c:['#f6e0b5','#d9a860']},
  {n:'삼겹살',e:'🥓',a:'🔥',t:['meat','heavy','rice','korean'],d:'함께 굽고 먹으며 수다 떨기 좋은, 대화가 길어지는 메뉴예요.',c:['#ffd6d6','#ff9a9a']},
  {n:'치킨',e:'🍗',a:'🍺',t:['fried','meat','heavy'],d:'바삭한 튀김은 누구나 좋아하는 만장일치 메뉴예요.',c:['#ffe7a8','#ffb83d']},
- {n:'떡볶이',e:'🍢',a:'🌶️',t:['spicy','heavy','fried','korean'],d:'매콤달콤한 맛으로 스트레스를 한 번에 날려줘요.',c:['#ffc9bd','#ff6b4a']},
+ {n:'떡볶이',e:'🥘',svg:'ttk',a:'🌶️',t:['spicy','heavy','fried','korean'],d:'매콤달콤한 맛으로 스트레스를 한 번에 날려줘요.',c:['#ffc9bd','#ff6b4a']},
  {n:'라멘',e:'🍜',a:'♨️',t:['noodle','soup','heavy','japan'],w:'warm',r:true,d:'진한 국물 한 그릇이면 하루 피로가 풀려요.',c:['#ffe3b8','#f2a65a']},
  {n:'쌀국수',e:'🍜',a:'🌿',t:['noodle','soup','light'],w:'warm',r:true,d:'깔끔한 국물이라 부담 없이 따뜻하게 먹을 수 있어요.',c:['#d8f0c8','#8fd16f']},
  {n:'냉면',e:'🍜',a:'🧊',t:['noodle','light'],w:'cool',d:'시원한 육수가 입맛을 확 살려줘요.',c:['#d4ecff','#7cc4ff']},
@@ -551,7 +559,7 @@ const MENUS = [
  {n:'파스타',e:'🍝',a:'🍅',t:['western','noodle'],d:'분위기 내기 좋고 메뉴가 다양해서 취향 맞추기 쉬워요.',c:['#ffd5c2','#ff8a63']},
  {n:'샐러드',e:'🥗',a:'🥑',t:['light','western'],w:'cool',d:'가볍게 먹고 속이 편한 저녁이 필요할 때 좋아요.',c:['#d9f5c8','#7fd36b']},
  {n:'샌드위치',e:'🥪',a:'🥬',t:['light','western'],d:'부담 없이 먹기 좋은 가벼운 한 끼예요.',c:['#fff0c2','#f0cf6a']},
- {n:'돈까스',e:'🍖',a:'🥢',t:['fried','meat','heavy','rice','japan'],d:'바삭한 튀김과 밥이라 거의 모두가 좋아해요.',c:['#ffe0ad','#e9a43e']},
+ {n:'돈까스',e:'🍽️',svg:'katsu',a:'🥢',t:['fried','meat','heavy','rice','japan'],d:'바삭한 튀김과 밥이라 거의 모두가 좋아해요.',c:['#ffe0ad','#e9a43e']},
  {n:'카레',e:'🍛',a:'🌶️',t:['rice','spicy','japan'],w:'warm',d:'향신료 향이 식욕을 돋우는 든든한 밥 요리예요.',c:['#ffe69a','#f0b429']},
  {n:'칼국수',e:'🥟',a:'♨️',t:['noodle','soup','light','korean'],w:'warm',r:true,d:'뜨끈한 국물에 쫄깃한 면, 비 오는 날의 대표 메뉴예요.',c:['#f4ecd6','#d6c28a']},
  {n:'해물파전',e:'🥞',a:'🍶',t:['fried','seafood','korean'],r:true,d:'지글지글 부치는 소리와 함께 막걸리 생각나는 메뉴예요.',c:['#ffe6a8','#e6b53c']},
@@ -762,7 +770,7 @@ hero.addEventListener('pointermove', e => {
 hero.addEventListener('pointerleave', () => { plate.style.setProperty('--hx', '0deg'); plate.style.setProperty('--hy', '0deg'); });
 plate.onclick = e => {
   const m = MENUS[Math.floor(Math.random() * MENUS.length)];
-  const pop = $('#heroE'); pop.textContent = m.e; pop.classList.remove('go'); void pop.offsetWidth; pop.classList.add('go');
+  const pop = $('#heroE'); pop.innerHTML = artHTML(m); pop.classList.remove('go'); void pop.offsetWidth; pop.classList.add('go');
   $('#say').textContent = `${m.n} 어때요? 🤤`;
   hop($('#heroM')); setMood(hero, 'happy', 1200);
   burst(e.clientX, e.clientY, [m.e, m.a, '✨', '💖'], 9); tick(500 + Math.random() * 400);
@@ -882,7 +890,7 @@ function renderStage() {
       <div class="front" style="background:linear-gradient(160deg,${r.m.c[0]},${r.m.c[1]})">
         <div class="rk">#${i + 1}</div>
         <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(27,35,51,.14)" stroke-width="4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#1b2333" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(r.pct * .974).toFixed(1)} 100"/></svg><b>${r.pct}</b></div>
-        <div class="art"><span class="main">${r.m.e}</span><span class="acc">${r.m.a}</span><div class="shadow"></div></div>
+        <div class="art"><span class="main">${artHTML(r.m)}</span><span class="acc">${r.m.a}</span><div class="shadow"></div></div>
         <div class="name">${r.m.n}</div>
         <div class="tags">${r.m.t.slice(0,3).map(t => `<span>${TN[t]}</span>`).join('')}</div>
       </div></div></div></div>`).join('');
@@ -903,7 +911,7 @@ function renderWhy(fate) {
   const r = R[cur], A = esc(names[0]), B = esc(names[1]);
   const w = clamp(Math.round((r.w.s + 3) / 6 * 100), 8, 100), a = clamp(Math.round((r.a + 3) / 12 * 100), 8, 100), b = clamp(Math.round((r.b + 3) / 12 * 100), 8, 100);
   const el = $('#why'); el.style.display = 'block';
-  el.innerHTML = `<div class="whyHead"><div class="mw" id="wM">${mascot(...SKIN[0])}</div><div><h4>${r.m.e} ${r.m.n}${cur === 0 ? ' · 1순위' : ''}</h4>
+  el.innerHTML = `<div class="whyHead"><div class="mw" id="wM">${mascot(...SKIN[0])}</div><div><h4>${artHTML(r.m)} ${r.m.n}${cur === 0 ? ' · 1순위' : ''}</h4>
     <div class="lead">${fate ? '🎲 운명이 이 메뉴를 골랐어요!' : '모찌가 이 메뉴를 추천하는 이유'}</div></div></div>
     <div class="meters">
       <div class="meter"><b>🌤️ 날씨</b><div class="tr"><i data-w="${w}"></i></div></div>
@@ -977,7 +985,7 @@ const buildWinner = r => ({ m:r.m, pct:r.pct, why:r.reasons[0].t, wx:resWx.w, wx
 function openWinner(w, opt = {}) {
   window._w = w;
   wcard.style.background = `linear-gradient(160deg,${w.m.c[0]},${w.m.c[1]})`;
-  $('#wE').textContent = w.m.e; $('#wA').textContent = w.m.a; $('#wName').textContent = w.m.n;
+  $('#wE').innerHTML = artHTML(w.m); $('#wA').textContent = w.m.a; $('#wName').textContent = w.m.n;
   $('#wPct').textContent = `💘 궁합 ${w.pct}%`; $('#wWhy').innerHTML = w.why;
   $('#wDate').textContent = new Date().toLocaleDateString('ko-KR', {month:'long', day:'numeric', weekday:'short'});
   $('#wWho').innerHTML = `${esc(w.names[0])} & ${esc(w.names[1])}`; $('#wWx').textContent = `${WXICON[w.wx] || ''} ${w.wxl}`;
@@ -1031,7 +1039,10 @@ async function makeImage(w) {
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
   x.fillStyle = '#1b2333'; const pill = (t, cy, fs, fill, tc) => { x.font = `800 ${fs}px ${F}`; const tw = x.measureText(t).width + 70, h = fs * 1.9; x.fillStyle = fill; x.beginPath(); x.roundRect ? x.roundRect(S / 2 - tw / 2, cy - h / 2, tw, h, h / 2) : x.rect(S / 2 - tw / 2, cy - h / 2, tw, h); x.fill(); x.fillStyle = tc; x.fillText(t, S / 2, cy + fs * .35); };
   pill('👑 오늘의 저녁', 150, 44, '#1b2333', '#fff');
-  x.font = `400 400px ${EF}`; x.fillStyle = '#000'; x.shadowColor = 'rgba(20,30,60,.3)'; x.shadowBlur = 40; x.shadowOffsetY = 24; x.fillText(w.m.e, S / 2, 640); x.shadowColor = 'transparent';
+  x.shadowColor = 'rgba(20,30,60,.3)'; x.shadowBlur = 40; x.shadowOffsetY = 24;
+  if (w.m.svg) { try { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ART[w.m.svg]); await im.decode(); x.drawImage(im, S / 2 - 220, 230, 440, 440); } catch (e) { x.font = `400 400px ${EF}`; x.fillStyle = '#000'; x.fillText(w.m.e, S / 2, 640); } }
+  else { x.font = `400 400px ${EF}`; x.fillStyle = '#000'; x.fillText(w.m.e, S / 2, 640); }
+  x.shadowColor = 'transparent';
   x.font = `800 150px ${F}`; x.fillStyle = '#1b2333'; x.fillText(w.m.n, S / 2, 850);
   pill(`💘 궁합 ${w.pct}%`, 950, 44, 'rgba(255,255,255,.85)', '#1b2333');
   const plain = document.createElement('div'); plain.innerHTML = w.why; const why = plain.textContent;
