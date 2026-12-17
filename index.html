@@ -64,12 +64,12 @@
   .glass{position:relative;background:var(--glass);border:1px solid var(--edge);border-radius:28px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.55);
     -webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);padding:18px;margin-top:14px}
 
-  /* ---- 마스코트 모찌 ---- */
+  /* ---- 마스코트 꼬르 ---- */
   .mascot{width:100%;height:100%;overflow:visible;display:block}
   .mascot .body{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.4s ease-in-out infinite}
   @keyframes breathe{50%{transform:scale(1.035,.965)}}
-  .mascot .leaf{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3s ease-in-out infinite}
-  @keyframes sway{50%{transform:rotate(10deg)}}
+  .mascot .wave{transform-box:fill-box;transform-origin:0% 100%;animation:wave 2.4s ease-in-out infinite}
+  @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
   .mascot .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
   @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
   .mascot .e-h,.mascot .m-happy,.mascot .m-wow,.mascot .m-sad,.mascot .tear{display:none}
@@ -78,9 +78,9 @@
   .mascot[data-mood=happy] .m-happy,.mascot[data-mood=wow] .m-wow,.mascot[data-mood=sad] .m-sad,.mascot[data-mood=sad] .tear{display:block}
   .mascot[data-mood=wow] .e-n{transform:scale(1.15);transform-box:fill-box;transform-origin:center}
   .mascot .acc{display:none}
-  body[data-wx=rain] .mascot .a-rain,body[data-wx=snow] .mascot .a-snow,body[data-wx=snow] .mascot .a-scarf,body[data-cold=true] .mascot .a-scarf,
+  body[data-wx=rain] .mascot .a-rain,body[data-wx=snow] .mascot .a-flakes,body[data-wx=snow] .mascot .a-beanie,body[data-cold=true] .mascot .a-beanie,
   body[data-wx=sun] .mascot .a-sun,body[data-wx=night] .mascot .a-night,body[data-hot=true] .mascot .a-hot{display:block}
-  body[data-wx=rain] .mascot .leaf,body[data-wx=snow] .mascot .leaf,body[data-wx=night] .mascot .leaf{display:none}
+  body[data-wx=rain] .mascot .a-beanie,body[data-wx=night] .mascot .a-beanie{display:none}
   .mascot .a-hot{animation:sweat 1.6s ease-in infinite}
   @keyframes sweat{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(12px);opacity:0}}
   .jump{animation:jump .6s var(--spring)}
@@ -313,7 +313,7 @@
     .dock{position:static;padding:0;margin-top:18px;justify-content:flex-start;pointer-events:auto;grid-area:dock}
     .dock>*{max-width:none}.dock .big{max-width:420px}.dock .sq{flex:0 0 62px;max-width:62px}
     .dock .big:disabled{opacity:.7}
-    /* 홈: 왼쪽 정보 · 오른쪽 큰 모찌 */
+    /* 홈: 왼쪽 정보 · 오른쪽 큰 꼬르 */
     #s-home.on{grid-template-columns:minmax(380px,1fr) minmax(0,1.1fr);grid-template-areas:"hl hero" "bento hero" "dock hero";grid-template-rows:auto auto 1fr}
     .hl{grid-area:hl;font-size:4rem;margin:44px 0 6px}
     .bento{grid-area:bento;margin-top:18px}
@@ -322,7 +322,7 @@
     .plate{top:128px;width:262px;height:274px;margin-left:-131px}
     .heroPop{top:104px;font-size:4.2rem}
     .say{font-size:1.1rem;padding:12px 22px}
-    /* 취향 선택: 왼쪽 모찌·선택 트레이 · 오른쪽 큰 타일 */
+    /* 취향 선택: 왼쪽 꼬르·선택 트레이 · 오른쪽 큰 타일 */
     #s-pick.on{grid-template-columns:400px minmax(0,1fr);grid-template-areas:"steps steps" "who seg" "tray tiles" "dock tiles";grid-template-rows:auto auto auto 1fr}
     .steps{grid-area:steps;margin-top:10px}
     .who{grid-area:who;margin-top:20px}.who .mw{width:120px;height:150px}.bubble{font-size:1.15rem}
@@ -362,7 +362,7 @@
       <div class="halo"></div>
       <div class="orbit" id="orbit"></div>
       <div class="plate" id="plate"><div class="mw" id="heroM"></div><div class="heroPop" id="heroE">🍜</div></div>
-      <div class="say" id="say">모찌를 눌러보세요 👆</div>
+      <div class="say" id="say">꼬르를 눌러보세요 👆</div>
     </div>
     <div class="bento">
       <div class="glass span2">
@@ -484,37 +484,53 @@ const hasBatchim = s => { const c = String(s).trim().slice(-1).charCodeAt(0); re
 const josa = (s, withB, noB) => s + (hasBatchim(s) ? withB : noB);
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); }
 
-// ---------- 마스코트 '모찌' (말랑한 찹쌀떡, 날씨에 따라 옷차림이 바뀌어요) ----------
+// ---------- 마스코트 '꼬르' (말랑한 찹쌀떡, 날씨에 따라 옷차림이 바뀌어요) ----------
 let MID = 0;
-const MOCHI = [['#ffe4ee', '#ffb8d0'], ['#dff7e8', '#a6e3c0']];
-function mascot(c1 = MOCHI[0][0], c2 = MOCHI[0][1]) {
-  const id = 'mg' + (MID++), K = '#2d2640';
-  return `<svg class="mascot" viewBox="0 -26 120 152" data-mood="idle">
-  <defs><radialGradient id="${id}" cx=".34" cy=".26" r=".95"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
-  <ellipse cx="60" cy="114" rx="40" ry="6" fill="rgba(20,30,60,.22)"/>
+// 꼬르(KKORU): 말랑한 달걀형 찹쌀떡 요리사. 나무 숟가락을 들고 빨간 목수건을 둘렀어요. 날씨에 따라 옷차림이 바뀌어요.
+const KKORU = [['#fffdf7', '#ecd8b3', '#f2674a'], ['#f6fffa', '#cde6d6', '#4aa3f2']];
+const BODY_D = 'M70 8 C104 8 118 52 118 92 C118 124 98 142 70 142 C42 142 22 124 22 92 C22 52 36 8 70 8Z';
+function mascot(c1 = KKORU[0][0], c2 = KKORU[0][1], sc = KKORU[0][2]) {
+  const id = 'mg' + (MID++), K = '#1d1512', SD = 'rgba(150,100,50,.20)';
+  return `<svg class="mascot" viewBox="-26 -26 192 196" data-mood="idle">
+  <defs>
+    <radialGradient id="${id}b" cx=".34" cy=".24" r="1"><stop offset="0" stop-color="${c1}"/><stop offset=".6" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>
+    <radialGradient id="${id}c" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8f86" stop-opacity=".9"/><stop offset="1" stop-color="#ff8f86" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2a86c"/><stop offset="1" stop-color="#b06a30"/></linearGradient>
+    <clipPath id="${id}k"><path d="${BODY_D}"/></clipPath>
+  </defs>
+  <ellipse cx="68" cy="152" rx="52" ry="6.5" fill="rgba(110,80,40,.22)"/>
+  <g class="spoon">
+    <path d="M-3 88 L9 148" stroke="#a9622b" stroke-width="10.5" stroke-linecap="round"/><path d="M-3 88 L9 148" stroke="url(#${id}w)" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="-6" cy="62" rx="19.5" ry="27" transform="rotate(-5 -6 62)" fill="#a9622b"/><ellipse cx="-6" cy="62" rx="17.5" ry="25" transform="rotate(-5 -6 62)" fill="url(#${id}w)"/>
+    <ellipse cx="-5" cy="61" rx="12.5" ry="20" transform="rotate(-5 -5 61)" fill="#efc48f" opacity=".85"/><path d="M-9 48 q5 12 1 28 M-2 50 q3 10 0 22" fill="none" stroke="#c98a4c" stroke-width="1.2" opacity=".6"/>
+  </g>
+  <ellipse cx="50" cy="146" rx="15" ry="8.5" fill="${c2}"/><ellipse cx="90" cy="146" rx="15" ry="8.5" fill="${c2}"/>
+  <ellipse cx="49" cy="143.5" rx="13" ry="6.5" fill="${c1}"/><ellipse cx="91" cy="143.5" rx="13" ry="6.5" fill="${c1}"/>
   <g class="body">
-    <ellipse cx="42" cy="108" rx="11" ry="6.5" fill="${c2}"/><ellipse cx="78" cy="108" rx="11" ry="6.5" fill="${c2}"/>
-    <ellipse cx="12" cy="76" rx="6" ry="9.5" fill="${c1}" transform="rotate(22 12 76)"/><ellipse cx="108" cy="76" rx="6" ry="9.5" fill="${c1}" transform="rotate(-22 108 76)"/>
-    <path d="M60 14 C91 14 110 38 110 68 C110 95 91 109 60 109 C29 109 10 95 10 68 C10 38 29 14 60 14Z" fill="url(#${id})"/>
-    <ellipse cx="38" cy="38" rx="15" ry="8" fill="#fff" opacity=".75" transform="rotate(-28 38 38)"/>
-    <g class="leaf"><path d="M60 16 Q58 4 61 -4" stroke="#3fae68" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M61 -3 Q76 -14 86 -1 Q72 9 61 -3Z" fill="#6fd08a"/></g>
-    <ellipse cx="31" cy="78" rx="8.5" ry="5.5" fill="#ff8fb0" opacity=".55"/><ellipse cx="89" cy="78" rx="8.5" ry="5.5" fill="#ff8fb0" opacity=".55"/>
+    <path d="${BODY_D}" fill="url(#${id}b)"/>
+    <g clip-path="url(#${id}k)"><ellipse cx="104" cy="118" rx="34" ry="44" fill="${SD}" opacity=".55"/><ellipse cx="44" cy="30" rx="16" ry="9" transform="rotate(-30 44 30)" fill="#fff" opacity=".8"/></g>
+    <ellipse cx="40" cy="70" rx="12" ry="9" fill="url(#${id}c)"/><ellipse cx="100" cy="70" rx="12" ry="9" fill="url(#${id}c)"/>
     <g class="e-n">
-      <g transform="translate(43 66)"><g class="eye"><ellipse rx="6.5" ry="8.5" fill="${K}"/><circle class="pu" cx="-1.8" cy="-3" r="3" fill="#fff"/><circle cx="2.4" cy="3" r="1.5" fill="#fff"/></g></g>
-      <g transform="translate(77 66)"><g class="eye"><ellipse rx="6.5" ry="8.5" fill="${K}"/><circle class="pu" cx="-1.8" cy="-3" r="3" fill="#fff"/><circle cx="2.4" cy="3" r="1.5" fill="#fff"/></g></g>
+      <g transform="translate(52 61)"><g class="eye"><ellipse rx="6.3" ry="6.8" fill="${K}"/><circle class="pu" cx="-1.8" cy="-2.2" r="2.1" fill="#fff"/></g></g>
+      <g transform="translate(88 61)"><g class="eye"><ellipse rx="6.3" ry="6.8" fill="${K}"/><circle class="pu" cx="-1.8" cy="-2.2" r="2.1" fill="#fff"/></g></g>
     </g>
-    <g class="e-h" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"><path d="M35 69 Q43 59 51 69"/><path d="M69 69 Q77 59 85 69"/></g>
-    <path class="m-idle" d="M54 79 Q60 86 66 79" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>
-    <path class="m-happy" d="M51 77 Q60 96 69 77 Z" fill="#ff6f8f" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>
-    <ellipse class="m-wow" cx="60" cy="83" rx="4.5" ry="6" fill="#ff6f8f" stroke="${K}" stroke-width="2.5"/>
-    <path class="m-sad" d="M53 88 Q60 80 67 88" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>
-    <path class="tear" d="M90 72 Q96 82 90 88 Q84 82 90 72Z" fill="#7cc4ff"/>
-    <g class="acc a-scarf"><path d="M26 92 Q60 112 94 92 L96 104 Q60 124 24 104Z" fill="#ffcf5a"/><path d="M80 108 L88 130 L74 132 L72 112Z" fill="#ffcf5a"/><path d="M42 106 l2 12 M60 111 l0 12" stroke="#fff" stroke-width="3" opacity=".6"/></g>
-    <g class="acc a-snow"><path d="M18 40 Q20 6 60 4 Q100 6 102 40 Q60 30 18 40Z" fill="#ff5d73"/><rect x="16" y="34" width="88" height="13" rx="6.5" fill="#fff"/><circle cx="60" cy="-1" r="9" fill="#fff"/><text x="102" y="10" font-size="14">❄️</text><text x="6" y="20" font-size="11">❄️</text></g>
-    <g class="acc a-rain"><path d="M4 18 Q60 -54 116 18 Q102 7 88 18 Q74 7 60 18 Q46 7 32 18 Q18 7 4 18Z" fill="#5aa9ff"/><path d="M60 -22 L36 16 M60 -22 L84 16 M60 -22 L60 16" stroke="#fff" stroke-width="2" opacity=".35"/><circle cx="60" cy="-23" r="3.5" fill="#2d6bd6"/><text x="2" y="42" font-size="13">💧</text><text x="106" y="46" font-size="13">💧</text></g>
-    <g class="acc a-sun"><rect x="29" y="54" width="31" height="22" rx="9" fill="#1f2438"/><rect x="60" y="54" width="31" height="22" rx="9" fill="#1f2438"/><path d="M58 62 H62" stroke="#1f2438" stroke-width="3.5"/><path d="M35 60 l8 0 M66 60 l8 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/></g>
-    <g class="acc a-night"><path d="M18 42 Q26 -10 92 6 Q82 26 102 42 Q60 30 18 42Z" fill="#6c63e6"/><circle cx="93" cy="6" r="7.5" fill="#fff"/><g fill="#fff" font-size="15" font-weight="800"><text x="104" y="-6">z</text><text x="113" y="-17" font-size="11">z</text></g></g>
-    <path class="acc a-hot" d="M104 40 Q111 51 104 58 Q97 51 104 40Z" fill="#7cc4ff"/>
+    <g class="e-h" fill="none" stroke="${K}" stroke-width="3.6" stroke-linecap="round"><path d="M45 64 Q52 55 59 64"/><path d="M81 64 Q88 55 95 64"/></g>
+    <path class="m-idle" d="M61 72 Q70 80 79 72" fill="none" stroke="#5a3624" stroke-width="2.8" stroke-linecap="round"/>
+    <path class="m-happy" d="M60 71 Q70 87 80 71 Z" fill="#ff7d8f" stroke="#5a3624" stroke-width="2.6" stroke-linejoin="round"/>
+    <ellipse class="m-wow" cx="70" cy="76" rx="4.6" ry="6" fill="#ff7d8f" stroke="#5a3624" stroke-width="2.4"/>
+    <path class="m-sad" d="M61 80 Q70 71 79 80" fill="none" stroke="#5a3624" stroke-width="2.8" stroke-linecap="round"/>
+    <path class="tear" d="M96 70 Q102 80 96 86 Q90 80 96 70Z" fill="#8cc8ff"/>
+    <g class="scarf"><path d="M24 86 Q70 118 116 86 L119 99 Q70 136 21 99Z" fill="${sc}"/><path d="M24 86 Q70 118 116 86" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><path d="M62 122 Q50 128 38 142 L66 132Z" fill="${sc}"/><path d="M78 122 Q90 128 102 140 L74 132Z" fill="${sc}"/><path d="M62 122 Q50 128 38 142 M78 122 Q90 128 102 140" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/><ellipse cx="70" cy="120" rx="11.5" ry="9" fill="${sc}"/><ellipse cx="70" cy="120" rx="11.5" ry="9" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="1.6"/><path d="M64 118 q6 -4 12 0" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-linecap="round"/></g>
+    <path d="M29 100 Q18 108 6 118" stroke="${c2}" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M29 100 Q18 108 6 118" stroke="${c1}" stroke-width="13.5" stroke-linecap="round" fill="none"/>
+    <circle cx="4" cy="120" r="9.5" fill="${c2}"/><circle cx="3.5" cy="119" r="8.5" fill="${c1}"/><path d="M-2 117 q5 -3 10 0" fill="none" stroke="${c2}" stroke-width="1.2" opacity=".7"/>
+    <g class="wave"><path d="M112 100 Q126 92 134 70" stroke="${c2}" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M112 100 Q126 92 134 70" stroke="${c1}" stroke-width="14.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="136" cy="62" rx="10" ry="12.5" transform="rotate(14 136 62)" fill="${c2}"/><ellipse cx="136" cy="61" rx="9" ry="11.5" transform="rotate(14 136 61)" fill="${c1}"/><circle cx="128" cy="58" r="5" fill="${c1}"/></g>
+    <g class="acc a-beanie"><path d="M32 32 Q34 -8 70 -10 Q106 -8 108 32 Q70 24 32 32Z" fill="#ff5d73"/><rect x="30" y="27" width="80" height="13" rx="6.5" fill="#fff"/><circle cx="70" cy="-12" r="9" fill="#fff"/></g>
+    <g class="acc a-flakes"><text x="112" y="12" font-size="15">❄️</text><text x="6" y="22" font-size="12">❄️</text></g>
+    <g class="acc a-rain"><path d="M8 22 Q70 -56 132 22 Q116 10 101 22 Q85 10 70 22 Q55 10 39 22 Q24 10 8 22Z" fill="#5aa9ff"/><path d="M70 -26 L42 20 M70 -26 L98 20 M70 -26 L70 20" stroke="#fff" stroke-width="2" opacity=".35"/><circle cx="70" cy="-27" r="4" fill="#2d6bd6"/><text x="4" y="46" font-size="14">💧</text><text x="124" y="50" font-size="14">💧</text></g>
+    <g class="acc a-sun"><rect x="36" y="49" width="33" height="23" rx="10" fill="#1f2438"/><rect x="71" y="49" width="33" height="23" rx="10" fill="#1f2438"/><path d="M68 57 H72" stroke="#1f2438" stroke-width="3.5"/><path d="M42 55 l9 0 M77 55 l9 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/></g>
+    <g class="acc a-night"><path d="M30 36 Q38 -16 104 2 Q94 20 110 38 Q70 26 30 36Z" fill="#6c63e6"/><circle cx="104" cy="2" r="8" fill="#fff"/><g fill="#8a80ff" font-size="16" font-weight="800"><text x="116" y="-8">z</text><text x="126" y="-20" font-size="12">z</text></g></g>
+    <path class="acc a-hot" d="M112 38 Q119 49 112 56 Q105 49 112 38Z" fill="#7cc4ff"/>
   </g></svg>`;
 }
 function setMood(el, mood, ms = 1000) {
@@ -619,7 +635,7 @@ async function refreshWeather(userInit) {
   btn.classList.remove('spin'); renderWeather(true);
   if (userInit && locState === 'denied') toast('위치 권한이 꺼져 있어요. 브라우저 설정에서 허용해 주세요');
 }
-// 오늘 날씨를 한 단어로: 비 · 눈 · 해(맑음) · 구름 · 밤 → 배경, 모찌 옷차림, 장식이 모두 이 값을 따라가요
+// 오늘 날씨를 한 단어로: 비 · 눈 · 해(맑음) · 구름 · 밤 → 배경, 꼬르 옷차림, 장식이 모두 이 값을 따라가요
 function wxOf() {
   if (W.rain) return (W.snow || W.kind === 'cold') ? 'snow' : 'rain';
   if (W.day === false) return 'night';
@@ -634,7 +650,7 @@ function heroLine() {
   $('#say').textContent = t;
 }
 function wxText() { const w = wxOf(); return WXLABEL[w] + (W.feel !== null ? ` 체감 ${W.feel}°C` : ''); }
-// 날씨가 바뀌는 순간: 아이콘이 쏟아지고 모찌가 반응해요
+// 날씨가 바뀌는 순간: 아이콘이 쏟아지고 꼬르가 반응해요
 function weatherBurst(w) {
   const ic = {rain:'💧', snow:'❄️', sun:'☀️', night:'⭐', cloud:'☁️'}[w];
   for (let i = 0; i < 18; i++) { const s = document.createElement('span'); s.className = 'conf'; s.textContent = ic;
@@ -740,7 +756,7 @@ function tick(f = 600, v = .07) {
     o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + .13); } catch (e) {}
 }
 
-// ---------- 홈: 모찌 + 돌아가는 음식 궤도 ----------
+// ---------- 홈: 꼬르 + 돌아가는 음식 궤도 ----------
 $('#heroM').innerHTML = mascot();
 const hero = $('#hero'), plate = $('#plate'), orbit = $('#orbit');
 const OFOOD = ['🍕','🍣','🍗','🥟','🍔','🌮','🍜'];
@@ -780,7 +796,7 @@ orbit.addEventListener('click', e => { const o = e.target.closest('.oi'); if (!o
 // ---------- 취향 선택 (좋아요 최대 5개 · 싫어요 최대 3개) ----------
 const MAXL = 5, MAXN = 3;
 const TCOL = {spicy:'#ffc9c2', soup:'#ffe0b5', meat:'#ffc7d6', noodle:'#fff0b0', rice:'#e6f6c4', light:'#c9f2dd', heavy:'#ffd9b3', seafood:'#c6e6ff', fried:'#ffe79a', western:'#e2d4ff', korean:'#ffd3c4', japan:'#ffd6e8'};
-const names = ['나','친구'], SKIN = MOCHI;
+const names = ['나','친구'], SKIN = KKORU;
 const likes = [new Set(), new Set()], nopes = [new Set(), new Set()];
 let who = 0, mode = 'like', ROOM = null, resWx = { w:'sun', t:'' };
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo({top:0}); }
@@ -912,7 +928,7 @@ function renderWhy(fate) {
   const w = clamp(Math.round((r.w.s + 3) / 6 * 100), 8, 100), a = clamp(Math.round((r.a + 3) / 12 * 100), 8, 100), b = clamp(Math.round((r.b + 3) / 12 * 100), 8, 100);
   const el = $('#why'); el.style.display = 'block';
   el.innerHTML = `<div class="whyHead"><div class="mw" id="wM">${mascot(...SKIN[0])}</div><div><h4>${artHTML(r.m)} ${r.m.n}${cur === 0 ? ' · 1순위' : ''}</h4>
-    <div class="lead">${fate ? '🎲 운명이 이 메뉴를 골랐어요!' : '모찌가 이 메뉴를 추천하는 이유'}</div></div></div>
+    <div class="lead">${fate ? '🎲 운명이 이 메뉴를 골랐어요!' : '꼬르가 이 메뉴를 추천하는 이유'}</div></div></div>
     <div class="meters">
       <div class="meter"><b>🌤️ 날씨</b><div class="tr"><i data-w="${w}"></i></div></div>
       <div class="meter"><b>${A}</b><div class="tr"><i data-w="${a}"></i></div></div>
