@@ -7,22 +7,22 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="저녁뭐먹지">
+<meta name="apple-mobile-web-app-title" content="얌픽">
 <meta name="description" content="날씨와 친구들의 취향으로 오늘 저녁 메뉴를 골라드려요">
 <meta property="og:type" content="website">
-<meta property="og:title" content="오늘 저녁 뭐 먹지?">
+<meta property="og:title" content="얌픽 · 얌미가 골라주는 오늘의 저녁">
 <meta property="og:description" content="날씨와 친구들의 취향으로 오늘 저녁 메뉴를 골라드려요">
 <meta property="og:image" content="https://dinner-pick-three.vercel.app/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="아기 수달 얌미와 오늘 저녁 뭐 먹지? 제목">
+<meta property="og:image:alt" content="아기 수달 얌미와 얌픽 제목">
 <meta name="twitter:image" content="https://dinner-pick-three.vercel.app/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="icons/yummi.png?v=1">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<title>오늘 저녁 뭐 먹지?</title>
+<title>얌픽 · 얌미가 골라주는 오늘의 저녁</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -60,7 +60,7 @@
   .top{display:flex;align-items:center;justify-content:space-between;height:40px}
   .topr{display:flex;align-items:center;gap:8px}
   .mute{width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:1rem;cursor:pointer;display:grid;place-items:center;padding:0}
-  .brand{font-weight:800;font-size:1rem;display:flex;align-items:center;gap:6px}
+  .brand{font-weight:900;font-size:1.3rem;letter-spacing:-.03em;display:flex;align-items:center;gap:6px}
   .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-weight:700;font-size:.9rem;opacity:0;transform:translateY(-6px);transition:.5s var(--spring)}
   .chip.on{opacity:1;transform:none}
   .screen{display:none}
@@ -395,11 +395,11 @@
 <canvas id="bg"></canvas>
 <div class="grain"></div>
 <main>
-  <header class="top"><div class="brand">🍽️ 저녁뭐먹지</div><div class="topr"><button class="mute" id="histBtn" aria-label="지난 저녁 기록">📒</button><button class="mute" id="muteBtn" aria-label="효과음 끄기">🔊</button><div class="chip" id="wxChip"></div></div></header>
+  <header class="top"><div class="brand">🍽️ 얌픽</div><div class="topr"><button class="mute" id="histBtn" aria-label="지난 저녁 기록">📒</button><button class="mute" id="muteBtn" aria-label="효과음 끄기">🔊</button><div class="chip" id="wxChip"></div></div></header>
 
   <!-- 홈 -->
   <section class="screen on" id="s-home">
-    <h1 class="hl">오늘 저녁,<br><span>뭐 먹을까요?</span></h1>
+    <h1 class="hl">오늘 저녁,<br><span>얌미랑 골라요!</span></h1>
     <div class="hero" id="hero">
       <div class="halo"></div>
       <div class="orbit" id="orbit"></div>
@@ -1262,7 +1262,7 @@ function shareUrl(w) {
 async function copyText(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } }
 async function doShare(kind, text, url) {
   if (kind === 'kakao') {
-    if (navigator.share) { try { await navigator.share({ title: '오늘 저녁 뭐 먹지?', text, url }); } catch (e) {} return; } // 공유 시트에서 카카오톡을 고르면 돼요
+    if (navigator.share) { try { await navigator.share({ title: '얌픽 · 오늘의 저녁', text, url }); } catch (e) {} return; } // 공유 시트에서 카카오톡을 고르면 돼요
     const ok = await copyText(text + '\n' + url);
     toast(ok ? '복사했어요! 카카오톡 대화방에 붙여넣기 하세요' : '이 브라우저에선 복사가 안 돼요');
     if (ok && mobileUA) setTimeout(() => { location.href = 'kakaotalk://launch'; }, 700);
@@ -1307,12 +1307,12 @@ async function makeImage(w) {
 }
 $('#shMore').onclick = async () => {
   const w = window._w; toast('이미지를 만드는 중…'); const blob = await makeImage(w); if (!blob) return toast('이미지를 만들지 못했어요');
-  const file = new File([blob], '오늘의저녁.png', { type:'image/png' }), data = { files:[file], title:'오늘 저녁 뭐 먹지?', text:shareText(w) + '\n' + shareUrl(w) };
+  const file = new File([blob], '얌픽_오늘의저녁.png', { type:'image/png' }), data = { files:[file], title:'얌픽 · 오늘의 저녁', text:shareText(w) + '\n' + shareUrl(w) };
   if (navigator.canShare && navigator.canShare(data)) { try { await navigator.share(data); } catch (e) {} return; }
   downloadBlob(blob); toast('이 기기에선 바로 공유가 안 돼서 이미지를 저장했어요');
 };
 $('#shSave').onclick = async () => { const blob = await makeImage(window._w); if (blob) { downloadBlob(blob); toast('이미지를 저장했어요 ⬇️'); } };
-function downloadBlob(b) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = '오늘의저녁.png'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+function downloadBlob(b) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = '얌픽_오늘의저녁.png'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
 
 // 친구가 보낸 링크로 들어오면 그 친구의 1등 카드를 바로 보여줘요
 function checkRecv() {
