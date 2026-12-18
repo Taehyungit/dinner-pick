@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="얌픽">
-<meta name="description" content="날씨와 친구들의 취향으로 오늘 저녁 메뉴를 골라드려요">
+<meta name="description" content="날씨와 친구들의 취향으로 오늘 뭐먹을지 골라드려요">
 <meta property="og:type" content="website">
-<meta property="og:title" content="얌픽 · 얌미가 골라주는 오늘의 저녁">
-<meta property="og:description" content="날씨와 친구들의 취향으로 오늘 저녁 메뉴를 골라드려요">
+<meta property="og:title" content="얌픽 · 얌미가 골라주는 오늘의 메뉴">
+<meta property="og:description" content="날씨와 친구들의 취향으로 오늘 뭐먹을지 골라드려요">
 <meta property="og:image" content="https://dinner-pick-three.vercel.app/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
 <link rel="preload" as="image" href="icons/yummi.png?v=1">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<title>얌픽 · 얌미가 골라주는 오늘의 저녁</title>
+<title>얌픽 · 얌미가 골라주는 오늘의 메뉴</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -403,11 +403,11 @@
 <canvas id="bg"></canvas>
 <div class="grain"></div>
 <main>
-  <header class="top"><div class="brand">🍽️ 얌픽</div><div class="topr"><button class="mute" id="histBtn" aria-label="지난 저녁 기록">📒</button><button class="mute" id="muteBtn" aria-label="효과음 끄기">🔊</button><div class="chip" id="wxChip"></div></div></header>
+  <header class="top"><div class="brand">🍽️ 얌픽</div><div class="topr"><button class="mute" id="histBtn" aria-label="지난 메뉴 기록">📒</button><button class="mute" id="muteBtn" aria-label="효과음 끄기">🔊</button><div class="chip" id="wxChip"></div></div></header>
 
   <!-- 홈 -->
   <section class="screen on" id="s-home">
-    <h1 class="hl">오늘 저녁,<br><span>얌미랑 골라요!</span></h1>
+    <h1 class="hl">오늘 뭐먹지,<br><span>얌미랑 골라요!</span></h1>
     <div class="hero" id="hero">
       <div class="halo"></div>
       <div class="orbit" id="orbit"></div>
@@ -426,9 +426,9 @@
     <div class="dock stack"><button class="big" id="invite">👫 친구 초대해서 같이 하기</button><button class="big ghost sm" id="start">📱 한 폰으로 같이 하기</button></div>
   </section>
 
-  <!-- 지난 저녁 기록 -->
+  <!-- 지난 메뉴 기록 -->
   <section class="screen" id="s-hist">
-    <div class="rhead"><h2>📒 지난 저녁 기록</h2><small id="hSum"></small></div>
+    <div class="rhead"><h2>📒 지난 메뉴 기록</h2><small id="hSum"></small></div>
     <div class="hlist" id="hList"></div>
     <div class="dock"><button class="big" id="hBack">← 돌아가기</button><button class="big ghost sq" id="hClear" aria-label="기록 모두 지우기">🗑️</button></div>
   </section>
@@ -512,10 +512,10 @@
   <div class="mbg" id="mbg"></div>
   <div class="msheet">
     <button class="mx" id="mClose" aria-label="닫기">✕</button>
-    <div class="mlabel" id="mLabel">🎉 오늘의 저녁이 정해졌어요</div>
+    <div class="mlabel" id="mLabel">🎉 오늘의 메뉴이 정해졌어요</div>
     <div class="wwrap" id="wwrap"><div class="wcard" id="wcard">
       <div class="foil"></div><div class="shine"></div>
-      <div class="wtop"><span class="crown">👑 오늘의 저녁</span><span id="wDate"></span></div>
+      <div class="wtop"><span class="crown">👑 오늘의 메뉴</span><span id="wDate"></span></div>
       <div class="wart"><span class="m" id="wE"></span><span class="a" id="wA"></span><div class="wmas" id="wMas"></div></div>
       <div class="wname" id="wName"></div>
       <div class="wmatch" id="wPct"></div>
@@ -643,7 +643,7 @@ const MENUS = [
  {n:'피자',e:'🍕',a:'🧀',t:['western','heavy','fried'],d:'나눠 먹기 좋아서 친구와 함께할 때 딱이에요.',c:['#ffe0b0','#ff9d4a']},
  {n:'햄버거',e:'🍔',a:'🍟',t:['western','heavy','fried','meat'],d:'빠르고 든든하게 배를 채울 수 있어요.',c:['#ffe2b3','#e8a04a']},
  {n:'파스타',e:'🍝',a:'🍅',t:['western','noodle'],d:'분위기 내기 좋고 메뉴가 다양해서 취향 맞추기 쉬워요.',c:['#ffd5c2','#ff8a63']},
- {n:'샐러드',e:'🥗',a:'🥑',t:['light','western'],w:'cool',d:'가볍게 먹고 속이 편한 저녁이 필요할 때 좋아요.',c:['#d9f5c8','#7fd36b']},
+ {n:'샐러드',e:'🥗',a:'🥑',t:['light','western'],w:'cool',d:'가볍게 먹고 속이 편한 한 끼가 필요할 때 좋아요.',c:['#d9f5c8','#7fd36b']},
  {n:'샌드위치',e:'🥪',a:'🥬',t:['light','western'],d:'부담 없이 먹기 좋은 가벼운 한 끼예요.',c:['#fff0c2','#f0cf6a']},
  {n:'돈까스',e:'🍽️',svg:'katsu',a:'🥢',t:['fried','meat','heavy','rice','japan'],d:'바삭한 튀김과 밥이라 거의 모두가 좋아해요.',c:['#ffe0ad','#e9a43e']},
  {n:'카레',e:'🍛',a:'🌶️',t:['rice','spicy','japan'],w:'warm',d:'향신료 향이 식욕을 돋우는 든든한 밥 요리예요.',c:['#ffe69a','#f0b429']},
@@ -772,11 +772,11 @@ function wxOf() {
 // 날씨 → 얌미의 말투 (홈 · 취향 고르기 · 분석 중)
 const wxKey = () => { const w = wxOf(); if (w === 'rain' || w === 'snow') return w; if (W.dust) return 'dust'; if (W.wind >= 8) return 'wind'; if (W.fog) return 'fog';
   return W.kind === 'cold' ? 'cold' : w === 'sun' && W.kind === 'hot' ? 'hot' : w; };
-const WXASK = { rain:'비 오는 저녁이네요 ☔', snow:'눈 오는 저녁이에요 ⛄', sun:'날씨 좋은 저녁이에요 ☀️', hot:'너무 더워요 🥵', cold:'으슬으슬 추워요 🧣', cloud:'구름 낀 저녁이에요 ☁️', night:'깜깜한 저녁이에요 🌙', dust:'미세먼지가 심해요 😷', wind:'바람이 세게 불어요 💨', fog:'안개 낀 저녁이에요 🌫️' };
+const WXASK = { rain:'비 오는 날이네요 ☔', snow:'눈 오는 날이에요 ⛄', sun:'날씨 좋은 날이에요 ☀️', hot:'너무 더워요 🥵', cold:'으슬으슬 추워요 🧣', cloud:'구름 낀 날이에요 ☁️', night:'깜깜한 밤이에요 🌙', dust:'미세먼지가 심해요 😷', wind:'바람이 세게 불어요 💨', fog:'안개 낀 날이에요 🌫️' };
 const WXPICK = { rain:'비 오는 날엔', snow:'눈 오는 날엔', sun:'맑은 날엔', hot:'더운 날엔', cold:'추운 날엔', cloud:'흐린 날엔', night:'이런 밤엔', dust:'먼지 많은 날엔', wind:'바람 센 날엔', fog:'안개 낀 날엔' };
 const WXLOAD = { rain:'빗소리 들으며 메뉴를 찾는 중… ☔', snow:'눈을 털어내며 메뉴를 찾는 중… ⛄', sun:'햇살 아래 메뉴를 찾는 중… ☀️', hot:'땀을 식히며 시원한 메뉴를 찾는 중… 🥵', cold:'몸을 녹일 메뉴를 찾는 중… 🧣', cloud:'구름 사이로 메뉴를 찾는 중… ☁️', night:'별빛 아래 메뉴를 찾는 중… 🌙', dust:'마스크 쓰고 메뉴를 찾는 중… 😷', wind:'바람을 뚫고 메뉴를 찾는 중… 💨', fog:'안개 속에서 메뉴를 찾는 중… 🌫️' };
-const HERO_LINE = {sun:'햇살 좋은 저녁이에요 ☀️ 뭐 먹을까요?', rain:'비 오는 저녁엔 따끈한 국물이죠 ☔', snow:'눈이 와요 ⛄ 뜨끈한 게 최고예요', cloud:'구름 낀 저녁, 든든하게 먹어요 ☁️', night:'깜깜한 저녁, 배고파요 🌙',
-  hot:'너무 더워요 🥵 시원한 게 땡겨요', cold:'으슬으슬 추워요 🧣 따뜻한 게 필요해요', dust:'미세먼지 심해요 😷 칼칼한 게 당겨요', wind:'바람이 세요 💨 든든하게 먹어요', fog:'안개 낀 저녁 🌫️ 따뜻한 국물 어때요?'};
+const HERO_LINE = {sun:'햇살 좋은 날이에요 ☀️ 뭐 먹을까요?', rain:'비 오는 날엔 따끈한 국물이죠 ☔', snow:'눈이 와요 ⛄ 뜨끈한 게 최고예요', cloud:'구름 낀 날, 든든하게 먹어요 ☁️', night:'깜깜한 밤, 배고파요 🌙',
+  hot:'너무 더워요 🥵 시원한 게 땡겨요', cold:'으슬으슬 추워요 🧣 따뜻한 게 필요해요', dust:'미세먼지 심해요 😷 칼칼한 게 당겨요', wind:'바람이 세요 💨 든든하게 먹어요', fog:'안개 낀 날 🌫️ 따뜻한 국물 어때요?'};
 function heroLine() { $('#say').textContent = HERO_LINE[wxKey()]; }
 function wxText() { const w = wxOf(); return WXLABEL[w] + (W.feel !== null ? ` 체감 ${W.feel}°C` : ''); }
 // 날씨가 바뀌는 순간: 아이콘이 쏟아지고 얌미가 반응해요
@@ -981,7 +981,7 @@ function setPeople(n) { // 참가자 수에 맞게 이름·취향 배열 길이�
 const uniqNames = arr => { const seen = {}; return arr.map(n => { let x = n, k = 2; while (seen[x]) x = n + k++; seen[x] = 1; return x; }); };
 const nameList = a => a.length <= 1 ? (a[0] || '') : a.length === 2 ? josa(a[0], '과', '와') + ' ' + a[1] : a.slice(0, -1).join(', ') + ' 그리고 ' + a[a.length - 1];
 const whoText = a => a.length <= 3 ? a.join(' & ') : `${a[0]}, ${a[1]} 외 ${a.length - 2}명`;
-// ---------- 지난 저녁 기록 (이 기기에만 저장돼요) ----------
+// ---------- 지난 메뉴 기록 (이 기기에만 저장돼요) ----------
 const HKEY = 'dp_hist_v1';
 const histLoad = () => { try { const h = JSON.parse(localStorage.getItem(HKEY)); return Array.isArray(h) ? h : []; } catch (e) { return []; } };
 const histSaveAll = h => { try { localStorage.setItem(HKEY, JSON.stringify(h.slice(0, 80))); } catch (e) {} };
@@ -1246,7 +1246,7 @@ function openWinner(w, opt = {}) {
   $('#wPct').textContent = `💘 궁합 ${w.pct}%`; $('#wWhy').innerHTML = w.why;
   $('#wDate').textContent = new Date().toLocaleDateString('ko-KR', {month:'long', day:'numeric', weekday:'short'});
   $('#wWho').innerHTML = esc(whoText(w.names)); $('#wMas').innerHTML = mascotFixed(w.o); $('#wWx').textContent = `${WXICON[w.wx] || ''} ${w.wxl}`;
-  $('#mLabel').textContent = opt.recv ? '💌 친구가 고른 오늘의 저녁이에요' : '🎉 오늘의 저녁이 정해졌어요';
+  $('#mLabel').textContent = opt.recv ? '💌 친구가 고른 오늘의 메뉴이에요' : '🎉 오늘의 메뉴이 정해졌어요';
   $('#shareRow').style.display = $('#miniRow').style.display = opt.recv ? 'none' : '';
   $('#recvRow').style.display = opt.recv ? 'grid' : 'none';
   modal.classList.add('on'); modal.setAttribute('aria-hidden', 'false');
@@ -1264,7 +1264,7 @@ modal.addEventListener('pointermove', e => tiltCard(e.clientX, e.clientY));
 modal.addEventListener('pointerleave', () => { ['--wx','--wy'].forEach(v => wcard.style.setProperty(v, '0deg')); });
 
 const mobileUA = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent), iosUA = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-const shareText = w => `🍽️ 오늘 저녁은 ${w.m.e} ${w.m.n}!\n${w.wxl} 날씨 + ${w.names.join('·')} 취향으로 골랐어요 (궁합 ${w.pct}%)`;
+const shareText = w => `🍽️ 오늘 메뉴는 ${w.m.e} ${w.m.n}!\n${w.wxl} 날씨 + ${w.names.join('·')} 취향으로 골랐어요 (궁합 ${w.pct}%)`;
 function shareUrl(w) {
   const u = new URL(location.origin + location.pathname);
   u.searchParams.set('r', w.m.n); u.searchParams.set('p', w.pct); u.searchParams.set('w', w.wx); u.searchParams.set('o', w.o); u.searchParams.set('n', w.names.join(','));
@@ -1273,7 +1273,7 @@ function shareUrl(w) {
 async function copyText(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } }
 async function doShare(kind, text, url) {
   if (kind === 'kakao') {
-    if (navigator.share) { try { await navigator.share({ title: '얌픽 · 오늘의 저녁', text, url }); } catch (e) {} return; } // 공유 시트에서 카카오톡을 고르면 돼요
+    if (navigator.share) { try { await navigator.share({ title: '얌픽 · 오늘의 메뉴', text, url }); } catch (e) {} return; } // 공유 시트에서 카카오톡을 고르면 돼요
     const ok = await copyText(text + '\n' + url);
     toast(ok ? '복사했어요! 카카오톡 대화방에 붙여넣기 하세요' : '이 브라우저에선 복사가 안 돼요');
     if (ok && mobileUA) setTimeout(() => { location.href = 'kakaotalk://launch'; }, 700);
@@ -1295,7 +1295,7 @@ async function makeImage(w) {
   const rg = x.createRadialGradient(S * .5, 520, 0, S * .5, 520, 560); rg.addColorStop(0, 'rgba(255,255,255,.85)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = rg; x.fillRect(0, 0, S, H);
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
   x.fillStyle = '#1b2333'; const pill = (t, cy, fs, fill, tc) => { x.font = `800 ${fs}px ${F}`; const tw = x.measureText(t).width + 70, h = fs * 1.9; x.fillStyle = fill; x.beginPath(); x.roundRect ? x.roundRect(S / 2 - tw / 2, cy - h / 2, tw, h, h / 2) : x.rect(S / 2 - tw / 2, cy - h / 2, tw, h); x.fill(); x.fillStyle = tc; x.fillText(t, S / 2, cy + fs * .35); };
-  pill('👑 오늘의 저녁', 150, 44, '#1b2333', '#fff');
+  pill('👑 오늘의 메뉴', 150, 44, '#1b2333', '#fff');
   x.shadowColor = 'rgba(20,30,60,.3)'; x.shadowBlur = 40; x.shadowOffsetY = 24;
   if (w.m.svg) { try { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ART[w.m.svg]); await im.decode(); x.drawImage(im, S / 2 - 220, 230, 440, 440); } catch (e) { x.font = `400 400px ${EF}`; x.fillStyle = '#000'; x.fillText(w.m.e, S / 2, 640); } }
   else { x.font = `400 400px ${EF}`; x.fillStyle = '#000'; x.fillText(w.m.e, S / 2, 640); }
@@ -1304,7 +1304,7 @@ async function makeImage(w) {
   { // 얌미의 말풍선
     const bx = 40, by = 360, bw = 300, bh = 124; x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.roundRect ? x.roundRect(bx, by, bw, bh, 36) : x.rect(bx, by, bw, bh); x.fill();
     x.beginPath(); x.moveTo(bx + 70, by + bh - 2); x.lineTo(bx + 112, by + bh + 38); x.lineTo(bx + 130, by + bh - 2); x.closePath(); x.fill();
-    x.fillStyle = '#1b2333'; x.font = `800 38px ${F}`; x.fillText('오늘 저녁은', bx + bw / 2, by + 52); x.fillText('이거다! 🍽️', bx + bw / 2, by + 100); }
+    x.fillStyle = '#1b2333'; x.font = `800 38px ${F}`; x.fillText('오늘 메뉴는', bx + bw / 2, by + 52); x.fillText('이거다! 🍽️', bx + bw / 2, by + 100); }
   x.font = `700 34px ${F}`; x.fillStyle = 'rgba(27,35,51,.6)'; x.fillText(new Date().toLocaleDateString('ko-KR', {month:'long', day:'numeric', weekday:'long'}), S / 2, 222);
   let nf = 150; x.font = `800 ${nf}px ${F}`; while (x.measureText(w.m.n).width > 760 && nf > 70) { nf -= 6; x.font = `800 ${nf}px ${F}`; }
   x.fillStyle = '#1b2333'; x.fillText(w.m.n, S / 2, 850);
@@ -1318,12 +1318,12 @@ async function makeImage(w) {
 }
 $('#shMore').onclick = async () => {
   const w = window._w; toast('이미지를 만드는 중…'); const blob = await makeImage(w); if (!blob) return toast('이미지를 만들지 못했어요');
-  const file = new File([blob], '얌픽_오늘의저녁.png', { type:'image/png' }), data = { files:[file], title:'얌픽 · 오늘의 저녁', text:shareText(w) + '\n' + shareUrl(w) };
+  const file = new File([blob], '얌픽_오늘의메뉴.png', { type:'image/png' }), data = { files:[file], title:'얌픽 · 오늘의 메뉴', text:shareText(w) + '\n' + shareUrl(w) };
   if (navigator.canShare && navigator.canShare(data)) { try { await navigator.share(data); } catch (e) {} return; }
   downloadBlob(blob); toast('이 기기에선 바로 공유가 안 돼서 이미지를 저장했어요');
 };
 $('#shSave').onclick = async () => { const blob = await makeImage(window._w); if (blob) { downloadBlob(blob); toast('이미지를 저장했어요 ⬇️'); } };
-function downloadBlob(b) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = '얌픽_오늘의저녁.png'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+function downloadBlob(b) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = '얌픽_오늘의메뉴.png'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
 
 // 친구가 보낸 링크로 들어오면 그 친구의 1등 카드를 바로 보여줘요
 function checkRecv() {
@@ -1340,7 +1340,7 @@ const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', RKEY = 'dp_room_v1';
 const newCode = () => Array.from({ length:5 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('');
 const rid = () => Math.random().toString(36).slice(2, 10);
 const inviteUrl = code => `${location.origin}${location.pathname}?room=${code}`;
-const inviteText = () => `🍽️ ${names[0]}님이 오늘 저녁 메뉴를 같이 고르자고 해요!\n링크로 들어와서 내 취향을 골라주세요 👇`;
+const inviteText = () => `🍽️ ${names[0]}님이 오늘 뭐먹을지 같이 고르자고 해요!\n링크로 들어와서 내 취향을 골라주세요 👇`;
 let sbLib = null;
 const loadSb = () => sbLib || (sbLib = new Promise((res, rej) => {
   if (window.supabase) return res(window.supabase);
@@ -1466,7 +1466,7 @@ function guestSync() {
 }
 function renderJoin() {
   const h = ROOM.host;
-  $('#jInfo').innerHTML = h ? `<b>${esc(names[0])}</b>님이 저녁 메뉴를 같이 고르자고 해요 🍽️<small>이름을 확인하고 입장해 주세요</small>` : '방에 연결하는 중…';
+  $('#jInfo').innerHTML = h ? `<b>${esc(names[0])}</b>님이 메뉴를 같이 고르자고 해요 🍽️<small>이름을 확인하고 입장해 주세요</small>` : '방에 연결하는 중…';
   $('#jGo').disabled = !h; $('#jMissing').style.display = 'none';
 }
 async function applyResult(res) {
