@@ -479,6 +479,15 @@
     </div>
   </section>
 
+  <!-- 한 폰으로 할 때 친구에게 넘기기 -->
+  <section class="screen" id="s-pass">
+    <div class="load center">
+      <div class="mw" id="passM" style="width:150px;height:186px;margin:20px auto 0"></div>
+      <p id="passTxt"></p><p class="lochint">내 선택은 가려졌어요 🙈 폰을 건네주세요</p>
+      <div class="rowbtn" style="margin-top:20px"><button class="big" id="passGo"></button></div>
+    </div>
+  </section>
+
   <!-- 취향 선택 -->
   <section class="screen" id="s-pick">
     <div class="steps" id="steps"></div>
@@ -507,6 +516,7 @@
     <div class="stage" id="stage"></div>
     <div class="nav"><button id="prev" aria-label="이전">◀</button><div class="pos" id="pos"></div><button id="next" aria-label="다음">▶</button></div>
     <div class="glass why" id="why" style="display:none"></div>
+    <div class="rowbtn" style="margin-top:14px"><button class="big ghost sm" id="reroll" disabled>🔁 다른 메뉴 추천받기</button></div>
     <div class="dock">
       <button class="big" id="spin" disabled>🎲 운명에 맡기기</button>
       <button class="big ghost sq" id="trophy" aria-label="1등 카드 보기" disabled>🏆</button>
@@ -1124,6 +1134,8 @@ $('#seg').onclick = e => { const b = e.target.closest('button'); if (!b) return;
 $('#slots').onclick = e => { const s = e.target.closest('.slot[data-k]'); if (!s) return; likes[who].delete(s.dataset.k); tick(380); renderPick(true); };
 $('#nopeRow').onclick = e => { const s = e.target.closest('span[data-k]'); if (!s) return; nopes[who].delete(s.dataset.k); tick(380); renderPick(true); };
 $('#pM').onclick = () => { hop($('#pM')); setMood($('#pM'), 'happy', 900); tick(700); };
+$('#passM').onclick = () => { hop($('#passM')); SFX.pop(); setMood($('#passM'), 'wow', 800); setTimeout(() => setMood($('#passM'), 'happy', 99999), 850); };
+$('#passGo').onclick = () => { who = 1; mode = 'like'; renderPick(); show('s-pick'); tick(500); };
 $('#start').onclick = e => {
   if ($('#n1card').style.display === 'none') { // 한 폰 모드: 처음 누르면 친구 이름 칸을 보여주고, 한 번 더 누르면 시작해요
     $('#n1card').style.display = ''; $('#n0card').classList.remove('span2'); $('#start').textContent = '📱 이 이름으로 시작하기'; $('#n1').focus(); $('#n1').select(); return;
@@ -1142,7 +1154,9 @@ async function analyzing() {
 }
 $('#pNext').onclick = async () => {
   if (ROOM) return submitPicks();
-  if (who === 0) { who = 1; mode = 'like'; renderPick(); window.scrollTo({top:0}); tick(500); return; }
+  if (who === 0) { // 친구 화면으로 바로 넘어가면 내 선택이 보여요. 폰을 건넬 시간을 주고, 누르면 시작해요
+    $('#passM').innerHTML = mascot(); setMood($('#passM'), 'happy', 99999); SFX.join(); tick(500);
+    const hon = n => esc(n === '나' || n === '친구' ? n : n + '님'); $('#passTxt').innerHTML = `${hon(names[0])} 선택 완료! ✅<br>이제 ${hon(names[1])} 차례예요 📱`; $('#passGo').textContent = `🙋 ${names[1]}예요, 시작할게요`; show('s-pass'); return; }
   await analyzing(); compute(); show('s-res'); reveal();
 };
 
@@ -1161,13 +1175,13 @@ function weatherFit(m) {
 const pScore = (p, m) => { const w = likes[p].size <= 3 ? 3 : 9 / likes[p].size;
   return m.t.reduce((a, t) => a + (likes[p].has(t) ? w : 0) - (nopes[p].has(t) ? 6 : 0), 0); };
 let R = [], cur = 0, busy = false, winner = null;
-function compute(rc) { // rc: 다른 사람 기기에서 알려준 '최근 먹은 메뉴' (이름 → 며칠 전)
+function compute(rc, avoid = []) { // rc: 다른 사람 기기에서 알려준 '최근 먹은 메뉴' (이름 → 며칠 전)
   const seen = seenLoad().flat(), rec = { ...recentMap() }; if (rc) for (const k in rc) if (rec[k] === undefined || rc[k] < rec[k]) rec[k] = rc[k];
   const N = names.length;
   const raw = MENUS.map(m => {
     const w = weatherFit(m), sc = names.map((_, p) => pScore(p, m)), rd = rec[m.n];
     // 평균×2 + 가장 불만족한 사람 반영 (2명일 때는 예전 공식과 같아요)
-    return { m, w, sc, recent:rd, total: w.s + 2 * sc.reduce((a, b) => a + b, 0) / N + 0.5 * Math.min(...sc) + Math.random() * 2.2 - recentPenalty(rd) - 2 * seen.filter(n => n === m.n).length };
+    return { m, w, sc, recent:rd, total: w.s + 2 * sc.reduce((a, b) => a + b, 0) / N + 0.5 * Math.min(...sc) + Math.random() * 2.2 - recentPenalty(rd) - 2 * seen.filter(n => n === m.n).length - (avoid.includes(m.n) ? 4 : 0) };
   }).sort((x, y) => y.total - x.total);
   const pick = []; // 같은 그림(이모지)의 메뉴가 TOP5에 몰리면 카드가 똑같아 보여서, 두 번째부터는 살짝 감점해서 뽑아요
   while (pick.length < 5) { const c = raw.filter(r => !pick.includes(r)).map(r => ({ r, v:r.total - 1.4 * pick.filter(q => q.m.e === r.m.e).length - 0.9 * pick.filter(q => q.m.t[0] === r.m.t[0]).length })).sort((a, b) => b.v - a.v)[0].r; pick.push(c); }
@@ -1184,7 +1198,7 @@ function setupResult() {
   $('#why').innerHTML = `<div class="whyHead"><div class="mw" id="wM">${mascot()}</div><div><h4>순위를 매기는 중…</h4>
     <div class="lead">카드가 5위부터 하나씩 뒤집혀요</div></div></div>
     <div class="msgs"><div class="msg"><div class="ic">🎬</div><div class="tx">오늘 날씨와 ${names.length === 2 ? '두 사람' : names.length + '명'}의 취향을 합쳐서 계산했어요. 곧 1순위가 공개돼요!</div></div></div>`;
-  $('#spin').disabled = true; $('#trophy').disabled = true;
+  $('#spin').disabled = true; $('#trophy').disabled = true; $('#reroll').disabled = true; $('#reroll').style.display = !ROOM || ROOM.role === 'host' ? '' : 'none'; // 방에서는 방장만 다시 추천해요
   renderStage(); place();
 }
 function reasons(r) {
@@ -1275,7 +1289,7 @@ async function reveal() {
     { const h = $('#why h4'); if (h) h.textContent = i === 0 ? '1순위 공개! 🎉' : `${i + 1}순위 공개`; }
     SFX.reveal(i + 1); await wait(i === 0 ? 800 : 650);
   }
-  renderWhy(); busy = false; $('#spin').disabled = false; $('#trophy').disabled = false;
+  renderWhy(); busy = false; $('#spin').disabled = false; $('#trophy').disabled = false; $('#reroll').disabled = false;
   announce(R[0]);
 }
 function announce(r) { winner = r; confetti(30); SFX.win(); saveHist(r); setTimeout(() => openWinner(buildWinner(r)), 500); }
@@ -1293,13 +1307,19 @@ $('#spin').onclick = () => {
   runSpin(t);
 };
 async function runSpin(target) {
-  if (busy) return; busy = true; $('#spin').disabled = true; $('#trophy').disabled = true;
+  if (busy) return; busy = true; $('#spin').disabled = true; $('#trophy').disabled = true; $('#reroll').disabled = true;
   $('#why').style.display = 'none';
   const n = R.length, steps = n * 3 + ((target - cur + n) % n);
   for (let i = 0; i < steps; i++) { go(cur + 1, false, true); SFX.roll(i); await wait(60 + i * 10 + i * i * .4); }
-  go(target, true); busy = false; $('#spin').disabled = false; $('#trophy').disabled = false;
+  go(target, true); busy = false; $('#spin').disabled = false; $('#trophy').disabled = false; $('#reroll').disabled = false;
   announce(R[target]);
 }
+$('#reroll').onclick = () => { // 방금 나온 5개는 크게 감점해서 새 후보를 뽑아요. 기록 줄은 그대로 덮어써서 '먹은 메뉴'로 남지 않아요
+  if (busy || (ROOM && ROOM.role !== 'host')) return; const id = resId, avoid = R.map(r => r.m.n);
+  closeWinner(); compute(ROOM ? lastRc : undefined, avoid); resId = id; SFX.pop();
+  if (ROOM) { ROOM.rev = (ROOM.rev || 0) + 1; setMe({ res:resPayload() }); }
+  reveal();
+};
 $('#again').onclick = () => { closeWinner(); leaveRoom(); show('s-home'); heroLine(); };
 $('#trophy').onclick = () => winner && openWinner(buildWinner(winner));
 
@@ -1539,6 +1559,8 @@ function maybeCompute(force) {
   if (!ready.length || (!force && ready.length < gs.length)) return;
   hostCompute(ready.slice(0, MAXP - 1));
 }
+let lastRc; // 방장이 다시 추천할 때 쓰려고 기억해 둬요
+const resPayload = () => ({ id:resId, rev:ROOM.rev || 0, names:names.slice(), wx:resWx, R:R.map(r => ({ n:r.m.n, pct:r.pct, w:{ s:r.w.s, why:r.w.why }, sc:r.sc, reasons:r.reasons })) });
 async function hostCompute(ready) {
   const room = ROOM; room.computed = true;
   const okK = a => new Set((Array.isArray(a) ? a : []).filter(k => TN[k]));
@@ -1546,9 +1568,8 @@ async function hostCompute(ready) {
   const nm = uniqNames([names[0], ...ready.map(g => String(g.name || '친구').slice(0, 6))]);
   setPeople(ready.length + 1); names[0] = nm[0];
   ready.forEach((g, i) => { names[i + 1] = nm[i + 1]; likes[i + 1] = new Set([...okK(g.picks.likes)].slice(0, MAXL)); nopes[i + 1] = new Set([...okK(g.picks.nopes)].slice(0, MAXN)); });
-  compute(rc);
-  const payload = { id:resId, names:names.slice(), wx:resWx, R:R.map(r => ({ n:r.m.n, pct:r.pct, w:{ s:r.w.s, why:r.w.why }, sc:r.sc, reasons:r.reasons })) };
-  setMe({ res:payload });
+  lastRc = rc; compute(rc);
+  setMe({ res:resPayload() });
   await analyzing(); if (ROOM !== room) return; show('s-res'); reveal();
 }
 // --- 초대받은 친구 ---
@@ -1561,7 +1582,7 @@ function guestSync() {
   }
   if (onScreen('s-join')) renderJoin();
   renderWait();
-  if (h && h.res && !ROOM.shown) { if (!ROOM.me.done) toast('방장이 결과를 먼저 열었어요'); applyResult(h.res); }
+  if (h && h.res && (!ROOM.shown || (h.res.rev || 0) > (ROOM.rev || 0))) { if (ROOM.shown) toast('방장이 다른 메뉴를 다시 골랐어요 🔁'); else if (!ROOM.me.done) toast('방장이 결과를 먼저 열었어요'); applyResult(h.res); }
 }
 function renderJoin() {
   const h = ROOM.host;
@@ -1569,7 +1590,7 @@ function renderJoin() {
   $('#jGo').disabled = !h; $('#jMissing').style.display = 'none';
 }
 async function applyResult(res) {
-  ROOM.shown = true; const room = ROOM;
+  ROOM.shown = true; ROOM.rev = res.rev || 0; closeWinner(); const room = ROOM;
   const rows = res.R.map(x => ({ m:MENUS.find(m => m.n === x.n), x })).filter(o => o.m);
   if (!rows.length) { room.shown = false; return; }
   setPeople(res.names.length); res.names.forEach((n, i) => { names[i] = n; }); resWx = res.wx; resId = res.id || Date.now();
