@@ -87,8 +87,16 @@
   .mascot[data-mood=think] .body{animation:think 2.6s ease-in-out infinite}
   @keyframes think{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3px)}}
   .mascot[data-mood=happy] .fx-happy,.mascot[data-mood=wow] .fx-wow,.mascot[data-mood=sad] .fx-sad,.mascot[data-mood=think] .fx-think{display:block}
-  .mascot .tear{animation:tear 1.3s ease-in infinite}.mascot .tear.t2{animation-delay:.5s}
-  @keyframes tear{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(22px);opacity:0}}
+  .mascot .ex{display:none}
+  .mascot[data-mood=idle][data-ex=joy] .ex-joy,
+  .mascot[data-mood=idle][data-ex=ponder] .ex-ponder,
+  .mascot[data-mood=idle][data-ex=drool] .ex-drool,
+  .mascot[data-mood=idle][data-ex=wow] .ex-wow,
+  .mascot[data-mood=idle][data-ex=sulk] .ex-sulk,
+  .mascot[data-mood=idle][data-ex=nope] .ex-nope,
+  .mascot[data-mood=idle][data-ex=wink] .ex-wink,
+  .mascot[data-mood=idle][data-ex=full] .ex-full,
+  .mascot[data-mood=happy] .ex-joy,.mascot[data-mood=wow] .ex-wow,.mascot[data-mood=sad] .ex-sulk,.mascot[data-mood=think] .ex-ponder{display:block}
   .mascot .fx text{animation:fxf 1.1s ease-in-out infinite alternate}
   @keyframes fxf{from{transform:translateY(0)}to{transform:translateY(-4px)}}
   .mascot.dress .look{animation:dress .7s ease-out}
@@ -562,32 +570,33 @@ function outfitKey() {
 }
 // 눈 왼쪽·오른쪽(x,y)과 입(x,y) — 일러스트(560×520) 기준 좌표예요
 const FACE = { clearD:[215,190,310,201], hotD:[225,191,318,199], rainD:[208,199,297,205], windD:[220,191,308,199], starN:[224,192,314,204], rainN:[222,198,311,204], snowN:[228,194,318,199], fogN:[222,190,314,200] };
-function faceHTML(o) {
-  const [lx, ly, rx, ry] = FACE[o] || FACE.clearD, br = 'stroke="#5a3d2e" stroke-width="5.5" stroke-linecap="round" fill="none"';
-  return `<g class="fx fx-happy"><ellipse cx="${lx - 22}" cy="${ly + 30}" rx="24" ry="13" fill="#ff7f9f" opacity=".38"/><ellipse cx="${rx + 24}" cy="${ry + 30}" rx="24" ry="13" fill="#ff7f9f" opacity=".38"/>
-      <path d="M${lx - 17} ${ly - 30} Q${lx} ${ly - 40} ${lx + 17} ${ly - 30} M${rx - 17} ${ry - 30} Q${rx} ${ry - 40} ${rx + 17} ${ry - 30}" ${br}/></g>
-    <g class="fx fx-wow"><path d="M${lx - 20} ${ly - 32} Q${lx} ${ly - 52} ${lx + 20} ${ly - 32} M${rx - 20} ${ry - 32} Q${rx} ${ry - 52} ${rx + 20} ${ry - 32}" ${br}/></g>
-    <g class="fx fx-sad"><path d="M${lx - 22} ${ly - 24} L${lx + 14} ${ly - 40} M${rx - 14} ${ry - 40} L${rx + 22} ${ry - 24}" ${br}/>
-      <g class="tear"><path d="M${lx - 8} ${ly + 18} Q${lx + 2} ${ly + 36} ${lx - 8} ${ly + 44} Q${lx - 18} ${ly + 36} ${lx - 8} ${ly + 18}Z" fill="#8cc8ff" stroke="#fff" stroke-width="2.4"/></g>
-      <g class="tear t2"><path d="M${rx + 8} ${ry + 18} Q${rx + 18} ${ry + 36} ${rx + 8} ${ry + 44} Q${rx - 2} ${ry + 36} ${rx + 8} ${ry + 18}Z" fill="#8cc8ff" stroke="#fff" stroke-width="2.4"/></g></g>
-    <g class="fx fx-think"><path d="M${lx - 20} ${ly - 30} L${lx + 16} ${ly - 36} M${rx - 16} ${ry - 44} Q${rx} ${ry - 50} ${rx + 18} ${ry - 40}" ${br}/>
-      <g class="tear"><path d="M${rx + 44} ${ry - 44} Q${rx + 55} ${ry - 24} ${rx + 44} ${ry - 14} Q${rx + 33} ${ry - 24} ${rx + 44} ${ry - 44}Z" fill="#8cc8ff" stroke="#fff" stroke-width="2.4"/></g></g>`;
+// 표정: 표정 시트의 얼굴(눈~볼)을 옷 그림의 눈 위치·크기·기울기에 맞춰 얹어요. 마스크를 쓴 옷(windD)은 입을 가리지 않게 눈 주변만 얹어요
+const EXN = ['joy','ponder','drool','wow','sulk','nope','wink','full'];
+const EXM = { full:{joy:{s:260,mx:130,my:104,a:0.0,d:128},ponder:{s:254,mx:123,my:102,a:-0.1362,d:125},drool:{s:270,mx:137,my:108,a:0.075,d:133},wow:{s:272,mx:136,my:109,a:0.0149,d:134},sulk:{s:268,mx:133,my:107,a:-0.0379,d:132},nope:{s:270,mx:134,my:108,a:-0.0376,d:133},wink:{s:269,mx:137,my:108,a:0.1057,d:132},full:{s:217,mx:111,my:87,a:0.122,d:106}}, up:{joy:{s:260,mx:130,my:136,a:0.0,d:128},ponder:{s:254,mx:127,my:133,a:-0.1362,d:125},drool:{s:270,mx:134,my:141,a:0.075,d:133},wow:{s:272,mx:135,my:142,a:0.0149,d:134},sulk:{s:268,mx:134,my:140,a:-0.0379,d:132},nope:{s:270,mx:135,my:141,a:-0.0376,d:133},wink:{s:269,mx:133,my:141,a:0.1057,d:132},full:{s:217,mx:107,my:113,a:0.122,d:106}} };
+const exSrc = (n, up) => `icons/face-${n}${up ? '-up' : ''}.png?v=1`;
+function faceHTML(o, only, href) {
+  const [lx, ly, rx, ry] = FACE[o] || FACE.clearD, D = Math.hypot(rx - lx, ry - ly), ang = Math.atan2(ry - ly, rx - lx), mx = (lx + rx) / 2, my = (ly + ry) / 2, up = o === 'windD', set = EXM[up ? 'up' : 'full'];
+  return EXN.filter(n => !only || n === only).map(n => { const p = set[n], h = href || exSrc(n, up);
+    return `<g class="ex ex-${n}"${only ? ' style="display:block"' : ''}><image href="${h}" xlink:href="${h}" width="${p.s}" height="${p.s}" transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${((ang - p.a) * 180 / Math.PI).toFixed(2)}) scale(${(D / p.d).toFixed(4)}) translate(${-p.mx} ${-p.my})"/></g>`; }).join('');
 }
+// 날씨·온도 → 얌미의 표정 (상호작용 중에는 기분(mood)이 우선해요)
+const EX_OF = { rain:'ponder', snow:'wow', sun:'joy', hot:'sulk', cold:'drool', cloud:'wink', night:'full', dust:'nope', wind:'sulk', fog:'ponder' };
+const exprKey = () => EX_OF[wxKey()] || 'joy';
 // 얌미가 옷을 갈아입으면 화면의 모든 얌미가 함께 바뀌어요
 function applyOutfit() {
-  const o = outfitKey(), src = outSrc(o);
-  document.querySelectorAll('.mascot[data-o]').forEach(m => { if (m.dataset.o === o) return; m.dataset.o = o;
+  const o = outfitKey(), ex = exprKey(), src = outSrc(o);
+  document.querySelectorAll('.mascot[data-o]:not([data-fixed])').forEach(m => { m.dataset.ex = ex; if (m.dataset.o === o) return; m.dataset.o = o;
     const f = m.querySelector('.face'); if (f) f.innerHTML = faceHTML(o);
-    m.querySelectorAll('image').forEach(im => { im.setAttribute('href', src); im.setAttributeNS('http://www.w3.org/1999/xlink', 'href', src); }); });
+    const im = m.querySelector('image.base'); if (im) { im.setAttribute('href', src); im.setAttributeNS('http://www.w3.org/1999/xlink', 'href', src); } });
   return o;
 }
 // o: 옷 키, full: true면 우산 등이 잘리지 않게 그림 전체를 보여줘요 (카드·공유 이미지)
-function mascot(o = outfitKey(), href, full) {
+function mascot(o = outfitKey(), href, full, ex, faceHref) {
   const src = href || outSrc(o);
-  return `<svg class="mascot" viewBox="${full ? '0 0 448 416' : '51 30 346 380'}" data-mood="idle" data-o="${o}">
+  return `<svg class="mascot" viewBox="${full ? '0 0 448 416' : '51 30 346 380'}" data-mood="idle" data-o="${o}" data-ex="${ex || exprKey()}">
   <ellipse cx="224" cy="392" rx="92" ry="9" fill="rgba(110,80,60,.16)"/>
-  <g class="body"><g class="shiv"><g class="look"><image href="${src}" xlink:href="${src}" x="0" y="0" width="448" height="416" preserveAspectRatio="xMidYMid meet"/></g></g>
-    <g class="face" transform="scale(.8)">${faceHTML(o)}</g>
+  <g class="body"><g class="shiv"><g class="look"><image class="base" href="${src}" xlink:href="${src}" x="0" y="0" width="448" height="416" preserveAspectRatio="xMidYMid meet"/>
+    <g class="face" transform="scale(.8)">${faceHTML(o, faceHref ? ex : null, faceHref)}</g></g></g>
     <g class="fx fx-happy"><text x="318" y="74" font-size="34">💖</text><text x="66" y="96" font-size="26">✨</text><text x="340" y="212" font-size="24">✨</text></g>
     <g class="fx fx-wow"><text x="316" y="72" font-size="42">❗</text><text x="66" y="96" font-size="26">✨</text></g>
     <g class="fx fx-sad"><text x="318" y="76" font-size="30">💧</text></g>
@@ -1217,13 +1226,15 @@ $('#trophy').onclick = () => winner && openWinner(buildWinner(winner));
 const modal = $('#modal'), wcard = $('#wcard');
 const buildWinner = r => ({ m:r.m, pct:r.pct, why:r.reasons[0].t, wx:resWx.w, o:resWx.o || OUT_OF_WX[resWx.w], wxl:resWx.t, names:names.slice() });
 // 날씨·옷차림이 고정된 얌미 SVG (카드/공유 이미지 공용)
-function mascotFixed(o, mood = 'happy', href) {
-  let svg = mascot(o, href, true).replace('<svg class="mascot"', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="mascot"');
+function mascotFixed(o, mood = 'happy', href, ex = 'wink', faceHref) { // 결과 카드의 얌미는 '강추 윙크' 표정으로 고정해요
+  const fh = faceHref || exSrc(ex, o === 'windD');
+  let svg = mascot(o, href, true, ex, fh).replace('<svg class="mascot"', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-fixed="1" class="mascot"');
   ['fx-happy','fx-wow','fx-sad','fx-think'].forEach(c => { svg = svg.replace(new RegExp(`class="([^"]*\\b${c}\\b[^"]*)"`, 'g'), `class="$1" style="display:${c === 'fx-' + mood ? 'block' : 'none'}"`); });
   return svg;
 }
 const _yd = {}; // 공유 이미지(캔버스)에 쓰려면 그림을 데이터 주소로 바꿔야 해요
-const yummiData = o => _yd[o] || (_yd[o] = fetch(outSrc(o)).then(r => r.blob()).then(b => new Promise(res => { const f = new FileReader(); f.onload = () => res(f.result); f.readAsDataURL(b); })));
+const dataOf = u => _yd[u] || (_yd[u] = fetch(u).then(r => r.blob()).then(b => new Promise(res => { const f = new FileReader(); f.onload = () => res(f.result); f.readAsDataURL(b); })));
+const yummiData = o => dataOf(outSrc(o));
 // 근처 식당 찾기: 지도 앱 검색 (배달앱은 링크가 공개돼 있지 않아 지도로 연결해요)
 function nearQuery(m) { const region = /미리보기|현재 위치|기본값/.test(W.place || '') ? '' : (W.place || '').replace(/\s*\(.*\)/, ''); return `${region} ${m.n} 맛집`.trim(); }
 $('#nvMap').onclick = () => window.open('https://map.naver.com/p/search/' + encodeURIComponent(nearQuery(window._w.m)), '_blank', 'noopener');
@@ -1289,7 +1300,7 @@ async function makeImage(w) {
   if (w.m.svg) { try { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ART[w.m.svg]); await im.decode(); x.drawImage(im, S / 2 - 220, 230, 440, 440); } catch (e) { x.font = `400 400px ${EF}`; x.fillStyle = '#000'; x.fillText(w.m.e, S / 2, 640); } }
   else { x.font = `400 400px ${EF}`; x.fillStyle = '#000'; x.fillText(w.m.e, S / 2, 640); }
   x.shadowColor = 'transparent';
-  try { const mi = new Image(); mi.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(mascotFixed(w.o, 'happy', await yummiData(w.o))); await mi.decode(); x.drawImage(mi, -30, 560, 420, 389); } catch (e) {}
+  try { const mi = new Image(); mi.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(mascotFixed(w.o, 'happy', await yummiData(w.o), 'wink', await dataOf(exSrc('wink', w.o === 'windD')))); await mi.decode(); x.drawImage(mi, -30, 560, 420, 389); } catch (e) {}
   { // 얌미의 말풍선
     const bx = 40, by = 360, bw = 300, bh = 124; x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.roundRect ? x.roundRect(bx, by, bw, bh, 36) : x.rect(bx, by, bw, bh); x.fill();
     x.beginPath(); x.moveTo(bx + 70, by + bh - 2); x.lineTo(bx + 112, by + bh + 38); x.lineTo(bx + 130, by + bh - 2); x.closePath(); x.fill();
