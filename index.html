@@ -197,6 +197,10 @@
   @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 
   /* ---- 분석 ---- */
+  .subtog{grid-column:1/-1;border:1px dashed var(--edge);border-radius:16px;padding:12px;background:var(--tile);color:var(--ink);font-weight:800;font-size:.98rem;cursor:pointer;touch-action:manipulation}
+  .subgrp{grid-column:1/-1;text-align:left}.subgrp h6{margin:6px 4px 8px;font-size:.9rem;font-weight:800;color:var(--sub)}.subrow{display:flex;flex-wrap:wrap;gap:8px}
+  .subrow .tile{flex-direction:row;padding:9px 14px 9px 9px;gap:8px;border-radius:999px;font-size:.95rem}
+  .subrow .tile .e{width:30px;height:30px;border-radius:50%;font-size:1.2rem;box-shadow:none}.subrow .tile .bd{top:-7px;right:-3px;width:20px;height:20px;font-size:.7rem}
   .load{text-align:center;padding:60px 0 30px}
   .scene{width:104px;height:104px;margin:24px auto;perspective:600px}
   .cube{position:relative;width:104px;height:104px;transform-style:preserve-3d;animation:cube 3.2s linear infinite}
@@ -304,8 +308,12 @@
   .conn.on{transform:translate(-50%,0)}
   .wlist{display:grid;gap:8px;margin:14px auto 0;max-width:340px;text-align:left}
   .wrow{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--tile);border:1px solid var(--edge);font-weight:700;font-size:.95rem}
-  .wbub{display:inline-block;margin-top:14px;padding:9px 18px;border-radius:20px;background:var(--glass);border:1px solid var(--edge);font-weight:700;font-size:1rem;animation:in .35s var(--spring)}
+  .wbub{position:relative;display:inline-block;margin-top:6px;padding:9px 18px;border-radius:20px;background:var(--glass);border:1px solid var(--edge);font-weight:700;font-size:1rem;animation:in .35s var(--spring)}
   .wprog{height:10px;border-radius:10px;background:var(--tile);border:1px solid var(--edge);max-width:340px;margin:14px auto 0;overflow:hidden}.wprog i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#ff7f5c,#ff5d73);transition:width .6s var(--spring)}
+  .wbub::before{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;width:14px;height:14px;background:inherit;border-right:1px solid var(--edge);border-bottom:1px solid var(--edge);transform:rotate(45deg);border-radius:0 0 4px 0}
+  .wcombo{min-height:30px;font-size:1.25rem;font-weight:800;margin-top:4px}.wcombo b{display:inline-block;animation:in .25s var(--spring)}
+  .nudge{border:0;border-radius:999px;padding:5px 11px;min-height:32px;font-size:.85rem;font-weight:800;background:linear-gradient(135deg,#ff9a6a,#ff5d73);color:#fff;cursor:pointer;margin-left:8px;touch-action:manipulation;white-space:nowrap}.nudge:active{transform:scale(.93)}
+  .pen{display:inline-block;animation:wob .9s ease-in-out infinite}@keyframes wob{50%{transform:rotate(-16deg) translateY(-2px)}}
   #wtM{cursor:pointer;touch-action:manipulation}.wrow:not(.done):not(.away) .st{animation:blinkdot 1.1s infinite}.wrow.new{animation:in .5s var(--spring)}
   .wrow b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wrow .st{font-size:.92rem;color:var(--sub);font-weight:700;white-space:nowrap}.wrow.done .st{color:#1f9d55}.wrow.away{opacity:.55}
   .hlist{display:grid;gap:10px;margin-top:14px}
@@ -480,9 +488,10 @@
   <!-- 상대를 기다리는 중 -->
   <section class="screen" id="s-wait">
     <div class="load center">
-      <div class="mw" id="wtM" style="width:150px;height:186px;margin:20px auto 0"></div>
-      <p id="wtTxt">기다리는 중…</p>
       <div class="wbub" id="wtBub">저를 눌러보세요! 🐾</div>
+      <div class="mw" id="wtM" style="width:210px;height:260px;margin:6px auto 0"></div>
+      <div class="wcombo" id="wtCombo"></div>
+      <p id="wtTxt" style="margin-top:6px">기다리는 중…</p>
       <p class="lochint" id="wtSub"></p>
       <div class="wprog"><i id="wtProg"></i></div><p class="lochint" id="wtFeed"></p>
       <div class="wlist" id="wtList"></div>
@@ -650,7 +659,29 @@ addEventListener('pointerdown', e => lookAt(e.clientX, e.clientY));
 // ---------- 데이터 ----------
 const TAGS = [['spicy','🌶️','매콤'],['soup','🍲','국물'],['meat','🥩','고기'],['noodle','🍜','면'],['rice','🍚','밥'],
               ['light','🥗','가벼운'],['heavy','🧈','든든·기름진'],['seafood','🦐','해산물'],['fried','🍗','튀김'],['western','🍕','양식'],['korean','🥘','한식'],['japan','🍣','일식']];
-const TN = Object.fromEntries(TAGS.map(t => [t[0], t[2]]));
+// 세부 취향: 한식·중식·양식 '안에서' 더 고를 수 있어요. 메뉴의 t 배열 맨 뒤에 붙여서 점수 계산은 기존 태그와 똑같이 돼요
+const SUBS = [
+  ['한식', [['jjigae','🥘','찌개·전골','김치찌개 된장찌개 순두부찌개 부대찌개 청국장 만두전골 샤브샤브 스키야키 어묵탕 매운탕 동태탕 꽃게탕'],
+    ['gukbap','🥣','탕·국밥','설렁탕 곰탕 삼계탕 갈비탕 감자탕 순대국 육개장 닭곰탕 콩나물국밥'],
+    ['bokkeum','🍳','볶음·조림·찜','제육볶음 불고기 닭갈비 찜닭 해물찜 낙지볶음 쭈꾸미볶음 아구찜 갈치조림 두루치기 오삼불고기 순대볶음 닭볶음탕 김치찜 닭발 보쌈·족발 간장게장'],
+    ['grill','🔥','구이','삼겹살 갈비 오리구이 곱창 막창 장어구이 고등어구이 양꼬치 조개구이 야키토리 폭립'],
+    ['bunsik','🍢','분식','떡볶이 라볶이 김밥 라면 핫도그 수제비 잔치국수 순대볶음'],
+    ['bibim','🥬','비빔밥·정식','비빔밥 양푼비빔밥 쌈밥 곤드레밥 한정식 김밥']]],
+  ['면', [['coldn','🧊','냉면·시원한 면','냉면 비빔냉면 막국수 콩국수 소바'],
+    ['brothn','🍜','국물 면','라멘 칼국수 우동 쌀국수 짬뽕 잔치국수 수제비 짬짜면 라면']]],
+  ['고기 종류', [['pork','🐖','돼지고기','삼겹살 보쌈·족발 제육볶음 두루치기 돈까스 탕수육 꿔바로우 폭립 오삼불고기 감자탕 김치찜 순대국 부대찌개 김치찌개'],
+    ['beef','🐮','소고기','불고기 갈비 설렁탕 곰탕 갈비탕 육개장 규동 스테이크 햄버거 샤브샤브 스키야키 곱창 막창'],
+    ['chicken','🐔','닭고기','치킨 닭강정 깐풍기 가라아게 찜닭 닭갈비 닭볶음탕 삼계탕 닭곰탕 닭발 야키토리 치킨샐러드 유린기']]],
+  ['중식·일식', [['chinese','🥟','중식','딤섬 짜장면 탕수육 짬뽕 마라탕 양꼬치 마파두부덮밥 볶음밥 훠궈 깐풍기 마라샹궈 꿔바로우 유린기 고추잡채 쟁반짜장 짬짜면'],
+    ['sushi','🐟','회·초밥','초밥 회 물회 연어덮밥 포케'],
+    ['don','🍱','덮밥·돈까스','돈까스 규동 텐동 연어덮밥 장어덮밥 오므라이스 카레 마파두부덮밥']]],
+  ['양식·아시안', [['pasta','🍝','파스타·리조또','파스타 로제파스타 라자냐 리조또 감바스'],
+    ['burger','🍔','버거·피자·샌드위치','햄버거 피자 샌드위치 핫도그 반미 퀘사디아 타코 부리또 케밥 피시앤칩스'],
+    ['salad','🥗','샐러드·브런치','샐러드 치킨샐러드 포케 브런치 에그베네딕트 월남쌈'],
+    ['asian','🥢','아시안','쌀국수 팟타이 분짜 반미 똠얌꿍 월남쌈 나시고렝 인도_커리 케밥']]],
+];
+const SUBL = SUBS.flatMap(g => g[1]), ALLT = [...TAGS, ...SUBL.map(x => x.slice(0, 3))];
+const TN = Object.fromEntries(ALLT.map(t => [t[0], t[2]]));
 // w: warm=추울 때 좋음 / cool=더울 때 좋음, r: 비 오는 날 인기
 const ART = {
   ttk: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sc" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#ff8a55"/><stop offset="1" stop-color="#d93a1c"/></radialGradient><linearGradient id="rk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf3"/><stop offset="1" stop-color="#ffd8c4"/></linearGradient><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eadccf"/></linearGradient></defs><ellipse cx="50" cy="90" rx="38" ry="5" fill="rgba(0,0,0,.16)"/><path d="M8 52 Q10 90 50 91 Q90 90 92 52Z" fill="url(#bw)" stroke="#d9c6b4" stroke-width="2"/><ellipse cx="50" cy="52" rx="42" ry="21" fill="#fff" stroke="#d9c6b4" stroke-width="2"/><ellipse cx="50" cy="53" rx="36" ry="16.5" fill="url(#sc)"/><g stroke="#e0775a" stroke-width="1.2"><rect x="22" y="44" width="26" height="11" rx="5.5" fill="url(#rk)" transform="rotate(-18 35 49)"/><rect x="48" y="40" width="26" height="11" rx="5.5" fill="url(#rk)" transform="rotate(12 61 45)"/><rect x="60" y="52" width="24" height="11" rx="5.5" fill="url(#rk)" transform="rotate(-14 72 57)"/><rect x="26" y="56" width="26" height="11" rx="5.5" fill="url(#rk)" transform="rotate(8 39 61)"/><rect x="46" y="55" width="24" height="11" rx="5.5" fill="url(#rk)" transform="rotate(-24 58 60)"/></g><path d="M18 52 l12 -4 l-3 11 z" fill="#f5b85a" stroke="#d28a2c" stroke-width="1.2" stroke-linejoin="round"/><path d="M70 44 l12 4 l-10 7 z" fill="#f5b85a" stroke="#d28a2c" stroke-width="1.2" stroke-linejoin="round"/><g fill="none" stroke="#5cc45c" stroke-width="2.4"><circle cx="42" cy="50" r="2.4"/><circle cx="66" cy="49" r="2.4"/><circle cx="52" cy="64" r="2.4"/><circle cx="30" cy="62" r="2.4"/></g><g fill="#fff3d6"><circle cx="38" cy="47" r="1"/><circle cx="56" cy="45" r="1"/><circle cx="70" cy="58" r="1"/><circle cx="46" cy="62" r="1"/><circle cx="62" cy="57" r="1"/></g><path d="M40 28 q-4 -6 0 -12 M52 26 q-4 -6 0 -12 M64 28 q-4 -6 0 -12" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3" stroke-linecap="round"/></svg>`,
@@ -788,6 +819,8 @@ const MENUS = [
 ];
 
 
+SUBL.forEach(([k, , , ns]) => ns.split(' ').forEach(n => { n = n.replace('_', ' '); const m = MENUS.find(x => x.n === n); if (m && !m.t.includes(k)) m.t.push(k); }));
+
 // ---------- 날씨 (내 위치 기반, 자동 반영) ----------
 let W = { temp:null, feel:null, kind:'mild', rain:false, snow:false, clear:true, day:true, ico:'🌤️', label:'', place:'' };
 const KINDS = {cold:['🥶','추워요'], cool:['🍃','선선해요'], mild:['🙂','포근해요'], hot:['🥵','더워요']};
@@ -854,7 +887,7 @@ async function refreshWeather(userInit, skipGps) {
   try {
     const [wx, air] = await Promise.all([fetchWx(lat, lon), fetchAir(lat, lon)]); Object.assign(wx, air);
     if (src === 'gps') place = (await placeName(lat, lon)) || '현재 위치';
-    W = { ...W, ...wx, place, lat, lon }; lastFetch = Date.now();
+    W = { ...W, ...wx, place, lat:+lat.toFixed(2), lon:+lon.toFixed(2) }; lastFetch = Date.now();
     try { localStorage.setItem(WKEY, JSON.stringify({ t:Date.now(), W })); } catch (e) {}
   } catch (e) { if (W.temp === null) W.auto = false; }
   btn.classList.remove('spin'); renderWeather(true);
@@ -1100,7 +1133,7 @@ orbit.addEventListener('click', e => { const o = e.target.closest('.oi'); if (!o
 
 // ---------- 취향 선택 (좋아요 최대 5개 · 싫어요 최대 3개) ----------
 const MAXL = 5, MAXN = 3;
-const TCOL = {spicy:'#ffc9c2', soup:'#ffe0b5', meat:'#ffc7d6', noodle:'#fff0b0', rice:'#e6f6c4', light:'#c9f2dd', heavy:'#ffd9b3', seafood:'#c6e6ff', fried:'#ffe79a', western:'#e2d4ff', korean:'#ffd3c4', japan:'#ffd6e8'};
+const TCOL = {spicy:'#ffc9c2', soup:'#ffe0b5', meat:'#ffc7d6', noodle:'#fff0b0', rice:'#e6f6c4', light:'#c9f2dd', heavy:'#ffd9b3', seafood:'#c6e6ff', fried:'#ffe79a', western:'#e2d4ff', korean:'#ffd3c4', japan:'#ffd6e8', jjigae:'#ffcfbf', gukbap:'#ffe6bf', bokkeum:'#ffd0c0', grill:'#ffc9b0', bunsik:'#ffd8e2', pork:'#ffd0d8', beef:'#f3c9c0', chicken:'#ffe3a8', chinese:'#ffc9c2', sushi:'#cde9ff', don:'#ffe3c0', pasta:'#ffe9a8', burger:'#ffdcae', bibim:'#e0f2c8', coldn:'#d5ecff', brothn:'#fff0b0', salad:'#d3f5dc', asian:'#d6f2c4'};
 const names = ['나','친구'];
 const likes = [new Set(), new Set()], nopes = [new Set(), new Set()];
 const MAXP = 6; // 한 방에 최대 6명
@@ -1133,9 +1166,13 @@ let who = 0, mode = 'like', ROOM = null, resWx = { w:'sun', t:'', o:'clearD' };
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo({top:0}); if (ROOM) { ROOM.stage = id; persist(); } }
 let pickMsg = '';
 const LIKE_MSG = { spicy:'오, 매콤한 게 당기는군요! 🌶️', soup:'따끈한 국물 좋죠 🍲', meat:'고기 앞에선 다 친구예요 🥩', noodle:'후루룩 면 좋아요 🍜', rice:'역시 밥심이죠 🍚', light:'가볍게 먹고 싶은 날이군요 🥗',
-  heavy:'든든하게 먹어요! 💪', seafood:'바다 맛이 땡기는군요 🦐', fried:'바삭한 건 진리예요 🍗', western:'양식 분위기 내봐요 🍝', korean:'한식이 최고죠 🥘', japan:'깔끔한 일식 좋아요 🍣' };
+  heavy:'든든하게 먹어요! 💪', seafood:'바다 맛이 땡기는군요 🦐', fried:'바삭한 건 진리예요 🍗', western:'양식 분위기 내봐요 🍝', korean:'한식이 최고죠 🥘', japan:'깔끔한 일식 좋아요 🍣',
+  jjigae:'보글보글 찌개 좋죠 🥘', gukbap:'든든한 국밥 한 그릇 🥣', bokkeum:'밥도둑 볶음·조림이군요 🍳', grill:'불맛 나는 구이 좋아요 🔥', bunsik:'분식은 못 참죠 🍢', pork:'돼지고기 파군요 🐖', beef:'소고기 취향 저격 🐮', chicken:'닭이라면 언제든 🐔',
+  chinese:'중식은 거절 못 해요 🥟', sushi:'신선한 회·초밥 좋아요 🐟', don:'덮밥 한 그릇 든든해요 🍱', pasta:'면 돌돌 파스타 🍝', burger:'손에 들고 먹는 맛이죠 🍔', asian:'이국적인 맛 좋아요 🥢', bibim:'정갈한 한 상 좋아요 🥬', coldn:'시원한 면 땡기죠 🧊', brothn:'뜨끈한 국물 면 좋아요 🍜', salad:'가볍고 산뜻하게 🥗' };
 const NOPE_MSG = { spicy:'매운 건 빼 드릴게요 🙅', soup:'국물은 패스! 알겠어요', meat:'고기는 안 땡기는군요, 기억해둘게요', noodle:'면은 오늘 쉬어가요', rice:'밥 말고 다른 걸로 볼게요', light:'가벼운 건 싫군요, 든든하게!',
-  heavy:'느끼한 건 피할게요', seafood:'비린 건 빼요, 알겠어요 🐟', fried:'튀김은 건너뛸게요', western:'양식은 제외할게요', korean:'한식 말고 다른 걸로!', japan:'일식은 제외할게요' };
+  heavy:'느끼한 건 피할게요', seafood:'비린 건 빼요, 알겠어요 🐟', fried:'튀김은 건너뛸게요', western:'양식은 제외할게요', korean:'한식 말고 다른 걸로!', japan:'일식은 제외할게요',
+  jjigae:'찌개류는 빼 드릴게요', gukbap:'국밥은 오늘 패스!', bokkeum:'볶음·조림은 제외할게요', grill:'구이는 빼고 갈게요', bunsik:'분식은 건너뛸게요', pork:'돼지고기는 빼 드릴게요', beef:'소고기는 제외할게요', chicken:'닭 요리는 빼고 갈게요',
+  chinese:'중식은 제외할게요', sushi:'회·초밥은 빼 드릴게요 🐟', don:'덮밥류는 제외할게요', pasta:'파스타는 빼 드릴게요', burger:'버거·샌드위치는 제외할게요', asian:'아시안은 오늘 패스!', bibim:'비빔밥류는 제외할게요', coldn:'차가운 면은 빼 드릴게요', brothn:'국물 면은 제외할게요', salad:'샐러드는 패스할게요' };
 const FULL_MSG = ['꽉 찼어요! 이제 다음으로 가요 🎉', '완벽해요! 취향이 확실하네요 😎', '5개 다 골랐네요, 기대하세요 ✨'];
 function say(msg) { pickMsg = msg; renderPick(true); clearTimeout(say._t); say._t = setTimeout(() => { pickMsg = ''; if (onScreen('s-pick')) renderPick(true); }, 2600); }
 function renderPick(keepM) {
@@ -1144,18 +1181,24 @@ function renderPick(keepM) {
   const n = likes[who].size, me = esc(names[who]), other = esc(names[1 - who] || '친구');
   $('#bubble').innerHTML = (pickMsg || (n === 0 ? `${W.temp === null ? '오늘' : WXASK[wxKey()]}<br>${names[who] === '나' ? '' : `<b>${me}</b>님, `}뭐가 당겨요? (5개까지)` : n < MAXL ? `좋아요! 더 골라도 돼요 (${n}/${MAXL})` : FULL_MSG[0]))
     + (ROOM ? `<small>🔒 다른 사람들은 결과가 나올 때까지 내 선택을 볼 수 없어요</small>` : `<small>🙈 ${josa(other, '은', '는')} 화면을 볼 수 없어요</small>`);
-  $('#slots').innerHTML = Array.from({length:MAXL}, (_, i) => { const k = [...likes[who]][i], t = k && TAGS.find(x => x[0] === k);
+  $('#slots').innerHTML = Array.from({length:MAXL}, (_, i) => { const k = [...likes[who]][i], t = k && ALLT.find(x => x[0] === k);
     return `<div class="slot ${t?'f':''}" ${t?`data-k="${k}"`:''}>${t ? t[1] : ''}</div>`; }).join('');
   $('#lc').textContent = `😋 좋아요 ${n}/${MAXL}`;
   $('#nopeRow').innerHTML = nopes[who].size ? [...nopes[who]].map(k => `<span data-k="${k}">🙅 ${TN[k]} ✕</span>`).join('') : `<span style="background:none;color:var(--sub);cursor:default;padding:0">🙅 싫어요 0/${MAXN}</span>`;
-  $('#tiles').innerHTML = TAGS.map(([k, e, l]) => { const st = likes[who].has(k) ? 'like' : nopes[who].has(k) ? 'nope' : '';
-    return `<button class="tile ${st}" data-k="${k}" style="--c:${TCOL[k]}"><span class="bd">${st === 'like' ? '♥' : '✕'}</span><span class="e">${e}</span>${l}</button>`; }).join('');
+  const tile = ([k, e, l]) => { const st = likes[who].has(k) ? 'like' : nopes[who].has(k) ? 'nope' : '';
+    return `<button class="tile ${st}" data-k="${k}" style="--c:${TCOL[k]}"><span class="bd">${st === 'like' ? '♥' : '✕'}</span><span class="e">${e}</span>${l}</button>`; };
+  const subSel = SUBL.filter(x => likes[who].has(x[0]) || nopes[who].has(x[0])).length, open = subOpen || subSel > 0;
+  $('#tiles').innerHTML = TAGS.map(tile).join('')
+    + `<button class="subtog" id="subTog" aria-expanded="${open}">🔍 더 세부적으로 고르기${subSel ? ` (${subSel})` : ''} <span>${open ? '▲' : '▼'}</span></button>`
+    + (open ? SUBS.map(([g, a]) => `<div class="subgrp"><h6>${g}</h6><div class="subrow">${a.map(tile).join('')}</div></div>`).join('') : '');
   $('#seg').dataset.m = mode; document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
   $('#pNext').disabled = n === 0;
   $('#pNext').textContent = ROOM ? '✅ 선택 완료' : who === 0 ? `${names[1]}에게 넘기기 →` : '🔍 메뉴 분석하기';
   if (ROOM) persist();
 }
+let subOpen = false;
 function pickTile(e) {
+  if (e.target.closest('#subTog')) { subOpen = !subOpen; renderPick(true); if (subOpen) $('#subTog').scrollIntoView({ block:'start', behavior:'smooth' }); return; }
   const b = e.target.closest('.tile'); if (!b) return;
   const k = b.dataset.k, mine = mode === 'like' ? likes[who] : nopes[who], other = mode === 'like' ? nopes[who] : likes[who], max = mode === 'like' ? MAXL : MAXN;
   if (mine.has(k)) { mine.delete(k); tick(380); setMood($('#pM'), 'idle', 300); pickMsg = ''; }
@@ -1164,7 +1207,7 @@ function pickTile(e) {
       say(mode === 'like' ? `좋아요는 ${MAXL}개까지예요. 하나를 빼고 골라 주세요!` : `싫어요는 ${MAXN}개까지예요!`); return; }
     const wasOther = other.has(k);
     mine.add(k); other.delete(k);
-    burst(e.clientX, e.clientY, mode === 'like' ? [TAGS.find(t => t[0] === k)[1], '✨', '💖'] : ['💢','🙅'], 7);
+    burst(e.clientX, e.clientY, mode === 'like' ? [ALLT.find(t => t[0] === k)[1], '✨', '💖'] : ['💢','🙅'], 7);
     if (mode === 'like') { SFX.like(mine.size); setMood($('#pM'), mine.size >= MAXL ? 'wow' : 'happy', 1100); hop($('#pM'));
       say(mine.size >= MAXL ? FULL_MSG[1 + Math.floor(Math.random() * 2)] : wasOther ? '마음이 바뀌었군요! 좋아요로 옮겼어요 😊' : (mine.size === 3 ? '벌써 3개! 취향이 뚜렷하네요 😋' : LIKE_MSG[k])); }
     else { SFX.nope(); setMood($('#pM'), 'sad', 1300); say(NOPE_MSG[k]); }
@@ -1399,7 +1442,7 @@ function nearFill(m, box) { // box: .near 요소
     .catch(() => { list.innerHTML = '<p class="nhint">식당 목록을 불러오지 못했어요. 아래 지도로 찾아볼 수 있어요</p>'; });
 }
 // 근처 식당 찾기: 지도 앱 검색 (배달앱은 링크가 공개돼 있지 않아 지도로 연결해요)
-function nearQuery(m) { const region = /미리보기|현재 위치|기본값/.test(W.place || '') ? '' : (W.place || '').replace(/\s*\(.*\)/, ''); return `${region} ${m.n} 맛집`.trim(); }
+function nearQuery(m) { const region = /미리보기|현재 위치|기본값/.test(W.place || '') ? '' : (W.place || '').replace(/\s*\(.*\)/, ''); return `${region} ${m.n.replace('·', ' ')}`.trim(); }
 function openWinner(w, opt = {}) {
   window._w = w;
   wcard.style.background = `linear-gradient(160deg,${w.m.c[0]},${w.m.c[1]})`;
@@ -1532,6 +1575,7 @@ async function connect(room) {
   const ch = client.channel('dp-room-' + room.code, { config:{ broadcast:{ self:false }, presence:{ key:room.id } } });
   room.client = client; room.ch = ch;
   ch.on('presence', { event:'sync' }, () => { if (ROOM === room && room.ch === ch) onSync(); });
+  ch.on('broadcast', { event:'nudge' }, p => { if (ROOM === room && p.payload && p.payload.to === room.id) onNudge(String(p.payload.from || '친구').slice(0, 12)); });
   ch.on('broadcast', { event:'spin' }, p => { if (ROOM === room && !busy && R.length && p.payload) runSpin(clamp(+p.payload.target || 0, 0, R.length - 1)); });
   await new Promise((res, rej) => { let first = true;
     ch.subscribe(st => {
@@ -1654,8 +1698,9 @@ function renderWait() {
   const hostGone = !host && !ROOM.host;
   if (hostGone) { t = '방장과 연결이 끊겼어요'; sub = '다시 연결하는 중이에요. 잠시만 기다려 주세요'; mood = 'sad'; }
   else if (host && !others.length) { t = '친구가 아직 입장하지 않았어요'; sub = '링크를 다시 보내 볼까요?'; mood = 'sad'; }
-  else if (pend.length) { t = `${esc(pend.map(e => e.name).join(', '))}님이 고르는 중이에요 ✍️`; sub = host ? '모두 끝나면 결과가 바로 나와요. 기다리기 어려우면 아래 버튼을 눌러요' : '모두 끝나면 결과가 바로 나와요'; mood = 'think'; }
+  else if (pend.length) { t = `${esc(pend.map(e => e.name).join(', '))}님이 고르는 중이에요 ✍️`; sub = host ? '모두 끝나면 결과가 바로 나와요. 기다리기 어려우면 아래 버튼을 눌러요' : '모두 끝나면 결과가 바로 나와요'; }
   else { t = '모두 완료! 결과를 만드는 중…'; mood = 'happy'; }
+  waitSince = pend.length ? waitSince || Date.now() : 0;
   $('#wtTxt').innerHTML = t; $('#wtSub').textContent = sub;
   $('#wtShare').style.display = host && ros.length < MAXP ? '' : 'none';
   const dn = ros.filter(e => e.done).length; $('#wtProg').style.width = Math.round(dn / Math.max(1, ros.length) * 100) + '%';
@@ -1663,22 +1708,34 @@ function renderWait() {
   const fresh = ros.filter(e => e.done && !e.self && !doneSeen.has(ROOM.code + e.id)); // 친구가 끝내면 얌미가 같이 기뻐해요
   const first = doneSeen.code !== ROOM.code; doneSeen.code = ROOM.code; ros.forEach(e => e.done && doneSeen.add(ROOM.code + e.id));
   if (!first && fresh.length) { const m = $('#wtM'); hop(m); SFX.join(); wtSay(`${esc(fresh[0].name)}님 완료! 👏`); toast(`${fresh[0].name}님이 선택을 마쳤어요 ✅`); const b = m.getBoundingClientRect(); try { burst(b.left + b.width / 2, b.top + b.height / 3, ['🎉', '✨', '💖'], 8); } catch (e) {} mood = 'happy'; }
-  $('#wtList').innerHTML = ros.map(e => `<div class="wrow ${e.done ? 'done' : ''} ${e.away ? 'away' : ''} ${fresh.includes(e) ? 'new' : ''}"><span>${e.role === 'host' ? '👑' : '🍙'}</span><b>${esc(e.name)}${e.self ? ' (나)' : ''}</b><span class="st">${e.away ? '🔌 연결 끊김' : e.done ? '✅ 완료' : '✍️ 고르는 중'}</span></div>`).join('');
+  $('#wtList').innerHTML = ros.map(e => `<div class="wrow ${e.done ? 'done' : ''} ${e.away ? 'away' : ''} ${fresh.includes(e) ? 'new' : ''}"><span>${e.role === 'host' ? '👑' : '🍙'}</span><b>${esc(e.name)}${e.self ? ' (나)' : ''}</b><span class="st">${e.away ? '🔌 연결 끊김' : e.done ? '✅ 완료' : '<span class="pen">✍️</span> 고르는 중'}</span>${!e.self && !e.done && !e.away ? `<button class="nudge" data-id="${esc(e.id)}" aria-label="${esc(e.name)}님 콕 찌르기">👋 콕</button>` : ''}</div>`).join('');
   const ready = Object.values(ROOM.known || {}).filter(guestReady).length;
   $('#wtGo').style.display = host && ROOM.me.done && !ROOM.computed && ready && pend.length ? '' : 'none';
-  setMood($('#wtM'), mood, mood === 'think' ? 99999 : 1800);
+  if (Date.now() - lastTap > 1500) setMood($('#wtM'), mood, mood === 'sad' ? 99999 : 1800); // 간식 주는 중의 반응은 덮어쓰지 않아요
 }
-// 기다리는 동안 얌미를 누르면 간식을 먹고, 가만히 있으면 혼잣말을 해요
-let feed = 0, lastTap = 0; const doneSeen = new Set();
-const SNACK = ['🍙', '🍣', '🍗', '🍩', '🍓', '🍜', '🥟', '🍕'], IDLE_LINE = ['꼬르륵… 배고파요 🍙', '친구가 고르는 동안 간식 주실래요? 🍓', '뭐가 나올까요? 두근두근 💓', '저를 눌러보세요! 🐾', '맛있는 걸로 골라줄게요 😋'];
+// 기다리는 동안 얌미를 누르면 간식을 먹고, 표정이 계속 바뀌고, 가만히 있으면 혼잣말을 해요
+let feed = 0, lastTap = 0, waitSince = 0, nudgeAt = 0, wtFi = 0; const doneSeen = new Set();
+const SNACK = ['🍙', '🍣', '🍗', '🍩', '🍓', '🍜', '🥟', '🍕'], IDLE_LINE = ['꼬르륵… 배고파요 🍙', '친구가 고르는 동안 간식 주실래요? 🍓', '뭐가 나올까요? 두근두근 💓', '저를 눌러보세요! 🐾', '맛있는 걸로 골라줄게요 😋'],
+  LONG_LINE = ['오래 걸리네요… 친구를 콕 찔러볼까요? 👋', '아래 “👋 콕” 버튼으로 재촉할 수 있어요!', '고민이 깊은가 봐요 🤔 조금만 더 기다려요'], WT_FACE = ['wink', 'joy', 'drool', 'joy', 'wow'];
 const wtSay = t => { const b = $('#wtBub'); b.textContent = t; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; };
 $('#wtM').onclick = e => { feed++; lastTap = Date.now(); hop($('#wtM')); SFX.squeak(); try { burst(e.clientX, e.clientY, [SNACK[feed % SNACK.length], '✨'], 5); } catch (er) {}
   setMood($('#wtM'), feed % 10 === 0 ? 'wow' : 'happy', 1100); wtSay(feed < 3 ? '냠냠! 맛있어요 😋' : feed < 8 ? '더 줘요 더 줘요~ 🍽️' : feed < 15 ? '배불러요… 그래도 더 먹을래요 🤤' : '🎉 간식 마스터! 얌미가 행복해요');
-  setTimeout(renderWait, 1200); };
-setInterval(() => { if (ROOM && onScreen('s-wait') && Date.now() - lastTap > 4000) wtSay(IDLE_LINE[Math.floor(Math.random() * IDLE_LINE.length)]); }, 4500);
+  $('#wtCombo').innerHTML = `<b>${SNACK[(feed - 1) % SNACK.length]} × ${feed}</b>`;
+  setTimeout(renderWait, 1600); };
+setInterval(() => { if (!ROOM || !onScreen('s-wait')) return; const m = $('#wtM .mascot'); if (m && m.dataset.mood === 'idle') m.dataset.ex = WT_FACE[wtFi++ % WT_FACE.length]; }, 3200);
+setInterval(() => { if (ROOM && onScreen('s-wait') && Date.now() - lastTap > 4000) { const L = waitSince && Date.now() - waitSince > 40000 ? LONG_LINE : IDLE_LINE; wtSay(L[Math.floor(Math.random() * L.length)]); } }, 4500);
+// 👋 콕: 아직 고르는 중인 친구에게 알림을 보내요 (8초에 한 번)
+$('#wtList').onclick = e => { const b = e.target.closest('.nudge'); if (!b || !ROOM) return;
+  if (Date.now() - nudgeAt < 8000) { wtSay('방금 콕 했어요, 조금만 기다려 줘요 😅'); return; }
+  nudgeAt = lastTap = Date.now(); try { ROOM.ch.send({ type:'broadcast', event:'nudge', payload:{ to:b.dataset.id, from:ROOM.me.name } }); } catch (er) {}
+  hop($('#wtM')); SFX.pop(); setMood($('#wtM'), 'happy', 1200); wtSay('콕! 찔렀어요 👉 곧 끝낼 거예요'); toast('👋 콕 찔렀어요'); };
+let nudgedAt = 0;
+function onNudge(from) { if (Date.now() - nudgedAt < 5000) return; nudgedAt = Date.now();
+  toast(`👋 ${from}님이 기다리고 있어요!`); SFX.join(); navigator.vibrate && navigator.vibrate([30, 40, 30]);
+  if (onScreen('s-pick')) { setMood($('#pM'), 'wow', 900); hop($('#pM')); say(`${esc(from)}님이 기다리고 있어요! 서둘러 볼까요? 🏃`); } }
 $('#wtGo').onclick = () => maybeCompute(true);
 $('#wtShare').onclick = () => doShare('kakao', inviteText(), inviteUrl(ROOM.code));
-$('#wtLeave').onclick = () => { feed = 0; leaveRoom(); show('s-home'); heroLine(); };
+$('#wtLeave').onclick = () => { feed = 0; $('#wtCombo').textContent = ''; leaveRoom(); show('s-home'); heroLine(); };
 // --- 버튼 연결 ---
 $('#invite').onclick = async e => {
   const b = $('#invite'); setPeople(2); names[0] = $('#n0').value.trim() || '나'; names[1] = '친구';
