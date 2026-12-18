@@ -293,8 +293,11 @@
   .sbtn:active{transform:scale(.93)}
   .sbtn i{font-style:normal;font-size:1.6rem;line-height:1}
   .sbtn.kk{background:#fee500;color:#3b1e1e}.sbtn.sm{background:#34c759;color:#fff}.sbtn.mo{background:#fff;color:#1b2333}
+  .near{margin-top:14px;text-align:left}.near h5{font-size:1rem;font-weight:800;margin:0 0 8px}.near .nlist{display:grid;gap:6px}
+  .near .nitem,.near .nbtn a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:14px;background:var(--tile);border:1px solid var(--edge);color:inherit;text-decoration:none;font-weight:700;font-size:.95rem}
+  .near .nitem b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.near .nitem small{color:var(--sub);font-weight:600;white-space:nowrap}.near .nhint{font-size:.9rem;color:var(--sub);font-weight:600;margin:0}
+  .near .nbtn{display:flex;gap:8px;margin-top:8px}.near .nbtn a{flex:1;justify-content:center}.msheet .near{color:#fff}.msheet .near .nitem,.msheet .near .nbtn a{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35)}.msheet .near .nitem small,.msheet .near .nhint{color:rgba(255,255,255,.85)}
   .mini{display:flex;justify-content:center;gap:10px;margin-top:12px}
-  #nearRow button{padding:9px 13px;font-size:.92rem}
   .mini button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 16px;font-size:.96rem;font-weight:700;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .25s var(--spring)}
   .mini button:active{transform:scale(.93)}
   .conn{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-80px);background:#b3261e;color:#fff;padding:8px 16px;border-radius:999px;font-weight:700;font-size:.94rem;z-index:300;transition:transform .4s var(--spring);pointer-events:none;white-space:nowrap}
@@ -533,7 +536,7 @@
       <button class="sbtn mo" id="shMore"><i>🖼️</i>이미지 공유</button>
     </div>
     <div class="mini" id="miniRow"><button id="shCopy">🔗 링크 복사</button><button id="shSave">⬇️ 이미지 저장</button></div>
-    <div class="mini" id="nearRow"><button id="nvMap">🗺️ 근처 식당 · 네이버지도</button><button id="kkMap">📍 카카오맵</button></div>
+    <div id="wNear"></div>
     <div class="shareRow" id="recvRow" style="display:none;grid-template-columns:1fr"><button class="big" id="recvGo">나도 해보기 🚀</button></div>
   </div>
 </div>
@@ -723,6 +726,44 @@ const MENUS = [
  {n:'피시앤칩스',e:'🍟',a:'🐟',t:['western','fried','seafood'],d:'바삭한 생선튀김과 감자튀김으로 맥주 한 잔 어울려요.',c:['#ffeab8','#ecb94a']},
  {n:'부리또',e:'🌯',a:'🌶️',t:['western','rice','spicy'],d:'밥과 고기, 채소를 한 손에 든든하게 담았어요.',c:['#ffe5b5','#e8a24a']},
  {n:'감바스',e:'🦐',a:'🥖',t:['western','seafood'],d:'올리브유에 졸인 새우를 바게트에 찍어 와인과 즐겨요.',c:['#ffd6c4','#ff8f6a']},
+ {n:'갈비탕',e:'🍲',a:'♨️',t:['soup','meat','rice','korean'],w:'warm',d:'맑고 깊은 국물에 부드러운 갈비가 푹 들어 있어요.',c:['#f6e4cc','#d4a46a']},
+ {n:'닭곰탕',e:'🍲',a:'♨️',t:['soup','meat','rice','light','korean'],w:'warm',d:'담백한 국물에 닭고기가 듬뿍, 속이 편안해요.',c:['#f8f0dc','#dcc98e']},
+ {n:'닭볶음탕',e:'🍗',a:'🌶️',t:['spicy','soup','meat','rice','korean'],w:'warm',d:'감자와 닭을 얼큰하게 졸여 밥을 비벼 먹어요.',c:['#ffc8b0','#e8603c']},
+ {n:'김치찜',e:'🍲',a:'🥓',t:['spicy','meat','rice','korean'],w:'warm',d:'푹 익은 김치와 돼지고기를 찜처럼 졸여 밥도둑이에요.',c:['#ffc9b8','#e8573a']},
+ {n:'두루치기',e:'🥘',a:'🌶️',t:['spicy','meat','rice','korean'],d:'채소와 고기를 자작하게 볶아 밥과 함께 먹어요.',c:['#ffd0bc','#ee6a47']},
+ {n:'콩나물국밥',e:'🥣',a:'🥚',t:['soup','rice','light','korean'],w:'warm',d:'시원한 국물과 반숙 계란으로 속을 풀어줘요.',c:['#f8f1dc','#dcc890']},
+ {n:'청국장',e:'🥘',a:'🌿',t:['soup','rice','korean'],w:'warm',d:'구수한 냄새만큼 깊은 맛, 밥 한 공기 뚝딱이에요.',c:['#ecd9b8','#b88f52']},
+ {n:'곤드레밥',e:'🍚',a:'🌿',t:['rice','light','korean'],d:'향긋한 나물밥에 양념장을 올려 담백하게 먹어요.',c:['#e0efc8','#9cc46a']},
+ {n:'한정식',e:'🍱',a:'🥢',t:['rice','korean'],d:'여러 반찬을 한 상에 차려 부모님과 가기 좋아요.',c:['#ffe5c4','#e0a45a']},
+ {n:'오삼불고기',e:'🦑',a:'🌶️',t:['spicy','meat','seafood','rice','korean'],d:'오징어와 삼겹살을 매콤하게 볶아 밥과 먹어요.',c:['#ffc7b3','#ef5f3d']},
+ {n:'꽃게탕',e:'🦀',a:'🍲',t:['soup','seafood','spicy','korean'],w:'warm',d:'시원하고 칼칼한 국물에 꽃게 살이 가득해요.',c:['#ffc9b5','#ec6a46']},
+ {n:'동태탕',e:'🍲',a:'🐟',t:['soup','seafood','spicy','korean'],w:'warm',r:true,d:'시원한 생선 국물에 두부와 무가 푹 우러나요.',c:['#ffd5c2','#ee7a52']},
+ {n:'고등어구이',e:'🐟',a:'🍚',t:['seafood','rice','korean'],d:'노릇하게 구운 고등어에 흰밥, 집밥 생각나는 메뉴예요.',c:['#dcebf5','#8aaec9']},
+ {n:'간장게장',e:'🦀',a:'🍚',t:['seafood','rice','korean'],d:'짭조름한 게장에 밥을 비벼 먹는 밥도둑이에요.',c:['#f3d9c8','#c27a52']},
+ {n:'만두전골',e:'🥟',a:'🍲',t:['soup','light','korean'],w:'warm',r:true,d:'큼직한 만두와 채소를 보글보글 끓여 먹어요.',c:['#fff0d8','#ecc684']},
+ {n:'수제비',e:'🍲',a:'♨️',t:['soup','light','korean'],w:'warm',r:true,d:'쫄깃한 반죽이 담백한 국물에 퍼지는 비 오는 날 메뉴예요.',c:['#f8f0dc','#dcc890']},
+ {n:'잔치국수',e:'🍜',a:'🥢',t:['noodle','soup','light','korean'],w:'warm',d:'멸치 육수에 소면, 부담 없이 후루룩 먹어요.',c:['#fff3d8','#eccf8e']},
+ {n:'막창',e:'🥓',a:'🍺',t:['meat','heavy','korean'],d:'쫄깃하게 구워 소스에 찍어 먹는 고소한 구이예요.',c:['#ffd6c2','#dc8660']},
+ {n:'양푼비빔밥',e:'🥗',a:'🥚',t:['rice','spicy','light','korean'],d:'큰 양푼에 나물과 고추장을 넣고 함께 비벼 나눠 먹어요.',c:['#ffe0c0','#ee9a58']},
+ {n:'순대볶음',e:'🍢',a:'🌶️',t:['spicy','meat','heavy','korean'],d:'매콤한 양념에 순대와 채소를 볶아 먹어요.',c:['#ffc9b5','#e8613f']},
+ {n:'가라아게',e:'🍗',a:'🍋',t:['fried','meat','japan'],d:'겉은 바삭하고 속은 촉촉한 일본식 닭튀김이에요.',c:['#ffe3a8','#f0a83a']},
+ {n:'오므라이스',e:'🍳',a:'🍅',t:['rice','western','japan'],d:'부드러운 계란 이불 아래 케첩 볶음밥이 숨어 있어요.',c:['#ffe9a8','#f0b43c']},
+ {n:'스키야키',e:'🍲',a:'🥚',t:['soup','meat','japan'],w:'warm',d:'달콤 짭짤한 육수에 소고기를 끓여 계란에 찍어 먹어요.',c:['#ffdcc2','#e08a58']},
+ {n:'장어덮밥',e:'🍚',a:'🐟',t:['seafood','rice','heavy','japan'],d:'달콤한 소스를 바른 장어를 밥 위에 얹은 보양 덮밥이에요.',c:['#f2d8c0','#b8764a']},
+ {n:'타코야키',e:'🐙',a:'🍺',t:['fried','seafood','japan'],d:'뜨끈한 문어볼에 소스와 가쓰오부시를 뿌려요.',c:['#ffdcb0','#e09a48']},
+ {n:'마라샹궈',e:'🌶️',a:'🥘',t:['spicy','meat','heavy'],d:'마라 소스에 재료를 볶아 얼얼하게 즐겨요.',c:['#ffb3a6','#e0402e']},
+ {n:'꿔바로우',e:'🍖',a:'🍋',t:['fried','meat','heavy'],d:'쫀득한 튀김옷에 새콤달콤한 소스가 잘 어울려요.',c:['#ffe0b0','#eea03c']},
+ {n:'유린기',e:'🍗',a:'🍋',t:['fried','meat'],d:'바삭한 닭튀김에 상큼한 간장 소스와 채소를 얹어요.',c:['#fff0c0','#e8c050']},
+ {n:'고추잡채',e:'🥘',a:'🥬',t:['meat','light'],d:'채 썬 고추와 고기를 볶아 꽃빵과 함께 먹어요.',c:['#e6f0cc','#a4c46a']},
+ {n:'쟁반짜장',e:'🍜',a:'🥢',t:['noodle','heavy'],d:'여럿이 함께 비벼 먹는 큰 쟁반 짜장이에요.',c:['#d9cbc0','#806050']},
+ {n:'짬짜면',e:'🍜',a:'🔥',t:['noodle','soup','spicy'],d:'짬뽕과 짜장 사이에서 고민될 때 둘 다 먹어요.',c:['#ffcdb8','#d66a48']},
+ {n:'월남쌈',e:'🥬',a:'🦐',t:['light','seafood'],d:'라이스페이퍼에 채소와 새우를 싸서 가볍게 먹어요.',c:['#e2f3d0','#9ccc6e']},
+ {n:'나시고렝',e:'🍳',a:'🌶️',t:['rice','spicy'],d:'향신료 볶음밥에 계란프라이를 얹은 인도네시아 요리예요.',c:['#ffd9a8','#e89a3e']},
+ {n:'퀘사디아',e:'🌮',a:'🧀',t:['western','heavy'],d:'치즈가 쭉 늘어나는 바삭한 멕시칸 또띠아예요.',c:['#ffeab0','#f0b840']},
+ {n:'에그베네딕트',e:'🍳',a:'☕',t:['western','light'],d:'반숙 수란이 톡 터지는 브런치 메뉴예요.',c:['#fff3c8','#f2cf60']},
+ {n:'로제파스타',e:'🍝',a:'🍅',t:['western','noodle'],d:'크리미하면서 새콤한 로제 소스가 중독적이에요.',c:['#ffd5cc','#f08a78']},
+ {n:'치킨샐러드',e:'🥗',a:'🍗',t:['light','western','meat'],w:'cool',d:'닭가슴살과 신선한 채소로 가볍고 든든해요.',c:['#dcf3c8','#86cc62']},
+ {n:'핫도그',e:'🌭',a:'🍟',t:['western','fried','heavy'],d:'바삭한 빵 속 소시지, 간단하게 한 끼 해결해요.',c:['#ffe2b0','#e8a040']},
 ];
 
 
@@ -792,7 +833,7 @@ async function refreshWeather(userInit, skipGps) {
   try {
     const [wx, air] = await Promise.all([fetchWx(lat, lon), fetchAir(lat, lon)]); Object.assign(wx, air);
     if (src === 'gps') place = (await placeName(lat, lon)) || '현재 위치';
-    W = { ...W, ...wx, place }; lastFetch = Date.now();
+    W = { ...W, ...wx, place, lat, lon }; lastFetch = Date.now();
     try { localStorage.setItem(WKEY, JSON.stringify({ t:Date.now(), W })); } catch (e) {}
   } catch (e) { if (W.temp === null) W.auto = false; }
   btn.classList.remove('spin'); renderWeather(true);
@@ -1199,7 +1240,8 @@ function renderWhy(fate) {
       <div class="meter"><b>🌤️ 날씨</b><div class="tr"><i data-w="${w}"></i></div></div>
       ${r.sc.map((v, i) => `<div class="meter"><b>${esc(names[i] || '')}</b><div class="tr"><i data-w="${clamp(Math.round((v + 3) / 12 * 100), 8, 100)}" style="background:${MCOL[i % MCOL.length]}"></i></div></div>`).join('')}
     </div>
-    <div class="msgs">${r.reasons.map((x, i) => `<div class="msg ${x.warn?'warn':''}" style="animation-delay:${i * .08}s"><div class="ic">${x.i}</div><div class="tx">${x.t}</div></div>`).join('')}</div>`;
+    <div class="msgs">${r.reasons.map((x, i) => `<div class="msg ${x.warn?'warn':''}" style="animation-delay:${i * .08}s"><div class="ic">${x.i}</div><div class="tx">${x.t}</div></div>`).join('')}</div>${nearHTML(r.m)}`;
+  nearFill(r.m, el.querySelector('.near'));
   setMood($('#wM'), fate || cur === 0 ? 'happy' : 'idle', 1600);
   requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('.tr i').forEach(i => i.style.width = i.dataset.w + '%')));
 }
@@ -1274,10 +1316,27 @@ function mascotFixed(o, mood = 'happy', href, ex = 'wink', faceHref) { // 결과
 const _yd = {}; // 공유 이미지(캔버스)에 쓰려면 그림을 데이터 주소로 바꿔야 해요
 const dataOf = u => _yd[u] || (_yd[u] = fetch(u).then(r => r.blob()).then(b => new Promise(res => { const f = new FileReader(); f.onload = () => res(f.result); f.readAsDataURL(b); })));
 const yummiData = o => dataOf(outSrc(o));
+// 근처 식당: KAKAO_KEY(카카오 개발자 콘솔 JavaScript 키, 웹 도메인 등록 필요)가 있으면 앱 안에서 가까운 식당을 바로 보여주고, 없으면 지도 검색 링크만 보여줘요
+const KAKAO_KEY = '';
+let _kk; const _near = {};
+const kakaoLoad = () => _kk || (_kk = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KAKAO_KEY}&libraries=services&autoload=false`;
+  s.onload = () => kakao.maps.load(res); s.onerror = () => { _kk = null; rej('load'); }; document.head.appendChild(s); }));
+function nearSearch(m) {
+  const k = m.n + W.lat.toFixed(2) + W.lon.toFixed(2);
+  return _near[k] || (_near[k] = kakaoLoad().then(() => new Promise((res, rej) => { const S = kakao.maps.services;
+    new S.Places().keywordSearch(m.n.replace('·', ' '), (d, st) => st === S.Status.OK ? res(d.slice(0, 4)) : st === S.Status.ZERO_RESULT ? res([]) : rej(st),
+      { location:new kakao.maps.LatLng(W.lat, W.lon), radius:2000, sort:S.SortBy.DISTANCE, category_group_code:'FD6' }); })).catch(e => { delete _near[k]; throw e; }));
+}
+const nearHTML = m => `<div class="near"><h5>📍 근처 ${esc(m.n)} 식당</h5><div class="nlist"></div><div class="nbtn"><a href="https://map.naver.com/p/search/${encodeURIComponent(nearQuery(m))}" target="_blank" rel="noopener">🗺️ 네이버지도</a><a href="https://map.kakao.com/link/search/${encodeURIComponent(nearQuery(m))}" target="_blank" rel="noopener">📍 카카오맵</a></div></div>`;
+function nearFill(m, box) { // box: .near 요소
+  const list = box && box.querySelector('.nlist'); if (!list || !KAKAO_KEY) return;
+  if (W.lat == null || locSrc === 'default') { list.innerHTML = '<p class="nhint">위치를 허용하면 가까운 식당을 바로 보여드려요</p>'; return; }
+  list.innerHTML = '<p class="nhint">근처 식당을 찾는 중…</p>';
+  nearSearch(m).then(a => { list.innerHTML = a.length ? a.map(p => `<a class="nitem" ${/^https?:\/\//.test(p.place_url) ? `href="${esc(p.place_url)}"` : ''} target="_blank" rel="noopener"><b>${esc(p.place_name)}</b><small>${esc((p.category_name || '').split(' > ').pop())} · ${+p.distance >= 1000 ? (p.distance / 1000).toFixed(1) + 'km' : p.distance + 'm'}</small></a>`).join('') : '<p class="nhint">2km 안에서 찾지 못했어요. 아래 지도로 넓게 찾아볼 수 있어요</p>'; })
+    .catch(() => { list.innerHTML = '<p class="nhint">식당 목록을 불러오지 못했어요. 아래 지도로 찾아볼 수 있어요</p>'; });
+}
 // 근처 식당 찾기: 지도 앱 검색 (배달앱은 링크가 공개돼 있지 않아 지도로 연결해요)
 function nearQuery(m) { const region = /미리보기|현재 위치|기본값/.test(W.place || '') ? '' : (W.place || '').replace(/\s*\(.*\)/, ''); return `${region} ${m.n} 맛집`.trim(); }
-$('#nvMap').onclick = () => window.open('https://map.naver.com/p/search/' + encodeURIComponent(nearQuery(window._w.m)), '_blank', 'noopener');
-$('#kkMap').onclick = () => window.open('https://map.kakao.com/link/search/' + encodeURIComponent(nearQuery(window._w.m)), '_blank', 'noopener');
 function openWinner(w, opt = {}) {
   window._w = w;
   wcard.style.background = `linear-gradient(160deg,${w.m.c[0]},${w.m.c[1]})`;
@@ -1288,6 +1347,7 @@ function openWinner(w, opt = {}) {
   $('#mLabel').textContent = opt.recv ? '💌 친구가 고른 오늘의 메뉴예요' : '🎉 오늘의 메뉴가 정해졌어요';
   $('#shareRow').style.display = $('#miniRow').style.display = opt.recv ? 'none' : '';
   $('#recvRow').style.display = opt.recv ? 'grid' : 'none';
+  $('#wNear').innerHTML = nearHTML(w.m); nearFill(w.m, $('#wNear .near'));
   modal.classList.add('on'); modal.setAttribute('aria-hidden', 'false');
   if (!opt.recv) { confetti(26); } else { confetti(18); }
 }
