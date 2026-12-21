@@ -318,6 +318,13 @@
   #wtM{cursor:pointer;touch-action:manipulation}.wrow:not(.done):not(.away) .st{animation:blinkdot 1.1s infinite}.wrow.new{animation:in .5s var(--spring)}
   .wrow b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wrow .st{font-size:.92rem;color:var(--sub);font-weight:700;white-space:nowrap}.wrow.done .st{color:#1f9d55}.wrow.away{opacity:.55}
   .hlist{display:grid;gap:10px;margin-top:14px}
+  .hstat{margin:0 0 12px;padding:14px 16px;border-radius:20px;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);text-align:left}
+  .hstat h3{margin:0;font-size:1.05rem;font-weight:800}.hstat small{display:block;color:var(--sub);font-weight:700;font-size:.9rem;margin-top:2px}
+  .srow{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.95rem;font-weight:800}.srow .se{width:28px;height:28px;font-size:1.3rem;display:grid;place-items:center;flex:none}.srow .se .art-i{width:28px;height:28px}
+  .srow b{width:6.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}.srow .sbar{flex:1;height:8px;border-radius:8px;background:var(--soft);overflow:hidden}.srow .sbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#ff9a6a,#ff5d73)}.srow em{font-style:normal;color:var(--sub);font-size:.9rem;white-space:nowrap}
+  .scu{display:flex;height:10px;border-radius:10px;overflow:hidden;margin-top:12px;gap:2px}.scu i{display:block;min-width:6px}
+  .sleg{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:.85rem;font-weight:700;color:var(--sub)}
+  .sline{margin:10px 0 0;font-size:.95rem;font-weight:800}
   .hrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
   .hrow .he{width:44px;height:44px;font-size:2rem;display:grid;place-items:center;flex:none}.hrow .he .art-i{width:44px;height:44px}
   .hrow .hm{flex:1;min-width:0}.hrow .hm b{display:block;font-size:1.05rem;font-weight:800}.hrow .hm small{display:block;color:var(--sub);font-weight:700;font-size:.92rem;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -455,6 +462,7 @@
   <!-- 지난 메뉴 기록 -->
   <section class="screen" id="s-hist">
     <div class="rhead"><h2>📒 지난 메뉴 기록</h2><small id="hSum"></small></div>
+    <div class="hstat" id="hStat" style="display:none"></div>
     <div class="hlist" id="hList"></div>
     <div class="dock"><button class="big" id="hBack">← 돌아가기</button><button class="big ghost sq" id="hClear" aria-label="기록 모두 지우기">🗑️</button></div>
   </section>
@@ -1866,10 +1874,28 @@ function checkRoom() {
 
 // ---------- 기록 화면 ----------
 function dayLabel(t) { const d = dayDiff(t); if (d <= 0) return '오늘'; if (d === 1) return '어제'; if (d < 7) return `${d}일 전`; const x = new Date(t); return `${x.getMonth() + 1}월 ${x.getDate()}일`; }
+// 이번 달 요약: 먹은 횟수·메뉴 TOP3·음식 종류 비율 (이 기기의 기록만 사용해요)
+const CUIS = [['chinese', '🥟', '중식', '#ff8a7a'], ['asian', '🥢', '아시안', '#7bc96f'], ['japan', '🍣', '일식', '#f58fb8'], ['western', '🍕', '양식', '#a98af0'], ['korean', '🥘', '한식', '#ffb04d']];
+const cuisineOf = m => (m && CUIS.find(c => m.t.includes(c[0]))) || ['etc', '🍽️', '기타', '#9aa5b8'];
+function renderStat(h) {
+  const el = $('#hStat'), now = new Date(), mo = h.filter(e => { const d = new Date(e.t); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); });
+  if (!mo.length) { el.style.display = 'none'; return; }
+  const cnt = {}, cu = {};
+  mo.forEach(e => { cnt[e.n] = (cnt[e.n] || 0) + 1; const c = cuisineOf(MENUS.find(x => x.n === e.n)); (cu[c[2]] = cu[c[2]] || { e:c[1], col:c[3], n:0 }).n++; });
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 3), kinds = Object.keys(cnt).length, cus = Object.entries(cu).sort((a, b) => b[1].n - a[1].n);
+  const line = top[0][1] >= 3 ? `‘${esc(top[0][0])}’ 벌써 ${top[0][1]}번째예요. 가끔은 새로운 메뉴도 어때요? 🙂`
+    : mo.length >= 3 && cus[0][1].n / mo.length >= .6 ? `${cus[0][0]} 사랑이 가득한 한 달이에요 ${cus[0][1].e}`
+    : mo.length >= 3 && kinds === mo.length ? '한 번도 안 겹쳤어요! 메뉴 탐험가 🧭' : '메뉴를 고를 때마다 여기에 쌓여요 🍙';
+  el.style.display = '';
+  el.innerHTML = `<h3>📊 ${now.getMonth() + 1}월 요약</h3><small>${mo.length}번 먹었고, 서로 다른 메뉴는 ${kinds}개예요</small>
+    <div class="stop">${top.map(([n, c]) => { const m = MENUS.find(x => x.n === n); return `<div class="srow"><span class="se">${m ? artHTML(m) : '🍽️'}</span><b>${esc(n)}</b><span class="sbar"><i style="width:${Math.round(c / top[0][1] * 100)}%"></i></span><em>${c}번</em></div>`; }).join('')}</div>
+    <div class="scu">${cus.map(([n, c]) => `<i style="flex:${c.n};background:${c.col}"></i>`).join('')}</div>
+    <div class="sleg">${cus.map(([n, c]) => `<span>${c.e} ${n} ${Math.round(c.n / mo.length * 100)}%</span>`).join('')}</div>
+    <p class="sline">${line}</p>`;
+}
 function renderHist() {
-  const h = histLoad(), cnt = {}; h.forEach(e => cnt[e.n] = (cnt[e.n] || 0) + 1);
-  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
-  $('#hSum').textContent = h.length ? `총 ${h.length}번${top[1] > 1 ? ` · 가장 많이 먹은 메뉴: ${top[0]} (${top[1]}번)` : ''}` : '';
+  const h = histLoad(); renderStat(h);
+  $('#hSum').textContent = h.length ? `총 ${h.length}번` : '';
   $('#hList').innerHTML = h.length ? h.map(e => { const m = MENUS.find(x => x.n === e.n);
     return `<div class="hrow"><div class="he">${m ? artHTML(m) : '🍽️'}</div><div class="hm"><b>${esc(e.n)}</b><small>${esc(whoText(e.names || []))} · ${esc(e.wxl || '')}</small></div><div class="hd">${dayLabel(e.t)}</div><button class="hx" data-id="${e.id}" aria-label="이 기록 삭제">✕</button></div>`; }).join('')
     : '<div class="hempty">아직 기록이 없어요 🍙<br>메뉴를 고르면 여기에 쌓이고,<br>최근에 먹은 메뉴는 다음 추천에서 점수가 내려가요.<br><small>기록은 이 기기에만 저장돼요.</small></div>';
