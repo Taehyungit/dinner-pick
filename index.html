@@ -37,6 +37,15 @@
   body[data-wx=snow]{--base:#f3f8ff;--m1:#bcdcff;--m2:#e8f1ff;--m3:#d3ebff;--orb:#ffffff;--orbo:.8}
   body[data-wx=rain]{--base:#18212f;--m1:#35568a;--m2:#2a4260;--m3:#4d628f;--orbo:0;--ink:#f2f6ff;--sub:rgba(242,246,255,.88);--glass:rgba(14,20,40,.5);--edge:rgba(255,255,255,.3);--tile:rgba(14,20,40,.42);--soft:rgba(255,255,255,.14);--shadow:0 12px 40px rgba(0,0,0,.3)}
   body[data-wx=night]{--base:#0f1230;--m1:#3b40a0;--m2:#5b3f93;--m3:#2b5ca3;--orb:#e9e7ff;--orbo:.85;--ink:#f2f4ff;--sub:rgba(242,244,255,.88);--glass:rgba(14,14,46,.5);--edge:rgba(255,255,255,.3);--tile:rgba(14,14,46,.42);--soft:rgba(255,255,255,.14);--shadow:0 12px 40px rgba(0,0,0,.35)}
+  /* 시스템 다크 모드: 낮 테마(맑음·흐림·눈)도 날씨 색감은 살리면서 어둡게. 비·밤 테마는 원래 어두워요 */
+  body[data-dark=true]:is([data-wx=sun],[data-wx=cloud],[data-wx=snow]){--ink:#f2f4ff;--sub:rgba(242,244,255,.88);--glass:rgba(16,16,36,.52);--edge:rgba(255,255,255,.26);--tile:rgba(16,16,36,.44);--soft:rgba(255,255,255,.14);--shadow:0 12px 40px rgba(0,0,0,.35);--orbo:.3}
+  body[data-dark=true][data-wx=sun]{--base:#1c1411;--m1:#8c4a22;--m2:#6a3d6e;--m3:#2e4d7d;--orb:#ffcf8a}
+  body[data-dark=true][data-wx=sun][data-hot=true]{--base:#1f130e;--m1:#a5521f;--m2:#8a6a22;--m3:#8a3d5c}
+  body[data-dark=true][data-wx=cloud]{--base:#121821;--m1:#394a66;--m2:#2a3247;--m3:#42587a;--orb:#dfe8ff;--orbo:.18}
+  body[data-dark=true][data-dust=true]:is([data-wx=sun],[data-wx=cloud]){--base:#1d1912;--m1:#6a5430;--m2:#4a3f2a;--m3:#5a4a34;--orb:#ffe9b8;--orbo:.25}
+  body[data-dark=true][data-wx=snow]{--base:#111a27;--m1:#3a6694;--m2:#2a3f5e;--m3:#4778a6;--orb:#cfe6ff}
+  body[data-dark=true] .halo{opacity:.3}
+  body[data-dark=true],body[data-wx=rain],body[data-wx=night]{color-scheme:dark}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-synthesis:none}
   html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
   html,body{margin:0}
@@ -718,24 +727,24 @@ const TAGS = [['spicy','🌶️','매콤'],['soup','🍲','국물'],['meat','�
               ['light','🥗','가벼운'],['heavy','🧈','든든·기름진'],['seafood','🦐','해산물'],['fried','🍗','튀김'],['western','🍕','양식'],['korean','🥘','한식'],['japan','🍣','일식']];
 // 세부 취향: 한식·중식·양식 '안에서' 더 고를 수 있어요. 메뉴의 t 배열 맨 뒤에 붙여서 점수 계산은 기존 태그와 똑같이 돼요
 const SUBS = [
-  ['한식', [['jjigae','🥘','찌개·전골','김치찌개 된장찌개 순두부찌개 부대찌개 청국장 만두전골 샤브샤브 스키야키 어묵탕 매운탕 동태탕 꽃게탕 알탕 닭한마리 곱도리탕'],
-    ['gukbap','🥣','탕·국밥','설렁탕 곰탕 삼계탕 갈비탕 감자탕 순대국 육개장 닭곰탕 콩나물국밥 해장국 추어탕 돼지국밥'],
-    ['bokkeum','🍳','볶음·조림·찜','제육볶음 불고기 닭갈비 찜닭 해물찜 낙지볶음 쭈꾸미볶음 아구찜 갈치조림 두루치기 오삼불고기 순대볶음 닭볶음탕 김치찜 닭발 보쌈·족발 간장게장 낙곱새 오징어볶음'],
-    ['grill','🔥','구이','삼겹살 갈비 오리구이 곱창 막창 장어구이 고등어구이 양꼬치 조개구이 야키토리 폭립 떡갈비'],
-    ['bunsik','🍢','분식','떡볶이 라볶이 김밥 라면 핫도그 수제비 잔치국수 순대볶음 쫄면 모둠전 주먹밥'],
-    ['bibim','🥬','비빔밥·정식','비빔밥 양푼비빔밥 쌈밥 곤드레밥 한정식 김밥 육회비빔밥 보리밥 회덮밥']]],
-  ['면', [['coldn','🧊','냉면·시원한 면','냉면 비빔냉면 막국수 콩국수 소바 비빔국수 쫄면'],
-    ['brothn','🍜','국물 면','라멘 칼국수 우동 쌀국수 짬뽕 잔치국수 수제비 짬짜면 라면 야끼소바 락사 분보후에']]],
-  ['고기 종류', [['pork','🐖','돼지고기','삼겹살 보쌈·족발 제육볶음 두루치기 돈까스 탕수육 꿔바로우 폭립 오삼불고기 감자탕 김치찜 순대국 부대찌개 김치찌개 해장국 돼지국밥 떡갈비 가츠동 가츠산도'],
-    ['beef','🐮','소고기','불고기 갈비 설렁탕 곰탕 갈비탕 육개장 규동 스테이크 햄버거 샤브샤브 스키야키 곱창 막창 낙곱새 곱도리탕 떡갈비 육회비빔밥 규카츠 파히타 분보후에'],
-    ['chicken','🐔','닭고기','치킨 닭강정 깐풍기 가라아게 찜닭 닭갈비 닭볶음탕 삼계탕 닭곰탕 닭발 야키토리 치킨샐러드 유린기 닭한마리 곱도리탕 오야코동 치킨윙 탄두리치킨 치킨라이스']]],
-  ['중식·일식', [['chinese','🥟','중식','딤섬 짜장면 탕수육 짬뽕 마라탕 양꼬치 마파두부덮밥 볶음밥 훠궈 깐풍기 마라샹궈 꿔바로우 유린기 고추잡채 쟁반짜장 짬짜면 크림새우 양장피 북경오리 군만두 팔보채'],
-    ['sushi','🐟','회·초밥','초밥 회 물회 연어덮밥 포케 회덮밥'],
-    ['don','🍱','덮밥·돈까스','돈까스 규동 텐동 연어덮밥 장어덮밥 오므라이스 카레 마파두부덮밥 회덮밥 가츠동 오야코동']]],
-  ['양식·아시안', [['pasta','🍝','파스타·리조또','파스타 로제파스타 라자냐 리조또 감바스 크림파스타 알리오올리오 그라탱'],
-    ['burger','🍔','버거·피자·샌드위치','햄버거 피자 샌드위치 핫도그 반미 퀘사디아 타코 부리또 케밥 피시앤칩스 가츠산도 파니니 파히타'],
-    ['salad','🥗','샐러드·브런치','샐러드 치킨샐러드 포케 브런치 에그베네딕트 월남쌈 오믈렛 쏨땀'],
-    ['asian','🥢','아시안','쌀국수 팟타이 분짜 반미 똠얌꿍 월남쌈 나시고렝 인도_커리 케밥 카오팟 푸팟퐁커리 미고렝 락사 쏨땀 탄두리치킨 비리야니 치킨라이스 분보후에 팔라펠']]],
+  ['한식', [['jjigae','🥘','찌개·전골','김치찌개 된장찌개 순두부찌개 부대찌개 청국장 만두전골 샤브샤브 스키야키 어묵탕 매운탕 동태탕 꽃게탕 알탕 닭한마리 곱도리탕 곱창전골 버섯전골 비지찌개 해물탕 나베 샤브칼국수'],
+    ['gukbap','🥣','탕·국밥','설렁탕 곰탕 삼계탕 갈비탕 감자탕 순대국 육개장 닭곰탕 콩나물국밥 해장국 추어탕 돼지국밥 감자옹심이 굴국밥 떡국 만둣국 전복죽 백숙 소고기뭇국 미역국'],
+    ['bokkeum','🍳','볶음·조림·찜','제육볶음 불고기 닭갈비 찜닭 해물찜 낙지볶음 쭈꾸미볶음 아구찜 갈치조림 두루치기 오삼불고기 순대볶음 닭볶음탕 김치찜 닭발 보쌈·족발 간장게장 낙곱새 오징어볶음 갈비찜 두부김치 콩나물불고기 불족발'],
+    ['grill','🔥','구이','삼겹살 갈비 오리구이 곱창 막창 장어구이 고등어구이 양꼬치 조개구이 야키토리 폭립 떡갈비 훈제오리 목살구이 대패삼겹살 차돌박이 한우구이 대창구이 닭꼬치 생선구이 전복구이 새우구이'],
+    ['bunsik','🍢','분식','떡볶이 라볶이 김밥 라면 핫도그 수제비 잔치국수 순대볶음 쫄면 모둠전 주먹밥 감자전 녹두전 로제떡볶이 토스트'],
+    ['bibim','🥬','비빔밥·정식','비빔밥 양푼비빔밥 쌈밥 곤드레밥 한정식 김밥 육회비빔밥 보리밥 회덮밥 꼬막비빔밥 도토리묵밥']]],
+  ['면', [['coldn','🧊','냉면·시원한 면','냉면 비빔냉면 막국수 콩국수 소바 비빔국수 쫄면 중국냉면 냉짬뽕'],
+    ['brothn','🍜','국물 면','라멘 칼국수 우동 쌀국수 짬뽕 잔치국수 수제비 짬짜면 라면 야끼소바 락사 분보후에 우육면 탄탄면 츠케멘 돈코츠라멘 어묵우동 닭칼국수 샤브칼국수']]],
+  ['고기 종류', [['pork','🐖','돼지고기','삼겹살 보쌈·족발 제육볶음 두루치기 돈까스 탕수육 꿔바로우 폭립 오삼불고기 감자탕 김치찜 순대국 부대찌개 김치찌개 해장국 돼지국밥 떡갈비 가츠동 가츠산도 제육덮밥 두부김치 목살구이 대패삼겹살 카츠카레 돈코츠라멘 차슈동 까르보나라 콩나물불고기 불족발'],
+    ['beef','🐮','소고기','불고기 갈비 설렁탕 곰탕 갈비탕 육개장 규동 스테이크 햄버거 샤브샤브 스키야키 곱창 막창 낙곱새 곱도리탕 떡갈비 육회비빔밥 규카츠 파히타 분보후에 곱창전골 갈비찜 육전 차돌박이 한우구이 대창구이 우육면 함박스테이크 불고기덮밥 소고기뭇국 수제버거'],
+    ['chicken','🐔','닭고기','치킨 닭강정 깐풍기 가라아게 찜닭 닭갈비 닭볶음탕 삼계탕 닭곰탕 닭발 야키토리 치킨샐러드 유린기 닭한마리 곱도리탕 오야코동 치킨윙 탄두리치킨 치킨라이스 백숙 닭꼬치 라조기 로스트치킨 버터치킨커리 사테 닭칼국수 치킨버거 닭똥집튀김']]],
+  ['중식·일식', [['chinese','🥟','중식','딤섬 짜장면 탕수육 짬뽕 마라탕 양꼬치 마파두부덮밥 볶음밥 훠궈 깐풍기 마라샹궈 꿔바로우 유린기 고추잡채 쟁반짜장 짬짜면 크림새우 양장피 북경오리 군만두 팔보채 깐쇼새우 멘보샤 중국냉면 유산슬 마라롱샤 짬뽕밥 짜장밥 우육면 탄탄면 라조기 냉짬뽕'],
+    ['sushi','🐟','회·초밥','초밥 회 물회 연어덮밥 포케 회덮밥 방어회 스시롤 연어회'],
+    ['don','🍱','덮밥·돈까스','돈까스 규동 텐동 연어덮밥 장어덮밥 오므라이스 카레 마파두부덮밥 회덮밥 가츠동 오야코동 제육덮밥 짜장밥 카츠카레 에비후라이 차슈동 팟카파오 낙지덮밥 불고기덮밥']]],
+  ['양식·아시안', [['pasta','🍝','파스타·리조또','파스타 로제파스타 라자냐 리조또 감바스 크림파스타 알리오올리오 그라탱 까르보나라 봉골레파스타 토마토파스타 뇨끼 빠에야 해산물리조또 오징어먹물파스타'],
+    ['burger','🍔','버거·피자·샌드위치','햄버거 피자 샌드위치 핫도그 반미 퀘사디아 타코 부리또 케밥 피시앤칩스 가츠산도 파니니 파히타 함박스테이크 고르곤졸라피자 마르게리타피자 베이글 클럽샌드위치 나초 엔칠라다 샤와르마 수제버거 치킨버거 페퍼로니피자'],
+    ['salad','🥗','샐러드·브런치','샐러드 치킨샐러드 포케 브런치 에그베네딕트 월남쌈 오믈렛 쏨땀 프렌치토스트 팬케이크 샥슈카 아보카도토스트 연어샐러드 리코타샐러드 그릭요거트볼 아사이볼'],
+    ['asian','🥢','아시안','쌀국수 팟타이 분짜 반미 똠얌꿍 월남쌈 나시고렝 인도_커리 케밥 카오팟 푸팟퐁커리 미고렝 락사 쏨땀 탄두리치킨 비리야니 치킨라이스 분보후에 팔라펠 반세오 팟카파오 그린커리 버터치킨커리 사테 바쿠테 팟씨유 짜조 샤와르마 나시르막']]],
 ];
 const SUBL = SUBS.flatMap(g => g[1]), ALLT = [...TAGS, ...SUBL.map(x => x.slice(0, 3))];
 const TN = Object.fromEntries(ALLT.map(t => [t[0], t[2]]));
@@ -917,6 +926,109 @@ const MENUS = [
  {n:'치킨라이스',e:'🍚',a:'🍗',t:['rice','meat','light'],d:'부드러운 닭고기에 기름기 도는 밥, 담백하고 속 편한 한 접시예요.',c:['#e6f6c4','#a8d86a']},
  {n:'분보후에',e:'🍜',a:'🌶️',t:['noodle','soup','spicy'],w:'warm',r:true,d:'레몬그라스 향의 얼큰한 베트남 소고기 쌀국수예요.',c:['#ffd1c4','#ff8f70']},
  {n:'팔라펠',e:'🧆',a:'🌿',t:['light','fried'],d:'병아리콩을 튀겨 채소와 함께 먹는 고소한 중동식 요리예요.',c:['#c9f2dd','#6fcf97']},
+ {n:'감자옹심이',e:'🥔',a:'🍲',t:['soup','light','korean'],w:'warm',r:true,d:'쫀득한 감자 옹심이가 담백한 국물에 퐁당, 속이 편해요.',c:['#f6f1e4','#d8ceb4']},
+ {n:'곱창전골',e:'🍲',a:'🧅',t:['soup','meat','spicy','heavy','korean'],w:'warm',r:true,d:'곱창과 채소를 얼큰하게 끓여 둘러앉아 먹기 좋아요.',c:['#ffb3a6','#e8412f']},
+ {n:'버섯전골',e:'🍲',a:'🍄',t:['soup','light','korean'],w:'warm',r:true,d:'여러 버섯의 향이 우러나 담백하고 개운해요.',c:['#c9f2e8','#5fc9ae']},
+ {n:'비지찌개',e:'🍲',a:'🥜',t:['soup','light','rice','korean'],w:'warm',d:'고소하고 걸쭉한 비지로 속이 든든하게 따뜻해져요.',c:['#f6f1e4','#d8ceb4']},
+ {n:'해물탕',e:'🍲',a:'🦞',t:['soup','seafood','spicy','korean'],w:'warm',r:true,d:'게와 조개가 가득, 시원하고 얼큰한 국물이 일품이에요.',c:['#ffd1c4','#ff8f70']},
+ {n:'굴국밥',e:'🍲',a:'🦪',t:['soup','seafood','rice','korean'],w:'warm',d:'겨울 제철 굴의 시원한 맛이 국밥에 가득 담겨요.',c:['#cfe8ff','#6fb1ea']},
+ {n:'떡국',e:'🍲',a:'🍥',t:['soup','light','korean'],w:'warm',d:'맑은 국물에 쫄깃한 떡, 속이 편안하고 든든해요.',c:['#f6f1e4','#d8ceb4']},
+ {n:'만둣국',e:'🥟',a:'🍲',t:['soup','korean'],w:'warm',r:true,d:'큼직한 만두가 들어간 따끈한 국물, 누구나 좋아해요.',c:['#ffe7a8','#ffb83d']},
+ {n:'전복죽',e:'🍲',a:'🐚',t:['soup','light','seafood','korean'],w:'warm',d:'속이 안 좋을 때도 부드럽게 넘어가는 영양 한 그릇이에요.',c:['#f6f1e4','#d8ceb4']},
+ {n:'백숙',e:'🐔',a:'🌿',t:['soup','meat','rice','korean'],w:'warm',d:'푹 고아낸 닭고기와 국물로 기운을 채워요.',c:['#ffe7a8','#ffb83d']},
+ {n:'갈비찜',e:'🍖',a:'🥕',t:['meat','heavy','rice','korean'],w:'warm',d:'달콤짭짤하게 졸인 갈비로 손님 대접하듯 먹어요.',c:['#f2dcc8','#c0875a']},
+ {n:'제육덮밥',e:'🍚',a:'🥓',t:['spicy','rice','meat','korean'],d:'매콤달콤한 제육을 밥 위에 얹어 한 그릇으로 끝내요.',c:['#ffd1c4','#ff8f70']},
+ {n:'꼬막비빔밥',e:'🍚',a:'🐚',t:['rice','seafood','spicy','korean'],d:'쫄깃한 꼬막과 양념장을 비벼 입맛을 확 살려요.',c:['#ffd6e4','#ff8fb3']},
+ {n:'도토리묵밥',e:'🍚',a:'🌰',t:['light','rice','korean'],d:'탱글한 묵과 시원한 국물이 가볍고 깔끔해요.',c:['#d9f5c8','#7fd36b']},
+ {n:'김치볶음밥',e:'🍚',a:'🥬',t:['spicy','rice','korean'],d:'잘 익은 김치로 볶은 밥, 계란 프라이만 올리면 끝이에요.',c:['#ffd1c4','#ff8f70']},
+ {n:'두부김치',e:'🥘',a:'🍺',t:['meat','heavy','korean'],d:'볶은 김치와 따뜻한 두부, 한잔 곁들이기 좋은 안주예요.',c:['#ffe3b8','#f2a65a']},
+ {n:'감자전',e:'🥞',a:'🥔',t:['fried','light','korean'],w:'warm',r:true,d:'바삭하고 쫀득한 감자전은 비 오는 날의 단골이에요.',c:['#ffe7a8','#ffb83d']},
+ {n:'녹두전',e:'🥞',a:'🌿',t:['fried','korean'],w:'warm',r:true,d:'고소한 녹두 반죽을 두툼하게 부쳐 든든해요.',c:['#d9f5c8','#7fd36b']},
+ {n:'육전',e:'🥞',a:'🥩',t:['fried','meat','korean'],d:'얇게 저민 소고기에 계란옷을 입혀 부드럽게 부쳐요.',c:['#ffe3b8','#f2a65a']},
+ {n:'훈제오리',e:'🦆',a:'🥬',t:['meat','heavy','korean'],d:'담백하고 쫄깃한 오리를 채소에 싸서 먹어요.',c:['#f2dcc8','#c0875a']},
+ {n:'목살구이',e:'🥩',a:'🥬',t:['meat','heavy','korean'],d:'두툼한 목살을 구워 쌈에 싸면 만족감이 확실해요.',c:['#ffd1c4','#ff8f70']},
+ {n:'대패삼겹살',e:'🥓',a:'🥬',t:['meat','heavy','korean'],d:'얇게 썰어 금방 구워지는 고소한 삼겹살이에요.',c:['#ffd6e4','#ff8fb3']},
+ {n:'차돌박이',e:'🥩',a:'🧅',t:['meat','heavy','korean'],d:'고소한 차돌을 살짝 구워 숙주와 함께 먹어요.',c:['#ffd6e4','#ff8fb3']},
+ {n:'한우구이',e:'🥩',a:'✨',t:['meat','heavy','korean'],d:'특별한 날, 소고기 구이로 제대로 대접받는 기분이에요.',c:['#ffb3a6','#e8412f']},
+ {n:'대창구이',e:'🍖',a:'🍋',t:['meat','heavy','korean'],d:'고소한 기름기가 가득한 대창을 노릇하게 구워요.',c:['#f2dcc8','#c0875a']},
+ {n:'닭꼬치',e:'🍢',a:'🌶️',t:['fried','meat','korean'],d:'숯불향 나는 닭꼬치는 간단하게 먹기 좋아요.',c:['#ffe3b8','#f2a65a']},
+ {n:'생선구이',e:'🐟',a:'🔥',t:['seafood','rice','korean'],d:'노릇하게 구운 생선에 흰 쌀밥, 집밥 같은 한 끼예요.',c:['#cfe8ff','#6fb1ea']},
+ {n:'방어회',e:'🐟',a:'❄️',t:['seafood','light','japan'],w:'warm',d:'기름이 오른 겨울 방어는 고소하고 부드러워요.',c:['#ffd6e4','#ff8fb3']},
+ {n:'과메기',e:'🐟',a:'🥬',t:['seafood','korean'],w:'warm',d:'겨울 별미 과메기를 김과 쌈에 싸서 먹어요.',c:['#cfe8ff','#6fb1ea']},
+ {n:'깐쇼새우',e:'🍤',a:'🌶️',t:['fried','seafood','heavy'],d:'바삭한 새우를 달콤매콤한 소스에 버무려요.',c:['#ffd1c4','#ff8f70']},
+ {n:'멘보샤',e:'🍞',a:'🍤',t:['fried','seafood','heavy'],d:'식빵 사이에 새우를 넣어 튀긴 고급 중식 요리예요.',c:['#ffe7a8','#ffb83d']},
+ {n:'중국냉면',e:'🍜',a:'🍯',t:['noodle','light'],w:'cool',d:'새콤달콤 겨자 소스를 풀어 시원하게 먹는 냉면이에요.',c:['#ffe7a8','#ffb83d']},
+ {n:'유산슬',e:'🥘',a:'🍄',t:['seafood','heavy'],d:'해산물과 채소를 부드러운 소스에 볶은 중식 요리예요.',c:['#ffe3b8','#f2a65a']},
+ {n:'마라롱샤',e:'🦞',a:'🌶️',t:['spicy','seafood','heavy'],d:'얼얼하고 매운 가재 요리로 친구들과 까먹기 좋아요.',c:['#ffb3a6','#e8412f']},
+ {n:'짬뽕밥',e:'🍚',a:'🔥',t:['spicy','soup','rice','seafood'],w:'warm',r:true,d:'얼큰한 짬뽕 국물에 밥을 말아 속을 확 풀어줘요.',c:['#ffd1c4','#ff8f70']},
+ {n:'짜장밥',e:'🍚',a:'🥢',t:['rice','meat','heavy'],d:'진한 짜장소스를 밥에 얹어 후루룩 먹어요.',c:['#f2dcc8','#c0875a']},
+ {n:'우육면',e:'🍜',a:'🐮',t:['noodle','soup','meat','heavy'],w:'warm',r:true,d:'진한 소고기 국물에 쫄깃한 면, 대만식 한 그릇이에요.',c:['#f2dcc8','#c0875a']},
+ {n:'탄탄면',e:'🍜',a:'🌰',t:['noodle','spicy','heavy'],d:'고소한 참깨 소스와 매콤한 육수가 어우러져요.',c:['#ffe3b8','#f2a65a']},
+ {n:'라조기',e:'🍗',a:'🧅',t:['fried','spicy','meat'],d:'바삭한 닭튀김에 매콤한 소스를 얹은 중식 요리예요.',c:['#ffd1c4','#ff8f70']},
+ {n:'카츠카레',e:'🍛',a:'🍖',t:['fried','rice','heavy','japan'],d:'바삭한 돈까스에 진한 카레를 부어 든든해요.',c:['#ffe7a8','#ffb83d']},
+ {n:'에비후라이',e:'🍤',a:'🍋',t:['fried','seafood','japan'],d:'통통한 새우튀김을 레몬과 타르타르로 즐겨요.',c:['#ffe7a8','#ffb83d']},
+ {n:'츠케멘',e:'🍜',a:'🧅',t:['noodle','heavy','japan'],d:'진한 국물에 면을 찍어 먹는 일본식 면 요리예요.',c:['#f2dcc8','#c0875a']},
+ {n:'돈코츠라멘',e:'🍜',a:'🐖',t:['noodle','soup','heavy','japan'],w:'warm',r:true,d:'뽀얗고 진한 돼지뼈 국물이 속까지 든든해요.',c:['#f6f1e4','#d8ceb4']},
+ {n:'나베',e:'🫕',a:'🍄',t:['soup','light','japan'],w:'warm',r:true,d:'채소와 고기를 한 냄비에 끓이는 담백한 일본식 전골이에요.',c:['#f6f1e4','#d8ceb4']},
+ {n:'차슈동',e:'🍚',a:'🐖',t:['rice','meat','heavy','japan'],d:'부드러운 차슈를 밥 위에 올린 든든한 덮밥이에요.',c:['#f2dcc8','#c0875a']},
+ {n:'스시롤',e:'🍣',a:'🥑',t:['light','japan'],d:'한입에 쏙, 부담 없이 먹기 좋은 롤 초밥이에요.',c:['#ffd6e4','#ff8fb3']},
+ {n:'교자',e:'🥟',a:'🔥',t:['fried','heavy','japan'],d:'겉은 바삭 속은 촉촉한 군만두에 맥주가 생각나요.',c:['#ffe7a8','#ffb83d']},
+ {n:'함박스테이크',e:'🥩',a:'🍳',t:['meat','heavy','western'],d:'육즙 가득한 함박에 계란 하나, 어른 아이 모두 좋아해요.',c:['#f2dcc8','#c0875a']},
+ {n:'까르보나라',e:'🍝',a:'🥓',t:['heavy','western'],d:'베이컨과 치즈의 고소함이 가득한 크리미한 파스타예요.',c:['#ffe7a8','#ffb83d']},
+ {n:'봉골레파스타',e:'🍝',a:'🦪',t:['seafood','western'],d:'바지락의 시원한 맛이 담긴 담백한 오일 파스타예요.',c:['#cfe8ff','#6fb1ea']},
+ {n:'토마토파스타',e:'🍝',a:'🌿',t:['light','western'],d:'새콤한 토마토소스로 가볍고 상큼하게 먹어요.',c:['#ffd1c4','#ff8f70']},
+ {n:'뇨끼',e:'🥔',a:'🧀',t:['heavy','western'],d:'쫀득한 감자 뇨끼에 소스를 듬뿍 입혀요.',c:['#f6f1e4','#d8ceb4']},
+ {n:'고르곤졸라피자',e:'🍕',a:'🍯',t:['heavy','western'],d:'짭짤한 치즈에 꿀을 찍어 먹는 달콤짭짤한 피자예요.',c:['#ffe7a8','#ffb83d']},
+ {n:'마르게리타피자',e:'🍕',a:'🌿',t:['western'],d:'토마토와 모짜렐라, 바질의 담백한 정통 피자예요.',c:['#ffd1c4','#ff8f70']},
+ {n:'프렌치토스트',e:'🍞',a:'🍯',t:['light','western'],d:'폭신한 빵에 달콤함을 더한 여유로운 브런치예요.',c:['#ffe7a8','#ffb83d']},
+ {n:'팬케이크',e:'🥞',a:'🍓',t:['light','western'],d:'부드러운 팬케이크에 과일을 곁들인 가벼운 한 끼예요.',c:['#ffd6e4','#ff8fb3']},
+ {n:'베이글',e:'🥯',a:'🧀',t:['light','western'],d:'쫄깃한 베이글에 크림치즈를 발라 간단히 먹어요.',c:['#f6f1e4','#d8ceb4']},
+ {n:'샥슈카',e:'🍳',a:'🧅',t:['light','western'],d:'토마토 소스에 계란을 얹어 빵과 먹는 브런치예요.',c:['#ffd1c4','#ff8f70']},
+ {n:'아보카도토스트',e:'🍞',a:'🥑',t:['light','western'],d:'고소한 아보카도를 올려 산뜻하게 시작해요.',c:['#d9f5c8','#7fd36b']},
+ {n:'연어샐러드',e:'🥗',a:'🍣',t:['light','western','seafood'],w:'cool',d:'신선한 연어와 채소로 가볍게 단백질을 채워요.',c:['#c9f2e8','#5fc9ae']},
+ {n:'리코타샐러드',e:'🥗',a:'🧀',t:['light','western'],w:'cool',d:'부드러운 리코타 치즈를 올린 상큼한 샐러드예요.',c:['#d9f5c8','#7fd36b']},
+ {n:'클럽샌드위치',e:'🥪',a:'🥓',t:['western','heavy'],d:'베이컨과 닭고기, 채소가 켜켜이 쌓인 든든한 샌드위치예요.',c:['#ffe3b8','#f2a65a']},
+ {n:'비프스튜',e:'🥘',a:'🍷',t:['meat','heavy','western'],w:'warm',r:true,d:'소고기를 푹 끓여낸 진한 스튜로 속이 따뜻해져요.',c:['#f2dcc8','#c0875a']},
+ {n:'빠에야',e:'🥘',a:'🦐',t:['rice','seafood','western'],d:'해산물 육수로 지은 스페인식 볶음밥이에요.',c:['#ffe7a8','#ffb83d']},
+ {n:'그릭요거트볼',e:'🥣',a:'🍓',t:['light','western'],w:'cool',d:'요거트에 과일과 견과를 얹은 가벼운 한 그릇이에요.',c:['#ffd6e4','#ff8fb3']},
+ {n:'아사이볼',e:'🥣',a:'🍇',t:['light','western'],w:'cool',d:'상큼한 과일과 그래놀라로 가볍게 채워요.',c:['#e5d9ff','#a98bf0']},
+ {n:'로스트치킨',e:'🍗',a:'🌿',t:['meat','heavy','western'],d:'오븐에 구운 닭고기를 허브와 함께 즐겨요.',c:['#ffe3b8','#f2a65a']},
+ {n:'나초',e:'🌮',a:'🍅',t:['fried','heavy','western'],d:'치즈 소스를 듬뿍 얹은 바삭한 나초로 맥주와 어울려요.',c:['#ffe7a8','#ffb83d']},
+ {n:'엔칠라다',e:'🌯',a:'🧀',t:['heavy','western'],d:'토르티야에 고기와 치즈를 말아 구운 멕시칸 요리예요.',c:['#ffe3b8','#f2a65a']},
+ {n:'반세오',e:'🥞',a:'🦐',t:['fried','seafood'],d:'바삭한 쌀 전에 새우와 채소를 싸 먹는 베트남 요리예요.',c:['#ffe7a8','#ffb83d']},
+ {n:'팟카파오',e:'🍛',a:'🍃',t:['spicy','rice','meat'],d:'바질 향 가득한 매콤한 태국식 덮밥이에요.',c:['#ffd1c4','#ff8f70']},
+ {n:'그린커리',e:'🍛',a:'🥥',t:['spicy','light'],w:'warm',d:'코코넛 향이 은은한 태국식 매콤한 카레예요.',c:['#d9f5c8','#7fd36b']},
+ {n:'버터치킨커리',e:'🍛',a:'🧈',t:['heavy','meat'],d:'부드럽고 진한 토마토 버터 소스의 인도 카레예요.',c:['#ffe3b8','#f2a65a']},
+ {n:'사테',e:'🍢',a:'🥜',t:['meat','fried'],d:'땅콩소스를 찍어 먹는 동남아식 고기 꼬치예요.',c:['#f2dcc8','#c0875a']},
+ {n:'바쿠테',e:'🍲',a:'🍵',t:['soup','meat'],w:'warm',r:true,d:'마늘과 후추 향 가득한 말레이시아식 갈비 국물이에요.',c:['#f2dcc8','#c0875a']},
+ {n:'팟씨유',e:'🍜',a:'🥦',t:['noodle','heavy'],d:'간장 소스에 볶아낸 쫄깃한 태국식 볶음면이에요.',c:['#f2dcc8','#c0875a']},
+ {n:'짜조',e:'🥟',a:'🥬',t:['fried'],d:'바삭하게 튀긴 월남쌈 스타일의 롤이에요.',c:['#ffe7a8','#ffb83d']},
+ {n:'샤와르마',e:'🌯',a:'🍗',t:['meat','heavy'],d:'향신료에 재운 고기를 돌돌 말아 먹는 중동식 랩이에요.',c:['#ffe3b8','#f2a65a']},
+ {n:'로제떡볶이',e:'🥘',a:'🥛',t:['spicy','heavy','korean'],d:'매콤함에 크림의 부드러움을 더한 요즘 인기 떡볶이예요.',c:['#ffd6e4','#ff8fb3']},
+ {n:'토스트',e:'🥪',a:'🍳',t:['light','korean'],d:'계란과 야채를 넣어 구운 든든한 길거리 토스트예요.',c:['#ffe7a8','#ffb83d']},
+ {n:'어묵우동',e:'🍜',a:'🍡',t:['noodle','soup','light','japan'],w:'warm',r:true,d:'어묵이 들어간 따뜻하고 가벼운 국물 우동이에요.',c:['#f6f1e4','#d8ceb4']},
+ {n:'닭칼국수',e:'🍜',a:'🐔',t:['noodle','soup','korean'],w:'warm',r:true,d:'담백한 닭 육수에 쫄깃한 칼국수 면이 어울려요.',c:['#f6f1e4','#d8ceb4']},
+ {n:'콩나물불고기',e:'🥘',a:'🥢',t:['spicy','meat','korean'],d:'아삭한 콩나물과 매콤한 불고기를 지글지글 볶아요.',c:['#ffd1c4','#ff8f70']},
+ {n:'낙지덮밥',e:'🍚',a:'🦑',t:['spicy','seafood','rice','korean'],d:'매콤한 낙지볶음을 밥 위에 올려 쓱쓱 비벼요.',c:['#ffd1c4','#ff8f70']},
+ {n:'불고기덮밥',e:'🍚',a:'🍖',t:['rice','meat','korean'],d:'달달한 불고기를 올린 누구나 좋아하는 한 그릇이에요.',c:['#f2dcc8','#c0875a']},
+ {n:'소고기뭇국',e:'🍲',a:'🥕',t:['soup','light','korean'],w:'warm',d:'시원한 무와 소고기를 맑게 끓여 속이 편해요.',c:['#f6f1e4','#d8ceb4']},
+ {n:'미역국',e:'🍲',a:'🌊',t:['soup','light','korean'],w:'warm',d:'담백하고 깊은 맛으로 몸이 따뜻해지는 한식 국이에요.',c:['#d9f5c8','#7fd36b']},
+ {n:'문어숙회',e:'🐙',a:'🍋',t:['seafood','light','korean'],d:'쫄깃한 문어를 데쳐 초장에 찍어 먹는 깔끔한 안주예요.',c:['#ffd6e4','#ff8fb3']},
+ {n:'전복구이',e:'🐚',a:'🔥',t:['seafood','heavy','korean'],d:'버터 향 가득한 전복구이로 특별하게 한 끼를 채워요.',c:['#ffe3b8','#f2a65a']},
+ {n:'새우구이',e:'🦐',a:'🔥',t:['seafood','heavy'],d:'소금을 뿌려 구운 통통한 새우가 고소하고 달아요.',c:['#ffd1c4','#ff8f70']},
+ {n:'랍스터',e:'🦞',a:'🧈',t:['seafood','heavy','western'],d:'기념일 같은 날, 버터에 구운 랍스터로 제대로 즐겨요.',c:['#ffb3a6','#e8412f']},
+ {n:'연어회',e:'🍣',a:'🐟',t:['seafood','light','japan'],d:'부드럽고 고소한 연어를 가볍게 즐기는 회예요.',c:['#ffd6e4','#ff8fb3']},
+ {n:'수제버거',e:'🍔',a:'🧀',t:['heavy','western'],d:'두툼한 패티와 감자튀김으로 확실하게 배를 채워요.',c:['#ffe7a8','#ffb83d']},
+ {n:'치킨버거',e:'🍔',a:'🍗',t:['fried','heavy','western'],d:'바삭한 치킨 패티가 들어간 고소한 버거예요.',c:['#ffe7a8','#ffb83d']},
+ {n:'페퍼로니피자',e:'🍕',a:'🌶️',t:['spicy','heavy','western'],d:'짭짤한 페퍼로니와 치즈가 쭉 늘어나는 피자예요.',c:['#ffd1c4','#ff8f70']},
+ {n:'해산물리조또',e:'🍚',a:'🦐',t:['seafood','western'],d:'해산물 육수의 풍미가 밥알마다 배어 있어요.',c:['#cfe8ff','#6fb1ea']},
+ {n:'오징어먹물파스타',e:'🍝',a:'🦑',t:['seafood','western'],d:'먹물의 진한 감칠맛이 인상적인 해산물 파스타예요.',c:['#e5d9ff','#a98bf0']},
+ {n:'나시르막',e:'🍛',a:'🥚',t:['rice','heavy'],d:'코코넛 밥에 삼발 소스와 계란을 곁들인 말레이식 한 접시예요.',c:['#ffe3b8','#f2a65a']},
+ {n:'불족발',e:'🍖',a:'🌶️',t:['spicy','meat','heavy','korean'],d:'매콤하게 졸인 족발로 밤에 먹기 딱 좋아요.',c:['#ffb3a6','#e8412f']},
+ {n:'닭똥집튀김',e:'🍗',a:'🥢',t:['fried','meat','korean'],d:'쫄깃한 닭똥집을 바삭하게 튀겨 맥주와 어울려요.',c:['#ffe3b8','#f2a65a']},
+ {n:'골뱅이무침',e:'🐚',a:'🍜',t:['spicy','seafood','noodle','korean'],d:'새콤매콤한 골뱅이에 소면을 비벼 먹는 인기 안주예요.',c:['#ffd1c4','#ff8f70']},
+ {n:'샤브칼국수',e:'🫕',a:'🍜',t:['soup','noodle','light','korean'],w:'warm',r:true,d:'채소와 고기를 데쳐 먹고 칼국수로 마무리하는 든든한 한 끼예요.',c:['#f6f1e4','#d8ceb4']},
+ {n:'냉짬뽕',e:'🍜',a:'🦑',t:['noodle','spicy','seafood'],w:'cool',d:'시원하고 얼큰한 국물로 더위를 날려줘요.',c:['#ffd1c4','#ff8f70']},
 ];
 
 
@@ -1018,10 +1130,18 @@ function weatherBurst(w) {
     s.style.left = Math.random() * 100 + 'vw'; s.style.animationDuration = 1.4 + Math.random() * 1.4 + 's'; s.style.animationDelay = Math.random() * .6 + 's'; s.style.fontSize = 1 + Math.random() * 1.2 + 'rem';
     document.body.appendChild(s); setTimeout(() => s.remove(), 3600); }
 }
+// 시스템 다크 모드를 따라가요 (설정이 바뀌면 바로 반영)
+const DARKQ = matchMedia('(prefers-color-scheme: dark)');
+function applyDark() {
+  const b = document.body, w = b.dataset.wx, d = DARKQ.matches; b.dataset.dark = d;
+  document.querySelector('meta[name=theme-color]').content = ({rain:'#18212f', night:'#0f1230'})[w] || (d ? ({cloud:'#121821', snow:'#111a27'})[w] || '#1c1411' : '#fdf1ec');
+}
+if (DARKQ.addEventListener) DARKQ.addEventListener('change', applyDark);
+applyDark();
 function renderWeather(live) {
   if (W.temp === null) { if (live) { $('#locName').textContent = '📍 날씨를 불러오지 못했어요'; $('#wxL').textContent = '잠시 후 ↻ 를 눌러 다시 시도해 주세요'; } return; }
   const b = document.body, w = wxOf(), o = applyOutfit(); b.dataset.wx = w; b.dataset.hot = W.kind === 'hot'; b.dataset.cold = W.kind === 'cold'; b.dataset.dust = !!W.dust; b.dataset.windy = W.wind >= 8; b.dataset.fog = !!W.fog;
-  document.querySelector('meta[name=theme-color]').content = ({rain:'#18212f', night:'#0f1230'})[w] || '#fdf1ec';
+  applyDark();
   heroLine();
   const ico = W.dust ? '😷' : w === 'night' ? WXICON.night : W.ico;
   $('#wxIco').textContent = ico; $('#wxT').textContent = `${W.temp}°`;
@@ -1359,8 +1479,8 @@ function weatherFit(m) {
   return { s, why };
 }
 // 시간대: 늦은 밤엔 야식 메뉴, 아침엔 가볍고 속 편한 메뉴가 살짝 유리해요 (hr: 0~23)
-const NIGHT = new Set('치킨 보쌈·족발 곱창 막창 닭발 닭강정 야키토리 타코야키 순대볶음 치킨윙 군만두 조개구이 라면 닭갈비 양꼬치 마라샹궈 해물찜 피자 햄버거 모둠전 곱도리탕 오코노미야키 어묵탕'.split(' '));
-const MORN = new Set('브런치 에그베네딕트 샌드위치 오믈렛 파니니 콩나물국밥 해장국 곰탕 설렁탕 김밥 주먹밥 샐러드 된장찌개 순두부찌개 핫도그 보리밥 닭곰탕 수제비'.split(' '));
+const NIGHT = new Set('치킨 보쌈·족발 곱창 막창 닭발 닭강정 야키토리 타코야키 순대볶음 치킨윙 군만두 조개구이 라면 닭갈비 양꼬치 마라샹궈 해물찜 피자 햄버거 모둠전 곱도리탕 오코노미야키 어묵탕 두부김치 감자전 녹두전 닭꼬치 대창구이 마라롱샤 교자 나초 로제떡볶이 곱창전골 육전 불족발 닭똥집튀김 골뱅이무침 문어숙회 새우구이'.split(' '));
+const MORN = new Set('브런치 에그베네딕트 샌드위치 오믈렛 파니니 콩나물국밥 해장국 곰탕 설렁탕 김밥 주먹밥 샐러드 된장찌개 순두부찌개 핫도그 보리밥 닭곰탕 수제비 프렌치토스트 팬케이크 베이글 샥슈카 아보카도토스트 그릭요거트볼 아사이볼 클럽샌드위치 토스트 전복죽 떡국'.split(' '));
 function timeFit(m, hr = new Date().getHours()) {
   if ((hr >= 22 || hr < 4) && NIGHT.has(m.n)) return { s:2.5, why:'늦은 시간엔 역시 야식! 밤에 특히 인기 있는 메뉴예요.' };
   if ((hr >= 22 || hr < 4) && m.n === '한정식') return { s:-2, why:null };
@@ -1377,7 +1497,7 @@ function compute(rc, avoid = []) { // rc: 다른 사람 기기에서 알려준 '
   const raw = MENUS.map(m => {
     const w = weatherFit(m), tf = timeFit(m), sc = names.map((_, p) => pScore(p, m)), rd = rec[m.n]; w.s += tf.s; if (tf.why) w.why = tf.why;
     // 평균×2 + 가장 불만족한 사람 반영 (2명일 때는 예전 공식과 같아요)
-    return { m, w, sc, recent:rd, total: w.s + 2 * sc.reduce((a, b) => a + b, 0) / N + 0.5 * Math.min(...sc) + Math.random() * 2.2 - recentPenalty(rd) - 2 * seen.filter(n => n === m.n).length - (avoid.includes(m.n) ? 4 : 0) };
+    return { m, w, sc, recent:rd, total: w.s + 2 * sc.reduce((a, b) => a + b, 0) / N + 0.5 * Math.min(...sc) + Math.random() * 3 - recentPenalty(rd) - 2 * seen.filter(n => n === m.n).length - (avoid.includes(m.n) ? 4 : 0) };
   }).sort((x, y) => y.total - x.total);
   const pick = []; // 같은 그림(이모지)의 메뉴가 TOP5에 몰리면 카드가 똑같아 보여서, 두 번째부터는 살짝 감점해서 뽑아요
   while (pick.length < 5) { const c = raw.filter(r => !pick.includes(r)).map(r => ({ r, v:r.total - 1.4 * pick.filter(q => q.m.e === r.m.e).length - 0.9 * pick.filter(q => q.m.t[0] === r.m.t[0]).length })).sort((a, b) => b.v - a.v)[0].r; pick.push(c); }
