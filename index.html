@@ -297,6 +297,7 @@
   .sbtn:active{transform:scale(.93)}
   .sbtn i{font-style:normal;font-size:1.6rem;line-height:1}
   .sbtn.kk{background:#fee500;color:#3b1e1e}.sbtn.sm{background:#34c759;color:#fff}.sbtn.mo{background:#fff;color:#1b2333}
+  .drop{display:block;width:100%;margin-top:12px;min-height:44px;border:1px dashed var(--edge);border-radius:14px;background:var(--tile);color:var(--ink);font-weight:800;font-size:.95rem;cursor:pointer;touch-action:manipulation}
   .near{margin-top:14px;text-align:left}.near h5{font-size:1rem;font-weight:800;margin:0 0 8px}.near .nlist{display:grid;gap:6px}
   .near .nitem,.near .nbtn a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:14px;background:var(--tile);border:1px solid var(--edge);color:inherit;text-decoration:none;font-weight:700;font-size:.95rem}
   .near .nitem b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.near .nitem small{color:var(--sub);font-weight:600;white-space:nowrap}.near .nhint{font-size:.9rem;color:var(--sub);font-weight:600;margin:0}
@@ -1313,7 +1314,7 @@ function timeFit(m, hr = new Date().getHours()) {
 // 많이 골라도 날씨보다 커지지 않게, 좋아요가 3개를 넘으면 개당 점수를 나눠요
 const pScore = (p, m) => { const w = likes[p].size <= 3 ? 3 : 9 / likes[p].size;
   return m.t.reduce((a, t) => a + (likes[p].has(t) ? w : 0) - (nopes[p].has(t) ? 6 : 0), 0); };
-let R = [], cur = 0, busy = false, winner = null;
+let R = [], POOL = [], cur = 0, busy = false, winner = null; // POOL: TOP5에 못 든 후보(점수순). '이 메뉴 빼기'로 하나씩 채워 넣어요
 function compute(rc, avoid = []) { // rc: 다른 사람 기기에서 알려준 '최근 먹은 메뉴' (이름 → 며칠 전)
   const seen = seenLoad().flat(), rec = { ...recentMap() }; if (rc) for (const k in rc) if (rec[k] === undefined || rc[k] < rec[k]) rec[k] = rc[k];
   const N = names.length;
@@ -1324,6 +1325,7 @@ function compute(rc, avoid = []) { // rc: 다른 사람 기기에서 알려준 '
   }).sort((x, y) => y.total - x.total);
   const pick = []; // 같은 그림(이모지)의 메뉴가 TOP5에 몰리면 카드가 똑같아 보여서, 두 번째부터는 살짝 감점해서 뽑아요
   while (pick.length < 5) { const c = raw.filter(r => !pick.includes(r)).map(r => ({ r, v:r.total - 1.4 * pick.filter(q => q.m.e === r.m.e).length - 0.9 * pick.filter(q => q.m.t[0] === r.m.t[0]).length })).sort((a, b) => b.v - a.v)[0].r; pick.push(c); }
+  POOL = raw.filter(r => !pick.includes(r));
   raw.length = 0; raw.push(...pick);
   try { localStorage.setItem(SEENK, JSON.stringify([pick.map(r => r.m.n), ...seenLoad()].slice(0, 3))); } catch (e) {}
   const max = Math.max(...raw.map(r => r.total));
@@ -1393,11 +1395,27 @@ function renderWhy(fate) {
       <div class="meter"><b>🌤️ 날씨</b><div class="tr"><i data-w="${w}"></i></div></div>
       ${r.sc.map((v, i) => `<div class="meter"><b>${esc(names[i] || '')}</b><div class="tr"><i data-w="${clamp(Math.round((v + 3) / 12 * 100), 8, 100)}" style="background:${MCOL[i % MCOL.length]}"></i></div></div>`).join('')}
     </div>
-    <div class="msgs">${r.reasons.map((x, i) => `<div class="msg ${x.warn?'warn':''}" style="animation-delay:${i * .08}s"><div class="ic">${x.i}</div><div class="tx">${x.t}</div></div>`).join('')}</div>${nearHTML(r.m)}`;
+    <div class="msgs">${r.reasons.map((x, i) => `<div class="msg ${x.warn?'warn':''}" style="animation-delay:${i * .08}s"><div class="ic">${x.i}</div><div class="tx">${x.t}</div></div>`).join('')}</div>${POOL.length && (!ROOM || ROOM.role === 'host') ? '<button class="drop" id="dropBtn">🙅 이 메뉴 빼기</button>' : ''}${nearHTML(r.m)}`;
   nearFill(r.m, el.querySelector('.near'));
   setMood($('#wM'), fate || cur === 0 ? 'happy' : 'idle', 1600);
   requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('.tr i').forEach(i => i.style.width = i.dataset.w + '%')));
 }
+// 카드를 다시 그리되 공개 연출은 건너뛰어요 (이 메뉴 빼기·친구 화면 동기화용)
+function showSwapped() {
+  renderStage(); document.querySelectorAll('.card.down').forEach(c => c.classList.remove('down'));
+  cur = Math.min(cur, R.length - 1); place(); renderWhy();
+  if (winner && !R.some(r => r.m.n === winner.m.n)) { winner = null; closeWinner(); setTimeout(() => announce(R[0]), 400); } // 뽑힌 메뉴를 뺐다면 새 1위를 바로 발표해요
+}
+function dropCard() { // 지금 보는 카드를 빼고, 다음 후보를 맨 끝(5위)에 넣어요. 방에서는 방장만 할 수 있어요
+  if (busy || !POOL.length || (ROOM && ROOM.role !== 'host')) return;
+  const out = R[cur].m.n, rest = R.filter((_, i) => i !== cur), max = Math.max(...R.map(r => r.total));
+  const best = POOL.map(r => ({ r, v:r.total - 1.4 * rest.filter(q => q.m.e === r.m.e).length - 0.9 * rest.filter(q => q.m.t[0] === r.m.t[0]).length })).sort((a, b) => b.v - a.v)[0].r;
+  POOL.splice(POOL.indexOf(best), 1);
+  R = [...rest, { ...best, pct: max > 0 ? Math.max(30, Math.round(best.total / max * 97)) : 50, reasons: reasons(best) }];
+  SFX.nope(); toast(`‘${out}’ 빼고 ‘${best.m.n}’ 넣었어요`); showSwapped();
+  if (ROOM) { ROOM.rev = (ROOM.rev || 0) + 1; setMe({ res:resPayload(out) }); }
+}
+$('#why').addEventListener('click', e => { if (e.target.closest('#dropBtn')) dropCard(); });
 function go(i, fate, quiet) { cur = (i + R.length) % R.length; place(); if (!quiet) { renderWhy(fate); tick(520 + cur * 40, .05); } }
 $('#prev').onclick = () => !busy && go(cur - 1);
 $('#next').onclick = () => !busy && go(cur + 1);
@@ -1700,7 +1718,7 @@ function maybeCompute(force) {
   hostCompute(ready.slice(0, MAXP - 1));
 }
 let lastRc; // 방장이 다시 추천할 때 쓰려고 기억해 둬요
-const resPayload = () => ({ id:resId, rev:ROOM.rev || 0, names:names.slice(), wx:resWx, R:R.map(r => ({ n:r.m.n, pct:r.pct, w:{ s:r.w.s, why:r.w.why }, sc:r.sc, reasons:r.reasons })) });
+const resPayload = out => ({ out, id:resId, rev:ROOM.rev || 0, names:names.slice(), wx:resWx, R:R.map(r => ({ n:r.m.n, pct:r.pct, w:{ s:r.w.s, why:r.w.why }, sc:r.sc, reasons:r.reasons })) });
 async function hostCompute(ready) {
   const room = ROOM; room.computed = true;
   const okK = a => new Set((Array.isArray(a) ? a : []).filter(k => TN[k]));
@@ -1722,7 +1740,7 @@ function guestSync() {
   }
   if (onScreen('s-join')) renderJoin();
   renderWait();
-  if (h && h.res && (!ROOM.shown || (h.res.rev || 0) > (ROOM.rev || 0))) { if (ROOM.shown) toast('방장이 다른 메뉴를 다시 골랐어요 🔁'); else if (!ROOM.me.done) toast('방장이 결과를 먼저 열었어요'); applyResult(h.res); }
+  if (h && h.res && (!ROOM.shown || (h.res.rev || 0) > (ROOM.rev || 0))) { if (ROOM.shown && !h.res.out) toast('방장이 다른 메뉴를 다시 골랐어요 🔁'); else if (!ROOM.me.done) toast('방장이 결과를 먼저 열었어요'); applyResult(h.res); }
 }
 function renderJoin() {
   const h = ROOM.host;
@@ -1734,7 +1752,9 @@ async function applyResult(res) {
   const rows = res.R.map(x => ({ m:MENUS.find(m => m.n === x.n), x })).filter(o => o.m);
   if (!rows.length) { room.shown = false; return; }
   setPeople(res.names.length); res.names.forEach((n, i) => { names[i] = n; }); resWx = res.wx; resId = res.id || Date.now();
+  const quiet = res.out && onScreen('s-res') && R.length && !busy; // 방장이 메뉴 하나만 뺀 경우: 연출 없이 카드만 바꿔요
   R = rows.map(({ m, x }) => ({ m, pct:x.pct, w:x.w, sc:x.sc, reasons:x.reasons }));
+  if (quiet) { toast(`방장이 ‘${String(res.out).slice(0, 12)}’ 대신 새 메뉴를 넣었어요`); showSwapped(); return; }
   setupResult(); await analyzing(); if (ROOM !== room) return; show('s-res'); reveal();
 }
 // --- 취향 제출 ---

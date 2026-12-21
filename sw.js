@@ -1,5 +1,5 @@
 // 네트워크 우선 → 실패하면 캐시 (배포 후 바로 최신 버전이 보이고, 오프라인에서도 열려요)
-const CACHE = 'dinner-pick-v18';
+const CACHE = 'dinner-pick-v19';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/yummi.png', './icons/yummi-clearD.png', './icons/yummi-hotD.png', './icons/yummi-rainD.png', './icons/yummi-windD.png', './icons/yummi-starN.png', './icons/yummi-rainN.png', './icons/yummi-snowN.png', './icons/yummi-fogN.png', './icons/face-joy.png', './icons/face-ponder.png', './icons/face-drool.png', './icons/face-wow.png', './icons/face-sulk.png', './icons/face-nope.png', './icons/face-wink.png', './icons/face-full.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => clients.claim())); });
