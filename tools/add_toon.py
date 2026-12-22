@@ -62,6 +62,8 @@ def main():
 
     old = next((e for e in eps if e['id'] == ep_id), None)
     ep = {'id': ep_id, 'title': a.title, 'alts': old['alts'] if old and old['title'] == a.title else [f'{a.title} {n}컷' for n in range(1, 5)]}
+    if old and 'hook' in old:
+        ep['hook'] = old['hook']
     eps = [ep if e['id'] == ep_id else e for e in eps] if old else eps + [ep]
     (ROOT / 'list.js').write_text(head + HEAD + json.dumps(eps, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')
     print(f'완료: /toon/#{ep_id}  (전체 {len(eps)}편)')
