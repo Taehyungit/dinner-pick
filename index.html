@@ -139,14 +139,14 @@
   .wxcard .wxl{font-size:.95rem;color:var(--sub);margin-top:6px;font-weight:600}
   .wxico{font-size:4.4rem;line-height:1;filter:drop-shadow(0 10px 14px rgba(20,30,60,.25));animation:bob 3.4s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
-  .locrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+  .locrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
   .locname{font-weight:800;font-size:.95rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .locfix{margin-top:8px}.locfix select{flex:1;font:inherit;font-weight:700;font-size:.9rem;padding:10px 12px;border-radius:12px;border:1px solid var(--edge);background:var(--glass);color:var(--ink,inherit)}
   .lochint{margin:10px 0 0;font-size:.94rem;line-height:1.45;color:var(--sub);font-weight:700}
   .pill .rf{display:inline-block}.pill.spin .rf{animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .pill{border:1px solid var(--edge);background:var(--tile);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;font-size:.92rem;font-weight:700;cursor:pointer;transition:transform .2s var(--spring),background .2s}
+  .pill{white-space:nowrap;border:1px solid var(--edge);background:var(--tile);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;font-size:.92rem;font-weight:700;cursor:pointer;transition:transform .2s var(--spring),background .2s}
   .pill:active{transform:scale(.93)}
   .pill.on{background:var(--ink);color:var(--base);border-color:transparent}
   .nm label{display:block;font-size:.94rem;font-weight:700;color:var(--sub)}
@@ -607,7 +607,7 @@
 </main>
 
 <!-- 1등 팝업 카드 -->
-<div class="modal" id="modal" aria-hidden="true">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mLabel" aria-hidden="true">
   <div class="mbg" id="mbg"></div>
   <div class="msheet">
     <button class="mx" id="mClose" aria-label="닫기">✕</button>
@@ -631,7 +631,7 @@
     <div class="shareRow" id="recvRow" style="display:none;grid-template-columns:1fr"><button class="big" id="recvGo">나도 해보기 🚀</button></div>
   </div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 <div class="conn" id="conn" role="status">🔌 연결이 끊겼어요 · 다시 연결하는 중…</div>
 
 <script>
@@ -1710,10 +1710,18 @@ function openWinner(w, opt = {}) {
   $('#shareRow').style.display = $('#miniRow').style.display = opt.recv ? 'none' : '';
   $('#recvRow').style.display = opt.recv ? 'grid' : 'none';
   $('#wNear').innerHTML = nearHTML(w.m); nearFill(w.m, $('#wNear .near'));
+  // 팝업 동안 뒤 화면은 잠그고, 닫으면 누르던 버튼으로 돌아가요
+  if (!modal.classList.contains('on')) opener = document.activeElement;
   modal.classList.add('on'); modal.setAttribute('aria-hidden', 'false');
+  document.querySelector('main').inert = true; $('#mClose').focus({ preventScroll:true });
   if (!opt.recv) { confetti(26); } else { confetti(18); }
 }
-function closeWinner() { modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true'); }
+let opener;
+function closeWinner() {
+  if (!modal.classList.contains('on')) return;
+  modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true');
+  document.querySelector('main').inert = false; opener?.focus({ preventScroll:true });
+}
 $('#mClose').onclick = closeWinner; $('#mbg').onclick = closeWinner; $('#recvGo').onclick = () => { closeWinner(); history.replaceState(null, '', location.pathname); };
 // 카드를 만지면 홀로그램처럼 반짝여요
 function tiltCard(x, y) {
