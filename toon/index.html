@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8efe9">
+<meta name="theme-color" content="#fdf7f2">
 <meta name="description" content="아기 수달 얌미의 먹고 사는 네컷만화">
 <title>얌미 네컷 모음</title>
 <meta property="og:type" content="website">
@@ -17,77 +17,106 @@
 <meta property="og:image:alt" content="아기 수달 얌미의 네컷만화">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>(function(){var t;try{t=localStorage.getItem('dp_theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'})()</script>
 <style>
-  /* --line: 버튼 테두리(바탕과 3:1 이상), --edge: 카드 경계 */
-  :root { --bg:#f8efe9; --card:#fff; --ink:#1b1f2a; --sub:#4a5061; --line:#94796d; --edge:#e2cfc4; --accent:#a8400f; --on:#fff; --dim:none; }
-  html[data-theme="dark"] { --bg:#111015; --card:#24222c; --ink:#f7f5fc; --sub:#d5d2e0; --line:#938ea3; --edge:#403c4d; --accent:#ffab76; --on:#21100a; --dim:brightness(.86); color-scheme:dark; }
+  /* --line: 버튼 테두리(바탕과 3:1 이상), --edge: 구분선, --soft: 배너 바탕 */
+  :root { --bg:#fdf7f2; --card:#ffffff; --ink:#2a211d; --sub:#665a54; --line:#96837a; --edge:#eee0d6; --soft:#fdece1; --accent:#b4410f; --on:#ffffff; --dim:none; }
+  html[data-theme="dark"] { --bg:#141217; --card:#1f1c23; --ink:#f6f2f4; --sub:#c9c1c8; --line:#8b828f; --edge:#35303a; --soft:#2e2226; --accent:#ffb38a; --on:#26120a; --dim:brightness(.92); color-scheme:dark; }
   * { box-sizing:border-box; margin:0; }
   html:has(dialog[open]) { overflow:hidden; }
-  body { background:var(--bg); color:var(--ink); font:17px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-  .wrap { max-width:920px; margin:0 auto; padding:16px 12px; }
-  header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:6px; }
-  h1 { font-size:clamp(1.4rem,5.5vw,2rem); letter-spacing:-.02em; word-break:keep-all; }
-  h2 { font-size:1.35rem; margin:2px 4px; word-break:keep-all; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; word-break:keep-all; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .wrap { max-width:680px; margin:0 auto; padding:16px 14px 32px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+  header img { width:48px; height:48px; border-radius:16px; }
+  header > div { flex:1; min-width:0; }
+  h1 { font-size:clamp(1.25rem,5.5vw,1.6rem); line-height:1.3; letter-spacing:-.02em; }
+  header p { color:var(--sub); font-size:14px; }
+  #theme { width:46px; padding:0; font-size:1.2rem; }
   /* 편 목록: 편이 늘어나도 한 줄, 스크롤해도 따라온다 */
-  nav { position:sticky; top:0; z-index:2; display:flex; gap:8px; overflow-x:auto; padding:8px 4px; margin:0 -4px 8px; background:var(--bg); scrollbar-width:none; }
+  nav { position:sticky; top:0; z-index:2; display:flex; gap:6px; overflow-x:auto; padding:10px 0; margin-bottom:12px; background:var(--bg); scrollbar-width:none; }
   nav:empty { display:none; }
-  nav .btn { flex:none; }
+  nav .btn { flex:none; min-height:44px; padding:0 16px; font-size:15px; border-color:var(--edge); background:var(--card); color:var(--sub); }
   nav .btn[aria-current="true"] { background:var(--ink); border-color:var(--ink); color:var(--bg); }
-  section { background:var(--card); border:1px solid var(--edge); border-radius:20px; padding:12px; margin-bottom:28px; scroll-margin-top:72px; }
-  .hint { color:var(--sub); font-size:14px; margin:0 4px 10px; }
+  section { scroll-margin-top:72px; margin-bottom:36px; padding-bottom:36px; border-bottom:1px solid var(--edge); }
+  section:last-child { border:0; margin-bottom:0; }
+  .head { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:12px; }
+  .no { color:var(--accent); font-size:13px; font-weight:800; }
+  h2 { font-size:1.35rem; line-height:1.35; letter-spacing:-.02em; }
+  .head .play { flex:none; }
   .strip { display:grid; gap:10px; grid-template-columns:repeat(2,1fr); }
   .strip img { display:block; width:100%; height:auto; filter:var(--dim); transition:transform .2s; }
   @media (hover:hover) { .cut:hover img { transform:scale(1.025); } }
-  .banner { display:flex; flex-wrap:wrap; align-items:center; gap:12px 14px; margin-top:12px; padding:14px; border-radius:16px; background:var(--accent); color:var(--on); }
-  .banner img { width:56px; height:56px; border-radius:14px; background:#fff; }
-  .banner span { flex:1; min-width:180px; line-height:1.4; word-break:keep-all; }
-  .banner b { display:block; font-size:1.1rem; }
-  .banner small { display:block; font-size:.95rem; font-weight:600; }
-  .go { display:flex; flex-wrap:wrap; gap:8px; }
-  .go > * { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 18px; border-radius:999px; font-weight:800; text-decoration:none; }
-  .go a { background:var(--on); color:var(--accent); }
-  .go .roll { background:none; border:2px solid var(--on); color:var(--on); }
-  .banner :focus-visible { outline-color:var(--on); }
-  .acts { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px; }
-  button, .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 18px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-weight:800; text-decoration:none; cursor:pointer; }
-  .cut { display:block; min-height:0; padding:0; border:0; border-radius:12px; overflow:hidden; background:none; cursor:zoom-in; }
+  /* 스크롤하면 컷이 살짝 올라옴: 글씨가 흐려 보이지 않게 약하게, 움직임 줄이기를 켜면 끔 */
+  @supports (animation-timeline:view()) { @media (prefers-reduced-motion:no-preference) { .cut { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 25%; } } }
+  @keyframes rise { from { opacity:.7; transform:translateY(16px); } }
+  .acts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .banner { display:grid; grid-template-columns:48px minmax(0,1fr); align-items:center; gap:12px; margin-top:16px; padding:16px; border-radius:18px; background:var(--soft); }
+  .banner img { width:48px; height:48px; border-radius:14px; }
+  .banner b { display:block; font-size:1rem; line-height:1.45; }
+  .banner small { display:block; color:var(--sub); font-size:14px; }
+  .go { grid-column:1 / -1; display:flex; gap:8px; }
+  .go > * { flex:1; min-height:46px; padding:0 12px; font-size:15px; }
+  button, .btn, .go a { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 18px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:15px; font-weight:700; text-decoration:none; white-space:nowrap; cursor:pointer; }
+  .go a { background:var(--accent); border-color:var(--accent); color:var(--on); }
+  .head .play { border-color:var(--accent); color:var(--accent); }
   :focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
   /* 크게 보기 */
   dialog { width:100%; height:100%; height:100dvh; max-width:100%; max-height:100%; padding:env(safe-area-inset-top) 0 0; border:0; background:#0c0b0f; color:#fff; }
   dialog[open] { display:flex; flex-direction:column; }
+  /* 릴스처럼: 진행 막대가 다 차면 다음 컷 */
+  dialog { --dur:4s; }
+  .top { display:flex; align-items:center; gap:10px; padding:10px 12px 0; }
+  .prog { flex:1; display:flex; gap:4px; }
+  .prog i { flex:1; height:4px; border-radius:2px; background:#55515f; overflow:hidden; }
+  .prog i.done { background:#fff; }
+  .prog i.on::after { content:''; display:block; height:100%; background:#fff; transform-origin:left; }
+  dialog.auto .prog i.on::after { animation:fill var(--dur) linear forwards; }
+  @keyframes fill { from { transform:scaleX(0); } }
+  @media (prefers-reduced-motion:no-preference) { dialog.auto .slide.on img { animation:near var(--dur) linear forwards; } }
+  @keyframes near { to { transform:scale(1.05); } }
+  dialog.held .prog i.on::after, dialog.held .slide.on img { animation-play-state:paused; }
   .reel { flex:1; min-height:0; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior:contain; scrollbar-width:none; }
-  .slide { flex:0 0 100%; min-height:0; display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; padding:8px; scroll-snap-align:center; scroll-snap-stop:always; }
+  .slide { overflow:hidden; flex:0 0 100%; min-height:0; display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; padding:8px; scroll-snap-align:center; scroll-snap-stop:always; }
   .slide img { max-width:100%; max-height:100%; border-radius:12px; }
-  .bar { display:flex; justify-content:center; align-items:center; gap:10px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); }
-  .bar button { min-width:64px; background:#26242e; border-color:#8f8a9e; color:#fff; }
+  .bar { display:flex; justify-content:center; align-items:center; gap:8px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); }
+  .bar button { min-width:48px; padding:0 10px; white-space:nowrap; background:#26242e; border-color:#8f8a9e; color:#fff; }
   .bar button:disabled { opacity:.35; cursor:default; }
-  .bar output { min-width:56px; text-align:center; font-weight:800; }
+  #count { font-weight:800; font-size:14px; }
   dialog :focus-visible { outline-color:#ffab76; }
   .reel:focus-visible { outline-offset:-3px; }
   #msg { position:fixed; left:16px; right:16px; bottom:16px; margin:auto; max-width:520px; padding:12px 16px; border-radius:14px; background:var(--ink); color:var(--bg); text-align:center; font-weight:700; word-break:break-all; }
   #msg:empty { display:none; }
-  footer { text-align:center; color:var(--sub); font-size:14px; margin:8px 0; }
-  @media (max-width:599px) { .strip { grid-template-columns:1fr; } .acts > *, .go, .go > * { flex:1 1 100%; } }
-  /* PC·가로 태블릿: 네 컷이 한 화면에 들어오게 */
-  @media (min-width:900px) and (orientation:landscape) { .strip { width:100%; max-width:max(560px, calc(100vh - 140px)); margin:0 auto; } }
+  footer { text-align:center; color:var(--sub); font-size:13px; margin-top:32px; }
+  .cut { display:block; min-height:0; padding:0; border:0; border-radius:14px; overflow:hidden; background:none; cursor:zoom-in; }
+  @media (max-width:479px) { .strip { grid-template-columns:1fr; } }
+  @media (min-width:600px) { .banner { grid-template-columns:48px minmax(0,1fr) auto; } .go { grid-column:auto; } .go > * { flex:none; padding:0 18px; } }
+  /* PC·가로 태블릿: 네 컷이 한 화면에 들어오게, 글·버튼도 같은 폭 */
+  @media (min-width:900px) and (orientation:landscape) { .wrap { max-width:clamp(620px, calc(100vh - 90px), 760px); } }
   @media (prefers-reduced-motion:reduce) { .strip img { transition:none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1>얌미 네컷 모음</h1><button id="theme" type="button"></button></header>
+  <header>
+    <img src="/icons/icon-192.png" alt="" width="48" height="48">
+    <div><h1>얌미 네컷 모음</h1><p>컷을 누르면 크게 볼 수 있어요</p></div>
+    <button id="theme" type="button"></button>
+  </header>
   <nav aria-label="만화 고르기"></nav>
   <main></main>
   <p id="msg" role="status"></p>
   <footer>그림은 AI(Gemini)로 만들었어요.</footer>
 </div>
 <dialog>
+  <div class="top"><div class="prog" aria-hidden="true"></div><output id="count"></output></div>
   <div class="reel"></div>
   <div class="bar">
     <button type="button" id="prev" aria-label="이전 컷">←</button>
-    <output id="count"></output>
+    <button type="button" id="play"></button>
     <button type="button" id="next" aria-label="다음 컷">→</button>
+    <button type="button" id="cut" aria-label="이 컷 공유">공유</button>
     <button type="button" id="close" autofocus>닫기</button>
   </div>
 </dialog>
@@ -111,23 +140,54 @@ async function share(ep) {
 // 크게 보기: 밀기(터치·트랙패드)는 브라우저의 스크롤 스냅, 버튼·방향키는 go()
 const view = document.querySelector('dialog'), reel = view.querySelector('.reel');
 const src = (ep, i) => `/toon/${ep.id}/${i + 1}.jpg`;
-let at = 0, total = 4, settle;
-const mark = () => { $('count').textContent = `${at + 1} / ${total}`; $('prev').disabled = at === 0; $('next').disabled = at === total - 1; };
+const prog = view.querySelector('.prog');
+let at = 0, total = 4, settle, current;
+const mark = () => {
+  $('count').textContent = `${at + 1} / ${total}`; $('prev').disabled = at === 0; $('next').disabled = at === total - 1;
+  [...prog.children].forEach((b, k) => { b.classList.toggle('done', k < at); b.classList.toggle('on', k === at); });
+  [...reel.children].forEach((b, k) => b.classList.toggle('on', k === at));
+};
+// 자동 재생: auto = 재생 모드, held = 잠깐 멈춤
+const paintPlay = () => {
+  const on = view.classList.contains('auto') && !view.classList.contains('held');
+  $('play').textContent = on ? '❚❚' : '▶'; $('play').setAttribute('aria-label', on ? '일시 정지' : '자동 재생');
+};
+const stop = () => { view.classList.remove('auto', 'held'); paintPlay(); };
+function toggle() {
+  if (view.classList.contains('auto')) view.classList.toggle('held');
+  else { if (at === total - 1) go(0, false); view.classList.add('auto'); }
+  paintPlay();
+}
+prog.addEventListener('animationend', () => at < total - 1 ? go(at + 1) : stop());
 function go(i, smooth = true) {
   at = Math.max(0, Math.min(total - 1, i));
   reel.scrollTo({ left:at * reel.clientWidth, behavior:smooth && !calm.matches ? 'smooth' : 'instant' });
   mark();
 }
-function zoom(ep, i) {
-  total = ep.alts.length;
-  reel.replaceChildren(...ep.alts.map((alt, k) => el('div', { className:'slide', onclick:e => { if (e.target === e.currentTarget) view.close(); } }, el('img', { src:src(ep, k), alt:`${k + 1}컷: ${alt}` }))));
+function zoom(ep, i, auto) {
+  current = ep; total = ep.alts.length; stop();
+  prog.replaceChildren(...ep.alts.map(() => el('i')));
+  reel.replaceChildren(...ep.alts.map((alt, k) => el('div', { className:'slide', onclick:e => { if (e.target === e.currentTarget) view.close(); else if (view.classList.contains('auto')) toggle(); } }, el('img', { src:src(ep, k), alt:`${k + 1}컷: ${alt}` }))));
   view.setAttribute('aria-label', ep.title + ' 크게 보기');
   view.showModal(); go(i, false);
+  if (auto) { toggle(); $('play').focus(); }
 }
 reel.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { if (view.open) { at = Math.round(reel.scrollLeft / reel.clientWidth); mark(); } }, 120); });
 $('prev').onclick = () => go(at - 1);
 $('next').onclick = () => go(at + 1);
 $('close').onclick = () => view.close();
+$('play').onclick = toggle;
+view.addEventListener('close', () => { if (!view.open) stop(); });   // close 는 늦게 와서, 그새 다시 열렸을 수 있음
+// 이 컷 공유: 파일 공유가 안 되는 기기에서는 저장
+$('cut').onclick = async () => {
+  if (view.classList.contains('auto') && !view.classList.contains('held')) toggle();
+  const url = src(current, at), name = `얌미_${current.title}_${at + 1}컷.jpg`;
+  try {
+    const file = new File([await (await fetch(url)).blob()], name, { type:'image/jpeg' });
+    if (navigator.canShare?.({ files:[file] })) return await navigator.share({ files:[file], title:current.title });
+  } catch (e) { if (e.name === 'AbortError') return; }
+  el('a', { href:url, download:name }).click();
+};
 view.onkeydown = e => { const d = { ArrowLeft:-1, ArrowRight:1 }[e.key]; if (d) { e.preventDefault(); go(at + d); } };
 addEventListener('resize', () => { if (view.open) go(at, false); });   // 화면을 돌려도 보던 컷 유지
 
@@ -159,14 +219,15 @@ const list = [...EPISODES].reverse();
 const nav = document.querySelector('nav');
 nav.append(...(list.length > 1 ? list.map(ep => el('a', { className:'btn', href:'#' + ep.id, textContent:ep.title })) : []));
 document.querySelector('main').append(...list.map((ep, k) => el('section', { id:ep.id },
-  el('h2', { textContent:ep.title }),
-  el('p', { className:'hint', textContent:'컷을 누르면 크게 볼 수 있어요.' }),
+  el('div', { className:'head' },
+    el('div', {}, el('p', { className:'no', textContent:`${list.length - k}화` }), el('h2', { textContent:ep.title })),
+    el('button', { type:'button', className:'play', textContent:'▶ 릴스로 보기', onclick:() => zoom(ep, 0, true) })),
   el('div', { className:'strip' }, ...ep.alts.map((alt, i) => el('button', { type:'button', className:'cut', title:'크게 보기', onclick:() => zoom(ep, i) },
     el('img', { src:src(ep, i), width:1080, height:1080, loading:k ? 'lazy' : 'eager', alt:`${i + 1}컷: ${alt}` })))),
-  banner(),
   el('div', { className:'acts' },
-    el('button', { type:'button', textContent:'이 편 링크 공유', onclick:() => share(ep) }),
-    el('a', { className:'btn', href:`/toon/${ep.id}/all.jpg`, download:`얌미_${ep.title}.jpg`, textContent:'한 장 이미지 저장' }))
+    el('button', { type:'button', textContent:'링크 공유', onclick:() => share(ep) }),
+    el('a', { className:'btn', href:`/toon/${ep.id}/all.jpg`, download:`얌미_${ep.title}.jpg`, textContent:'이미지 저장' })),
+  banner()
 )));
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 // 지금 보고 있는 편을 목록에 표시
@@ -186,7 +247,8 @@ let theme = 'auto'; try { theme = localStorage.getItem('dp_theme') || 'auto'; } 
 if (!LAB[theme]) theme = 'auto';
 const paint = () => {
   document.documentElement.dataset.theme = theme === 'dark' || (theme === 'auto' && dark.matches) ? 'dark' : 'light';
-  $('theme').textContent = LAB[theme];
+  const [icon, label] = LAB[theme].split(' ');
+  $('theme').textContent = icon; $('theme').title = `화면 모드: ${label}`; $('theme').setAttribute('aria-label', `화면 모드: ${label} (누르면 바뀌어요)`);
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;   // 휴대폰 상단 색도 같이
 };
 $('theme').onclick = () => {
@@ -204,6 +266,11 @@ if (new URLSearchParams(location.search).has('test')) (async () => {
   go(99, false); ok(at === total - 1 && $('next').disabled, '마지막 컷을 넘어감');
   go(-5, false); ok(at === 0 && $('prev').disabled, '첫 컷을 넘어감');
   view.close(); ok(!view.open, '닫기 실패');
+  view.style.setProperty('--dur', '.3s');
+  document.querySelector('.play').click(); ok(view.classList.contains('auto'), '자동 재생이 안 켜짐');
+  toggle(); ok(view.classList.contains('held'), '일시 정지 실패'); toggle();
+  await new Promise(r => setTimeout(r, 3000)); ok(at === total - 1 && !view.classList.contains('auto'), '끝까지 재생 안 됨');
+  view.close(); view.style.removeProperty('--dur');
   document.querySelector('.roll').click(); await new Promise(r => setTimeout(r, 2000));
   ok(/어때요\?$/.test(document.querySelector('.banner small').textContent), '메뉴 뽑기 실패');
   document.title = 'TEST OK';
