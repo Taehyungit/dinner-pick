@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>얌미 네컷 · 오늘 저녁 뭐 먹지</title>
+<meta property="og:type" content="article">
+<meta property="og:title" content="얌미 네컷 · 오늘 저녁 뭐 먹지">
+<meta property="og:description" content="아무거나가 제일 어려운 날, 얌픽한테 맡겨 봤어요">
+<meta property="og:url" content="https://dinner-pick-three.vercel.app/toon/">
+<meta property="og:image" content="https://dinner-pick-three.vercel.app/toon/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="아기 수달 얌미의 네컷만화">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icons/icon-192.png">
+<script>(function(){var t;try{t=localStorage.getItem('dp_theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'})()</script>
+<style>
+  :root { --bg:#fdf1ec; --card:#fff; --ink:#1b2333; --sub:#5d6475; --line:#ecdcd3; --accent:#b84a17; --on:#fff; }
+  html[data-theme="dark"] { --bg:#141319; --card:#201e27; --ink:#f2f4ff; --sub:#b9bccb; --line:#353241; --accent:#ffa066; --on:#201008; color-scheme:dark; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .wrap { max-width:880px; margin:0 auto; padding:16px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+  h1 { font-size:clamp(1.25rem,5vw,1.8rem); letter-spacing:-.02em; }
+  .strip { display:grid; gap:12px; grid-template-columns:repeat(2,1fr); }
+  .strip img { display:block; width:100%; height:auto; border-radius:14px; }
+  .acts { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:18px; }
+  button, .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-weight:800; text-decoration:none; cursor:pointer; }
+  .btn.main { background:var(--accent); border-color:var(--accent); color:var(--on); }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  #msg { min-height:1.5em; text-align:center; margin-top:8px; font-weight:700; }
+  footer { text-align:center; color:var(--sub); font-size:13px; margin:16px 0 8px; }
+  @media (max-width:599px) { .strip { grid-template-columns:1fr; } .acts > * { flex:1 1 100%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>오늘 저녁 뭐 먹지</h1><button id="theme" type="button"></button></header>
+  <main class="strip">
+    <img src="/toon/1.jpg" width="1080" height="1080" alt="1컷: 해 질 녘 퇴근길, “아… 오늘 저녁 뭐 먹지” 생각하며 터덜터덜 걷는 아기 수달 얌미">
+    <img src="/toon/2.jpg" width="1080" height="1080" alt="2컷: 단톡방의 “아무거나~”에 “아무거나가 제일 어려워…” 하는 얌미">
+    <img src="/toon/3.jpg" width="1080" height="1080" loading="lazy" alt="3컷: “몰라, 얌픽한테 맡길래” 하며 두근두근 휴대폰 룰렛을 보는 얌미">
+    <img src="/toon/4.jpg" width="1080" height="1080" loading="lazy" alt="4컷: “국밥 나왔다. 고민 괜히 했네” 하며 후루룩 국밥을 먹는 얌미">
+  </main>
+  <div class="acts">
+    <a class="btn main" href="/">얌픽에서 메뉴 고르기</a>
+    <button type="button" id="share">링크 공유하기</button>
+    <a class="btn" href="/toon/all.jpg" download="얌미_네컷.jpg">이미지 한 장 저장</a>
+  </div>
+  <p id="msg" role="status"></p>
+  <footer>그림은 AI(Gemini)로 만들었어요.</footer>
+</div>
+<script>
+const URL_ = 'https://dinner-pick-three.vercel.app/toon/';
+const msg = t => document.getElementById('msg').textContent = t;
+document.getElementById('share').onclick = async () => {
+  try {
+    if (navigator.share) return await navigator.share({ title:document.title, url:URL_ });
+    await navigator.clipboard.writeText(URL_); msg('링크를 복사했어요. 붙여 넣어 보내세요.');
+  } catch (e) { if (e.name !== 'AbortError') msg('복사하지 못했어요. 이 주소를 직접 복사해 주세요: ' + URL_); }
+};
+// 화면 모드는 얌픽 앱과 같은 저장값(dp_theme)을 씀: 자동 → 라이트 → 다크
+const dark = matchMedia('(prefers-color-scheme: dark)'), LAB = { auto:'🌗 자동', light:'☀️ 라이트', dark:'🌙 다크' };
+let theme = 'auto'; try { theme = localStorage.getItem('dp_theme') || 'auto'; } catch (e) {}
+if (!LAB[theme]) theme = 'auto';
+const paint = () => {
+  document.documentElement.dataset.theme = theme === 'dark' || (theme === 'auto' && dark.matches) ? 'dark' : 'light';
+  document.getElementById('theme').textContent = LAB[theme];
+};
+document.getElementById('theme').onclick = () => {
+  theme = { auto:'light', light:'dark', dark:'auto' }[theme];
+  try { theme === 'auto' ? localStorage.removeItem('dp_theme') : localStorage.setItem('dp_theme', theme); } catch (e) {}
+  paint();
+};
+dark.addEventListener('change', paint); paint();
+</script>
+</body>
+</html>
