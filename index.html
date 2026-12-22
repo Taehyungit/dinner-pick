@@ -12,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="얌픽 · 얌미가 골라주는 오늘의 메뉴">
 <meta property="og:description" content="날씨와 친구들의 취향으로 오늘 뭐먹을지 골라드려요">
-<meta property="og:image" content="https://dinner-pick-three.vercel.app/og.jpg">
+<meta property="og:image" content="https://dinner-pick-three.vercel.app/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="아기 수달 얌미와 얌픽 제목">
-<meta name="twitter:image" content="https://dinner-pick-three.vercel.app/og.jpg">
+<meta name="twitter:image" content="https://dinner-pick-three.vercel.app/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="image" href="icons/yummi.png?v=1">
+<link rel="preload" as="image" href="icons/yummi.png?v=2">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <title>얌픽 · 얌미가 골라주는 오늘의 메뉴</title>
@@ -523,7 +523,7 @@
   <section class="screen" id="s-lobby">
     <div class="rhead" style="margin-top:14px"><h2>친구를 초대하세요</h2></div>
     <div class="glass center">
-      <div class="mw" id="lbM" style="width:112px;height:140px;margin:0 auto"></div>
+      <img id="lbM" src="icons/yummi-float.png?v=1" alt="물에 누워 뭐 먹을지 고민하는 얌미" style="display:block;width:220px;max-width:100%;height:auto;margin:0 auto">
       <div class="k2">방 코드</div><div class="code" id="lbCode">-----</div>
       <div class="linkbox" id="lbLink"></div>
       <div class="shareRow">
@@ -646,14 +646,14 @@ function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add
 
 // ---------- 마스코트 '얌미' (날씨·낮밤에 맞는 옷차림 8벌 중에서 골라 입어요) ----------
 // 일러스트 한 벌 = 한 장 (icons/yummi-<키>.png, 모두 같은 캔버스·같은 발 위치라서 갈아입어도 자리가 그대로예요)
-const YUMMI = 'icons/yummi.png?v=1'; // 앱 아이콘·OG 이미지용 기본 모습
+const YUMMI = 'icons/yummi.png?v=2'; // 앱 아이콘·OG 이미지용 기본 모습
 const OUT = {
   clearD:{ n:'베레모 + 체크 손수건', w:'sun' },  hotD:{ n:'밀짚 챙모자 + 선글라스 + 손풍기', w:'sun' },
   rainD:{ n:'노란 우비 + 우산', w:'rain' },      windD:{ n:'민트 후드 + 마스크 + 고글', w:'cloud' },
   starN:{ n:'별무늬 가디건 + 랜턴', w:'night' }, rainN:{ n:'투명 우비 + 우산', w:'rain' },
   snowN:{ n:'빨간 비니 + 목도리', w:'snow' },     fogN:{ n:'트렌치코트 + 따뜻한 차', w:'cloud' }
 };
-const OUTV = 3, outSrc = o => `icons/yummi-${OUT[o] ? o : 'clearD'}.png?v=${OUTV}`;
+const OUTV = 4, outSrc = o => `icons/yummi-${OUT[o] ? o : 'clearD'}.png?v=${OUTV}`;
 const OUT_OF_WX = { sun:'clearD', cloud:'fogN', rain:'rainD', snow:'snowN', night:'starN' }; // 예전 링크·기기에서 온 날씨 → 가장 가까운 옷
 // 오늘 날씨 → 얌미의 옷: 비(낮/밤) > 눈·한파 > 미세먼지·강풍 > 더위 > 안개·선선 > 맑음(낮/밤)
 function outfitKey() {
@@ -667,16 +667,16 @@ function outfitKey() {
   if (W.kind === 'cool') return 'fogN';
   return night ? 'starN' : 'clearD';
 }
-// 눈 왼쪽·오른쪽(x,y)과 입(x,y) — 일러스트(560×520) 기준 좌표예요
-const FACE = { clearD:[215,190,310,201], hotD:[225,191,318,199], rainD:[208,199,297,205], windD:[220,191,308,199], starN:[224,192,314,204], rainN:[222,198,311,204], snowN:[228,194,318,199], fogN:[222,190,314,200] };
-// 표정: 표정 시트의 얼굴(눈~볼)을 옷 그림의 눈 위치·크기·기울기에 맞춰 얹어요. 마스크를 쓴 옷(windD)은 입을 가리지 않게 눈 주변만 얹어요
+// 눈 왼쪽·오른쪽(x,y) — 일러스트(560×520) 기준 좌표예요. 8벌 모두 같은 자리예요
+const FACE = [230,199,330,199];
+// 표정: 눈·코·입 그림(260×260, 눈 가운데 130·104, 눈 간격 125)을 옷 그림 위에 얹어요. 선글라스·고글 옷은 이마가 가려진 -up 그림을 써요
 const EXN = ['joy','ponder','drool','wow','sulk','nope','wink','full'];
-const EXM = { full:{joy:{s:260,mx:130,my:104,a:0.0,d:128},ponder:{s:254,mx:123,my:102,a:-0.1362,d:125},drool:{s:270,mx:137,my:108,a:0.075,d:133},wow:{s:272,mx:136,my:109,a:0.0149,d:134},sulk:{s:268,mx:133,my:107,a:-0.0379,d:132},nope:{s:270,mx:134,my:108,a:-0.0376,d:133},wink:{s:269,mx:137,my:108,a:0.1057,d:132},full:{s:217,mx:111,my:87,a:0.122,d:106}}, up:{joy:{s:260,mx:130,my:136,a:0.0,d:128},ponder:{s:254,mx:127,my:133,a:-0.1362,d:125},drool:{s:270,mx:134,my:141,a:0.075,d:133},wow:{s:272,mx:135,my:142,a:0.0149,d:134},sulk:{s:268,mx:134,my:140,a:-0.0379,d:132},nope:{s:270,mx:135,my:141,a:-0.0376,d:133},wink:{s:269,mx:133,my:141,a:0.1057,d:132},full:{s:217,mx:107,my:113,a:0.122,d:106}} };
-const exSrc = (n, up) => `icons/face-${n}${up ? '-up' : ''}.png?v=1`;
+const isUp = o => o === 'windD' || o === 'hotD';
+const exSrc = (n, up) => `icons/face-${n}${up ? '-up' : ''}.png?v=2`;
 function faceHTML(o, only, href) {
-  const [lx, ly, rx, ry] = FACE[o] || FACE.clearD, D = Math.hypot(rx - lx, ry - ly), ang = Math.atan2(ry - ly, rx - lx), mx = (lx + rx) / 2, my = (ly + ry) / 2, up = o === 'windD', set = EXM[up ? 'up' : 'full'];
-  return EXN.filter(n => !only || n === only).map(n => { const p = set[n], h = href || exSrc(n, up);
-    return `<g class="ex ex-${n}"${only ? ' style="display:block"' : ''}><image href="${h}" xlink:href="${h}" width="${p.s}" height="${p.s}" transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${((ang - p.a) * 180 / Math.PI).toFixed(2)}) scale(${(D / p.d).toFixed(4)}) translate(${-p.mx} ${-p.my})"/></g>`; }).join('');
+  const [lx, ly, rx] = FACE, up = isUp(o);
+  return EXN.filter(n => !only || n === only).map(n => { const h = href || exSrc(n, up);
+    return `<g class="ex ex-${n}"${only ? ' style="display:block"' : ''}><image href="${h}" xlink:href="${h}" width="260" height="260" transform="translate(${(lx + rx) / 2} ${ly}) scale(${(rx - lx) / 125}) translate(-130 -104)"/></g>`; }).join('');
 }
 // 날씨·온도 → 얌미의 표정 (상호작용 중에는 기분(mood)이 우선해요)
 const EX_OF = { rain:'ponder', snow:'wow', sun:'joy', hot:'sulk', cold:'drool', cloud:'wink', night:'full', dust:'nope', wind:'sulk', fog:'ponder' };
@@ -1670,7 +1670,7 @@ const modal = $('#modal'), wcard = $('#wcard');
 const buildWinner = r => ({ m:r.m, pct:r.pct, why:r.reasons[0].t, wx:resWx.w, o:resWx.o || OUT_OF_WX[resWx.w], wxl:resWx.t, names:names.slice() });
 // 날씨·옷차림이 고정된 얌미 SVG (카드/공유 이미지 공용)
 function mascotFixed(o, mood = 'happy', href, ex = 'wink', faceHref) { // 결과 카드의 얌미는 '강추 윙크' 표정으로 고정해요
-  const fh = faceHref || exSrc(ex, o === 'windD');
+  const fh = faceHref || exSrc(ex, isUp(o));
   let svg = mascot(o, href, true, ex, fh).replace('<svg class="mascot"', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-fixed="1" class="mascot"');
   ['fx-happy','fx-wow','fx-sad','fx-think'].forEach(c => { svg = svg.replace(new RegExp(`class="([^"]*\\b${c}\\b[^"]*)"`, 'g'), `class="$1" style="display:${c === 'fx-' + mood ? 'block' : 'none'}"`); });
   return svg;
@@ -1761,7 +1761,7 @@ async function makeImage(w) {
   if (w.m.svg) { try { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ART[w.m.svg]); await im.decode(); x.drawImage(im, S / 2 - 220, 230, 440, 440); } catch (e) { x.font = `400 400px ${EF}`; x.fillStyle = '#000'; x.fillText(w.m.e, S / 2, 640); } }
   else { x.font = `400 400px ${EF}`; x.fillStyle = '#000'; x.fillText(w.m.e, S / 2, 640); }
   x.shadowColor = 'transparent';
-  try { const mi = new Image(); mi.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(mascotFixed(w.o, 'happy', await yummiData(w.o), 'wink', await dataOf(exSrc('wink', w.o === 'windD')))); await mi.decode(); x.drawImage(mi, -30, 560, 420, 389); } catch (e) {}
+  try { const mi = new Image(); mi.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(mascotFixed(w.o, 'happy', await yummiData(w.o), 'wink', await dataOf(exSrc('wink', isUp(w.o))))); await mi.decode(); x.drawImage(mi, -30, 560, 420, 389); } catch (e) {}
   { // 얌미의 말풍선
     const bx = 40, by = 360, bw = 300, bh = 124; x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.roundRect ? x.roundRect(bx, by, bw, bh, 36) : x.rect(bx, by, bw, bh); x.fill();
     x.beginPath(); x.moveTo(bx + 70, by + bh - 2); x.lineTo(bx + 112, by + bh + 38); x.lineTo(bx + 130, by + bh - 2); x.closePath(); x.fill();
@@ -1999,7 +1999,7 @@ $('#invite').onclick = async e => {
   const b = $('#invite'); setPeople(2); names[0] = $('#n0').value.trim() || '나'; names[1] = '친구';
   likes.forEach(s => s.clear()); nopes.forEach(s => s.clear()); who = 0; mode = 'like';
   b.disabled = true; b.textContent = '방 만드는 중…'; leaveRoom();
-  try { await openRoom('host', newCode(), names[0]); $('#lbM').innerHTML = mascot(); renderLobby(); show('s-lobby'); burst(e.clientX, e.clientY, ['💌','🍽️','✨'], 8); SFX.pop(); }
+  try { await openRoom('host', newCode(), names[0]); renderLobby(); show('s-lobby'); burst(e.clientX, e.clientY, ['💌','🍽️','✨'], 8); SFX.pop(); }
   catch (err) { ROOM = null; toast('연결에 실패했어요. 잠시 후 다시 시도해 주세요'); }
   b.disabled = false; b.textContent = '👫 친구 초대해서 같이 하기';
 };
@@ -2028,7 +2028,7 @@ async function resumeRoom(sv) {
   setPeople(2); names[0] = sv.role === 'host' ? sv.me.name : '친구'; names[1] = sv.role === 'guest' ? sv.me.name : '친구';
   who = sv.role === 'host' ? 0 : 1; mode = 'like';
   likes[who] = new Set((sv.picks.likes || []).filter(k => TN[k])); nopes[who] = new Set((sv.picks.nopes || []).filter(k => TN[k]));
-  $('#wtM').innerHTML = mascot(); $('#lbM').innerHTML = mascot(); $('#jM').innerHTML = mascot();
+  $('#wtM').innerHTML = mascot(); $('#jM').innerHTML = mascot();
   show('s-wait'); $('#wtTxt').textContent = '하던 방에 다시 연결하는 중…'; $('#wtSub').textContent = ''; $('#wtList').innerHTML = '';
   try { await openRoom(sv.role, sv.code, sv.me.name, sv); }
   catch (e) { ROOM = null; clearSaved(); toast('이전 방에 다시 연결하지 못했어요'); show('s-home'); return; }
