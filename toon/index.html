@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>얌미 네컷 · 오늘 저녁 뭐 먹지</title>
-<meta property="og:type" content="article">
-<meta property="og:title" content="얌미 네컷 · 오늘 저녁 뭐 먹지">
-<meta property="og:description" content="아무거나가 제일 어려운 날, 얌픽한테 맡겨 봤어요">
+<title>얌미 네컷 모음</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="얌미 네컷 모음">
+<meta property="og:description" content="아기 수달 얌미의 먹고 사는 네컷만화">
 <meta property="og:url" content="https://dinner-pick-three.vercel.app/toon/">
-<meta property="og:image" content="https://dinner-pick-three.vercel.app/toon/og.jpg">
+<meta property="og:image" content="https://dinner-pick-three.vercel.app/toon/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="아기 수달 얌미의 네컷만화">
@@ -22,45 +22,57 @@
   * { box-sizing:border-box; margin:0; }
   body { background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   .wrap { max-width:880px; margin:0 auto; padding:16px; }
-  header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
-  h1 { font-size:clamp(1.25rem,5vw,1.8rem); letter-spacing:-.02em; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+  h1 { font-size:clamp(1.3rem,5vw,1.9rem); letter-spacing:-.02em; }
+  h2 { font-size:1.2rem; margin-bottom:10px; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+  section { padding-top:20px; margin-bottom:20px; }
   .strip { display:grid; gap:12px; grid-template-columns:repeat(2,1fr); }
   .strip img { display:block; width:100%; height:auto; border-radius:14px; }
-  .acts { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:18px; }
-  button, .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-weight:800; text-decoration:none; cursor:pointer; }
+  .acts { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px; }
+  button, .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-weight:800; text-decoration:none; cursor:pointer; }
   .btn.main { background:var(--accent); border-color:var(--accent); color:var(--on); }
   :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-  #msg { min-height:1.5em; text-align:center; margin-top:8px; font-weight:700; }
-  footer { text-align:center; color:var(--sub); font-size:13px; margin:16px 0 8px; }
+  #msg { position:fixed; left:16px; right:16px; bottom:16px; margin:auto; max-width:520px; padding:12px 16px; border-radius:14px; background:var(--ink); color:var(--bg); text-align:center; font-weight:700; word-break:break-all; }
+  #msg:empty { display:none; }
+  footer { text-align:center; color:var(--sub); font-size:13px; margin:12px 0 8px; }
   @media (max-width:599px) { .strip { grid-template-columns:1fr; } .acts > * { flex:1 1 100%; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1>오늘 저녁 뭐 먹지</h1><button id="theme" type="button"></button></header>
-  <main class="strip">
-    <img src="/toon/1.jpg" width="1080" height="1080" alt="1컷: 해 질 녘 퇴근길, “아… 오늘 저녁 뭐 먹지” 생각하며 터덜터덜 걷는 아기 수달 얌미">
-    <img src="/toon/2.jpg" width="1080" height="1080" alt="2컷: 단톡방의 “아무거나~”에 “아무거나가 제일 어려워…” 하는 얌미">
-    <img src="/toon/3.jpg" width="1080" height="1080" loading="lazy" alt="3컷: “몰라, 얌픽한테 맡길래” 하며 두근두근 휴대폰 룰렛을 보는 얌미">
-    <img src="/toon/4.jpg" width="1080" height="1080" loading="lazy" alt="4컷: “국밥 나왔다. 고민 괜히 했네” 하며 후루룩 국밥을 먹는 얌미">
-  </main>
-  <div class="acts">
-    <a class="btn main" href="/">얌픽에서 메뉴 고르기</a>
-    <button type="button" id="share">링크 공유하기</button>
-    <a class="btn" href="/toon/all.jpg" download="얌미_네컷.jpg">이미지 한 장 저장</a>
-  </div>
+  <header><h1>얌미 네컷 모음</h1><button id="theme" type="button"></button></header>
+  <nav aria-label="만화 고르기"></nav>
+  <main></main>
+  <div class="acts"><a class="btn main" href="/">얌픽에서 메뉴 고르기</a></div>
   <p id="msg" role="status"></p>
   <footer>그림은 AI(Gemini)로 만들었어요.</footer>
 </div>
+<script src="/toon/list.js"></script>
 <script>
-const URL_ = 'https://dinner-pick-three.vercel.app/toon/';
-const msg = t => document.getElementById('msg').textContent = t;
-document.getElementById('share').onclick = async () => {
+const BASE = 'https://dinner-pick-three.vercel.app/toon/';
+const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+let timer;
+const msg = t => { document.getElementById('msg').textContent = t; clearTimeout(timer); timer = setTimeout(() => document.getElementById('msg').textContent = '', 4000); };
+async function share(ep) {
+  const url = BASE + '#' + ep.id;
   try {
-    if (navigator.share) return await navigator.share({ title:document.title, url:URL_ });
-    await navigator.clipboard.writeText(URL_); msg('링크를 복사했어요. 붙여 넣어 보내세요.');
-  } catch (e) { if (e.name !== 'AbortError') msg('복사하지 못했어요. 이 주소를 직접 복사해 주세요: ' + URL_); }
-};
+    if (navigator.share) return await navigator.share({ title:ep.title, url });
+    await navigator.clipboard.writeText(url); msg('링크를 복사했어요. 붙여 넣어 보내세요.');
+  } catch (e) { if (e.name !== 'AbortError') msg('복사하지 못했어요. 이 주소를 복사해 주세요: ' + url); }
+}
+// 새로 추가한 편이 위에 오도록
+const list = [...EPISODES].reverse();
+document.querySelector('nav').append(...(list.length > 1 ? list.map(ep => el('a', { className:'btn', href:'#' + ep.id, textContent:ep.title })) : []));
+document.querySelector('main').append(...list.map((ep, k) => el('section', { id:ep.id },
+  el('h2', { textContent:ep.title }),
+  el('div', { className:'strip' }, ...ep.alts.map((alt, i) => el('img', { src:`/toon/${ep.id}/${i + 1}.jpg`, width:1080, height:1080, loading:k ? 'lazy' : 'eager', alt:`${i + 1}컷: ${alt}` }))),
+  el('div', { className:'acts' },
+    el('button', { type:'button', textContent:'이 편 링크 공유', onclick:() => share(ep) }),
+    el('a', { className:'btn', href:`/toon/${ep.id}/all.jpg`, download:`얌미_${ep.title}.jpg`, textContent:'한 장 이미지 저장' }))
+)));
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+
 // 화면 모드는 얌픽 앱과 같은 저장값(dp_theme)을 씀: 자동 → 라이트 → 다크
 const dark = matchMedia('(prefers-color-scheme: dark)'), LAB = { auto:'🌗 자동', light:'☀️ 라이트', dark:'🌙 다크' };
 let theme = 'auto'; try { theme = localStorage.getItem('dp_theme') || 'auto'; } catch (e) {}
