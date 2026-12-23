@@ -333,10 +333,9 @@
   .wbub{position:relative;display:inline-block;margin-top:6px;padding:9px 18px;border-radius:20px;background:var(--paper);border:1.5px solid var(--edge);font-weight:700;font-size:1rem;animation:in .35s var(--spring)}
   .wprog{height:10px;border-radius:10px;background:var(--well);border:1.5px solid var(--edge);max-width:340px;margin:14px auto 0;overflow:hidden}.wprog i{display:block;height:100%;width:0;border-radius:10px;background:var(--acc);transition:width .6s var(--spring)}
   .wbub::before{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;width:14px;height:14px;background:inherit;border-right:1px solid var(--edge);border-bottom:1px solid var(--edge);transform:rotate(45deg);border-radius:0 0 4px 0}
-  .wcombo{min-height:30px;font-size:1.25rem;font-weight:800;margin-top:4px}.wcombo b{display:inline-block;animation:in .25s var(--spring)}
   .nudge{border:0;border-radius:11px;padding:5px 12px;min-height:44px;font-size:.9rem;font-weight:800;background:var(--acc);color:#fff;cursor:pointer;margin-left:8px;touch-action:manipulation;white-space:nowrap}.nudge:active{transform:scale(.93)}
   .pen{display:inline-block;animation:wob .9s ease-in-out infinite}@keyframes wob{50%{transform:rotate(-16deg) translateY(-2px)}}
-  #wtM{cursor:pointer;touch-action:manipulation}.wrow:not(.done):not(.away) .st{animation:blinkdot 1.1s infinite}.wrow.new{animation:in .5s var(--spring)}
+  .rowbtn .big{word-break:keep-all}.toy{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.toy:active{cursor:grabbing}.toy .mascot{transform-origin:50% 94%;transform:skewX(var(--sk,0deg)) scale(var(--sx,1),var(--sy,1))}#lbM{width:140px;aspect-ratio:346/380;margin:0 auto}.wrow:not(.done):not(.away) .st{animation:blinkdot 1.1s infinite}.wrow.new{animation:in .5s var(--spring)}
   .wrow b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wrow .st{font-size:.92rem;color:var(--sub);font-weight:700;white-space:nowrap}.wrow.done .st{color:var(--ink)}.wrow.away{opacity:.55}
   .hlist{display:grid;gap:10px;margin-top:14px}
   .hstat{margin:0 0 12px;padding:14px 16px;border-radius:20px;background:var(--paper);border:1.5px solid var(--edge);text-align:left}
@@ -507,17 +506,17 @@
     .art{height:96px;margin-top:36px}.art .main{font-size:4.6rem}.name{font-size:1.45rem;margin-top:10px}.rk{font-size:1.9rem}.ring{width:46px;height:46px}
     .card .tags{margin-top:4px;flex-wrap:nowrap}.card .tags span{padding:2px 6px;font-size:.76rem}
     .why{margin-top:6px;max-height:204px;position:relative;top:0;padding-bottom:24px;-webkit-mask-image:linear-gradient(#000 calc(100% - 24px),transparent);mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}
-    #s-lobby .glass{display:grid;grid-template-columns:150px 1fr;column-gap:18px;align-items:center;margin-top:8px;padding:12px 16px}#lbM{grid-row:1/5;width:150px!important}
+    #s-lobby .glass{display:grid;grid-template-columns:150px 1fr;column-gap:18px;align-items:center;margin-top:8px;padding:12px 16px}#lbM{grid-row:1/5;width:128px}
     .msheet{width:min(100%,700px);display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-content:start}.mlabel{grid-column:1/-1}.wwrap{grid-row:2/7;width:356px;zoom:.62}.msheet .shareRow{margin-top:0} /* 카드 옆에 공유 버튼 */
     .lbGuide{margin:0 0 8px;font-size:.98rem}#s-lobby .shareRow{margin-top:10px}#s-lobby .rstatus{margin-top:10px;padding:7px 14px;justify-self:center}#s-lobby .rhead{margin-top:2px!important}#s-lobby .dock{position:sticky;bottom:8px}
   }
   @media (min-width:640px) and (max-height:379px) and (orientation:landscape){.hl{margin-top:2px}.bento{margin-top:4px;gap:6px}.who{margin-top:0}.trayInfo{margin-top:2px}#s-res .rhead{margin-top:0}.why{max-height:182px}.stage{height:260px}#s-home .dock{padding-top:6px}}
   @media (min-width:960px) and (max-height:720px){ /* 노트북의 낮은 창 */
-    #lbM{width:110px!important}#s-lobby .rhead{margin-top:0!important}.lbGuide{margin:6px 0 8px}#s-lobby :is(.rstatus,.shareRow,.dock){margin-top:10px}
+    #lbM{width:96px}#s-lobby .rhead{margin-top:0!important}.lbGuide{margin:6px 0 8px}#s-lobby :is(.rstatus,.shareRow,.dock){margin-top:10px}
   }
   @media (min-width:640px) and (max-width:959px) and (min-height:521px){ /* 태블릿 */
     .slots{justify-content:flex-start;gap:14px}.dock:not(.stack){padding-inline:max(18px,calc(50% - 362px))}.dock:not(.stack)>.big:not(.sq){max-width:none}
-    #lbM{width:300px!important}#s-lobby .lbGuide{font-size:1.25rem;margin:22px 0}
+    #lbM{width:240px}#s-lobby .lbGuide{font-size:1.25rem;margin:22px 0}
   }
 </style>
 <script>(function(){var n=navigator,done=0;function lite(){done=1;document.documentElement.classList.add("lite")}if((n.deviceMemory||8)<=2||(n.hardwareConcurrency||8)<=2)return lite();function measure(){if(done||document.hidden)return;var g=[],p=0;requestAnimationFrame(function step(t){if(p)g.push(t-p);p=t;if(g.length<40)requestAnimationFrame(step);else if(g.sort(function(a,b){return a-b})[20]>28)lite()})}addEventListener("load",function(){setTimeout(measure,800)});addEventListener("scroll",measure,{once:true,passive:true,capture:true})})()</script>
@@ -574,7 +573,7 @@
   <section class="screen" id="s-lobby">
     <div class="rhead" style="margin-top:14px"><h2>친구를 초대하세요</h2></div>
     <div class="glass center">
-      <img id="lbM" loading="lazy" src="icons/yummi-float.webp?v=2" alt="물에 누워 뭐 먹을지 고민하는 얌미" style="display:block;width:170px;max-width:100%;height:auto;margin:0 auto">
+      <div class="toy" id="lbM" role="button" tabindex="0" aria-label="얌미 콕 누르기"></div>
       <p class="lbGuide">아래 버튼으로 링크를 보내 주세요.<br>친구는 링크만 누르면 들어와요.</p>
       <div class="linkbox" id="lbLink"></div>
       <div class="shareRow">
@@ -601,11 +600,10 @@
   <section class="screen" id="s-wait">
     <div class="load center">
       <div class="wbub" id="wtBub">저를 눌러보세요! 🐾</div>
-      <div class="mw" id="wtM" style="width:210px;height:260px;margin:6px auto 0"></div>
-      <div class="wcombo" id="wtCombo"></div>
+      <div class="mw toy" id="wtM" role="button" tabindex="0" aria-label="얌미 콕 누르기" aria-describedby="wtBub" style="width:210px;height:260px;margin:6px auto 0"></div>
       <p id="wtTxt" role="status" style="margin-top:6px">기다리는 중…</p>
       <p class="lochint" id="wtSub"></p>
-      <div class="wprog"><i id="wtProg"></i></div><p class="lochint" id="wtFeed"></p>
+      <div class="wprog"><i id="wtProg"></i></div><p class="lochint" id="wtDone"></p>
       <div class="wlist" id="wtList"></div>
       <div class="rowbtn"><button class="big sm" id="wtGo" style="display:none">▶ 지금 결과 보기</button><button class="big ghost sm" id="wtShare" style="display:none">🔗 초대 링크 다시 보내기</button><button class="big ghost sm" id="wtLeave">나가기</button></div>
     </div>
@@ -1407,21 +1405,21 @@ addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest(
 function toggleMute() { MUTED = !MUTED; try { localStorage.setItem('dp_mute', MUTED ? '1' : '0'); } catch (e) {} if (!MUTED) SFX.pop(); }
 
 // ---------- 홈: 얌미와 놀기 (콕 누르면 메뉴 추천 · 머리를 문지르면 쓰다듬기 · 옆으로 당기면 말랑하게 늘어나요) ----------
-$('#heroM').innerHTML = mascot();
+$('#heroM').innerHTML = mascot(); $('#lbM').innerHTML = mascot();
 const hero = $('#hero'), plate = $('#plate'), heroSay = t => { $('#say').textContent = t; }, any = a => a[Math.random() * a.length | 0];
 const PET = ['히히, 거기예요 거기 ☺️', '쓰다듬어 주니까 기분 좋아요', '한 번만 더 해 주세요!'], PULL = ['으아아, 늘어나요!', '저 떡 아니에요!', '뿅! 돌아왔어요'];
-let pull = 0, pullV = 0, drag = null, springing = false, touched = false;
+let pull = 0, pullV = 0, drag = null, springing = false, touched = false, toy = plate; // toy: 지금 만지는 얌미 (홈·초대·대기 화면)
 function drawPull() {
-  const a = Math.min(1, Math.abs(pull) / 90), p = plate.style;
+  const a = Math.min(1, Math.abs(pull) / 90), p = toy.style;
   p.setProperty('--sk', (-pull * .16).toFixed(2) + 'deg'); p.setProperty('--sx', (1 + a * .1).toFixed(3)); p.setProperty('--sy', (1 - a * .06).toFixed(3));
 }
 function spring() { // 손을 떼면 용수철처럼 흔들리다 멈춰요. 멈추면 화면 계산도 끝나요
-  if (springing) return; springing = true; plate.classList.add('free'); let last = 0;
+  if (springing) return; springing = true; toy.classList.add('free'); let last = 0;
   requestAnimationFrame(function step(t) {
     if (drag) { springing = false; return; }
     const dt = last ? Math.min(.032, (t - last) / 1000) : .016; last = t;
     pullV += (-260 * pull - 9 * pullV) * dt; pull += pullV * dt;
-    if (Math.abs(pull) < .3 && Math.abs(pullV) < 4) { pull = pullV = 0; springing = false; plate.classList.remove('free'); return drawPull(); }
+    if (Math.abs(pull) < .3 && Math.abs(pullV) < 4) { pull = pullV = 0; springing = false; toy.classList.remove('free'); return drawPull(); }
     drawPull(); requestAnimationFrame(step);
   });
 }
@@ -1430,27 +1428,33 @@ function suggest(x, y) { // 오늘 날씨에 어울리는 메뉴를 말풍선으
   touched = true; heroSay(`${WXPICK[wxKey()]} ${m.n} 어때요? 🤤`); hop($('#heroM')); setMood(hero, 'happy', 1200);
   burst(x, y, ['✨', '💖'], 6); tick(500 + Math.random() * 400);
 }
-plate.addEventListener('pointerdown', e => {
-  if (e.button) return; const b = plate.getBoundingClientRect();
-  drag = { id:e.pointerId, x:e.clientX, at:e.clientX, dir:0, turns:0, far:0, petAt:0, head:e.clientY < b.top + b.height * .55 }; touched = true;
-});
+function hold(el) { if (toy === el) return; pull = pullV = 0; drawPull(); toy.classList.remove('free'); toy = el; }
+function playable(el, say, poke) { // say: 쓰다듬거나 당겼을 때 할 말(계속 쓰다듬는 중이면 빈 말), poke: 콕 눌렀을 때 할 일
+  el.addEventListener('pointerdown', e => {
+    if (e.button) return; const b = el.getBoundingClientRect(); hold(el);
+    drag = { id:e.pointerId, x:e.clientX, at:e.clientX, dir:0, turns:0, far:0, petAt:0, head:e.clientY < b.top + b.height * .55, say };
+  });
+  el.onclick = e => { if (el._dragged) { el._dragged = false; return; } poke(e.clientX, e.clientY); };
+  el.onkeydown = e => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); const b = el.getBoundingClientRect(); poke(b.left + b.width / 2, b.top + b.height / 2); };
+  el.addEventListener('dragstart', e => e.preventDefault());
+}
+function tickle(el, x, y) { hop(el); SFX.squeak(); setMood(el, 'happy', 1200); burst(x, y, ['✨', '💖'], 6); }
+playable(plate, t => { touched = true; if (t) heroSay(t); }, suggest);
+playable($('#lbM'), () => {}, (x, y) => tickle($('#lbM'), x, y));
 addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, st = e.clientX - drag.at; drag.far = Math.max(drag.far, Math.abs(dx));
   if (Math.abs(st) > 10) { const d = Math.sign(st); if (drag.dir && d !== drag.dir) drag.turns++; drag.dir = d; drag.at = e.clientX; }
   if (drag.head && drag.turns > 1 && Date.now() - drag.petAt > 900) { // 머리 위에서 두 번 넘게 왔다 갔다 하면 쓰다듬기
-    if (!drag.petAt) heroSay(any(PET)); drag.petAt = Date.now(); setMood(hero, 'happy', 1500); SFX.squeak(); burst(e.clientX, e.clientY, ['💖'], 3);
+    drag.say(drag.petAt ? '' : any(PET)); drag.petAt = Date.now(); setMood(toy, 'happy', 1500); SFX.squeak(); burst(e.clientX, e.clientY, ['💖'], 3);
   }
-  if (!still()) { plate.classList.add('free'); pull = clamp(dx * (drag.petAt ? .35 : 1), -110, 110); drawPull(); }
+  if (!still()) { toy.classList.add('free'); pull = clamp(dx * (drag.petAt ? .35 : 1), -110, 110); drawPull(); }
 });
 function drop(e) {
-  if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; plate._dragged = d.far > 8;
-  if (!d.petAt && d.far > 45 && !still()) { heroSay(any(PULL)); setMood(hero, 'wow', 700); SFX.squeak(); }
+  if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; toy._dragged = d.far > 8;
+  if (!d.petAt && d.far > 45 && !still()) { d.say(any(PULL)); setMood(toy, 'wow', 700); SFX.squeak(); }
   if (pull) spring();
 }
 addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
-plate.onclick = e => { if (plate._dragged) { plate._dragged = false; return; } suggest(e.clientX, e.clientY); };
-plate.onkeydown = e => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); const b = plate.getBoundingClientRect(); suggest(b.left + b.width / 2, b.top + b.height / 2); };
-plate.addEventListener('dragstart', e => e.preventDefault());
 hero.addEventListener('pointermove', e => {
   const b = hero.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
   plate.style.setProperty('--hy', x * 30 + 'deg'); plate.style.setProperty('--hx', -y * 30 + 'deg');
@@ -1463,7 +1467,7 @@ setInterval(() => {
   if (!touched && idleN % 2) heroSay(idleN % 4 === 1 ? '저를 콕 눌러 보세요, 메뉴를 추천해요!' : '머리를 쓰다듬거나 옆으로 당겨 보세요');
   if (still() || isLite()) return;
   const m = hero.querySelector('.mascot'); m.dataset.ex = 'wink'; setTimeout(() => { if (m.dataset.ex === 'wink') m.dataset.ex = exprKey(); }, 900);
-  pullV = (idleN % 2 ? 1 : -1) * 170; spring();
+  hold(plate); pullV = (idleN % 2 ? 1 : -1) * 170; spring();
 }, 6000);
 
 // ---------- 취향 선택 (좋아요 최대 5개 · 싫어요 최대 3개) ----------
@@ -1998,7 +2002,7 @@ function leaveRoom() {
   if (!ROOM) return; const r = ROOM; ROOM = null; clearTimeout(r.timer); clearTimeout(r.rt); clearInterval(r.pt);
   try { r.ch.untrack(); r.client.removeChannel(r.ch); } catch (e) {}
 }
-function quitRoom() { feed = 0; $('#wtCombo').textContent = ''; openSet(false); closeWinner(); leaveRoom(); show('s-home'); heroLine(); }
+function quitRoom() { openSet(false); closeWinner(); leaveRoom(); show('s-home'); heroLine(); }
 const dropRoomUrl = () => { if (new URLSearchParams(location.search).get('room')) history.replaceState(null, '', location.pathname); };
 // 방이나 한 폰 모드 중의 뒤로 가기: 방문 기록에 두 칸을 더 쌓아서, 첫 번째는 알려 주기만 하고 두 번째에 나가요
 const guard = () => (history.state || {}).g || 0;
@@ -2123,23 +2127,21 @@ function renderWait() {
   setHTML($('#wtTxt'), t); $('#wtSub').textContent = sub;
   $('#wtShare').style.display = host && ros.length < MAXP ? '' : 'none';
   const dn = ros.filter(e => e.done).length; $('#wtProg').style.width = Math.round(dn / Math.max(1, ros.length) * 100) + '%';
-  $('#wtFeed').textContent = `✅ ${dn}/${ros.length}명 완료` + (feed ? ` · 🍙 간식 ${feed}개` : '');
+  $('#wtDone').textContent = `✅ ${dn}/${ros.length}명 완료`;
   const fresh = ros.filter(e => e.done && !e.self && !doneSeen.has(ROOM.code + e.id)); // 친구가 끝내면 얌미가 같이 기뻐해요
   const first = doneSeen.code !== ROOM.code; doneSeen.code = ROOM.code; ros.forEach(e => e.done && doneSeen.add(ROOM.code + e.id));
   if (!first && fresh.length) { const m = $('#wtM'); hop(m); SFX.join(); wtSay(`${esc(fresh[0].name)}님 완료! 👏`); toast(`${fresh[0].name}님이 선택을 마쳤어요 ✅`); const b = m.getBoundingClientRect(); try { burst(b.left + b.width / 2, b.top + b.height / 3, ['🎉', '✨', '💖'], 8); } catch (e) {} mood = 'happy'; }
   $('#wtList').innerHTML = ros.map(e => `<div class="wrow ${e.done ? 'done' : ''} ${e.away ? 'away' : ''} ${fresh.includes(e) ? 'new' : ''}"><span>${e.role === 'host' ? '👑' : '🍙'}</span><b>${esc(e.name)}${e.self ? ' (나)' : ''}</b><span class="st">${e.away ? '🔌 연결 끊김' : e.done ? '✅ 완료' : '<span class="pen">✍️</span> 고르는 중'}</span>${!e.self && !e.done && !e.away ? `<button class="nudge" data-id="${esc(e.id)}" aria-label="${esc(e.name)}님 콕 찌르기">👋 콕</button>` : ''}</div>`).join('');
   $('#wtGo').style.display = canGo ? '' : 'none';
-  if (Date.now() - lastTap > 1500) setMood($('#wtM'), mood, mood === 'sad' ? 99999 : 1800); // 간식 주는 중의 반응은 덮어쓰지 않아요
+  if (Date.now() - lastTap > 1500) setMood($('#wtM'), mood, mood === 'sad' ? 99999 : 1800); // 같이 노는 중의 반응은 덮어쓰지 않아요
 }
-// 기다리는 동안 얌미를 누르면 간식을 먹고, 표정이 계속 바뀌고, 가만히 있으면 혼잣말을 해요
-let feed = 0, lastTap = 0, waitSince = 0, nudgeAt = 0, wtFi = 0; const doneSeen = new Set();
-const SNACK = ['🍙', '🍣', '🍗', '🍩', '🍓', '🍜', '🥟', '🍕'], IDLE_LINE = ['꼬르륵… 배고파요 🍙', '친구가 고르는 동안 간식 주실래요? 🍓', '뭐가 나올까요? 두근두근 💓', '저를 눌러보세요! 🐾', '맛있는 걸로 골라줄게요 😋'],
+// 기다리는 동안 얌미와 놀 수 있고(콕·쓰다듬기·당기기), 표정이 계속 바뀌고, 가만히 있으면 혼잣말을 해요
+let pokeN = 0, lastTap = 0, waitSince = 0, nudgeAt = 0, wtFi = 0; const doneSeen = new Set();
+const POKE = ['히히, 간지러워요!', '같이 기다려 줘서 고마워요 💛', '친구는 뭘 골랐을까요?', '또 눌러 주세요!'], IDLE_LINE = ['뭐가 나올까요? 두근두근 💓', '기다리는 동안 저랑 놀아요!', '머리를 쓰다듬어 주세요 ☺️', '저를 콕 눌러 보세요! 🐾', '맛있는 걸로 골라줄게요 😋'],
   LONG_LINE = ['오래 걸리네요… 친구를 콕 찔러볼까요? 👋', '아래 “👋 콕” 버튼으로 재촉할 수 있어요!', '고민이 깊은가 봐요 🤔 조금만 더 기다려요'], WT_FACE = ['wink', 'joy', 'drool', 'joy', 'wow'];
 const wtSay = t => { const b = $('#wtBub'); b.textContent = t; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; };
-$('#wtM').onclick = e => { feed++; lastTap = Date.now(); hop($('#wtM')); SFX.squeak(); try { burst(e.clientX, e.clientY, [SNACK[feed % SNACK.length], '✨'], 5); } catch (er) {}
-  setMood($('#wtM'), feed % 10 === 0 ? 'wow' : 'happy', 1100); wtSay(feed < 3 ? '냠냠! 맛있어요 😋' : feed < 8 ? '더 줘요 더 줘요~ 🍽️' : feed < 15 ? '배불러요… 그래도 더 먹을래요 🤤' : '🎉 간식 마스터! 얌미가 행복해요');
-  $('#wtCombo').innerHTML = `<b>${SNACK[(feed - 1) % SNACK.length]} × ${feed}</b>`;
-  setTimeout(renderWait, 1600); };
+const wtPlay = t => { lastTap = Date.now(); if (t) wtSay(t); setTimeout(renderWait, 1600); };
+playable($('#wtM'), wtPlay, (x, y) => { tickle($('#wtM'), x, y); wtPlay(POKE[pokeN++ % POKE.length]); });
 setInterval(() => { if (!ROOM || !onScreen('s-wait')) return; const m = $('#wtM .mascot'); if (m && m.dataset.mood === 'idle') m.dataset.ex = WT_FACE[wtFi++ % WT_FACE.length]; }, 3200);
 setInterval(() => { if (ROOM && onScreen('s-wait') && Date.now() - lastTap > 4000) { const L = waitSince && Date.now() - waitSince > 40000 ? LONG_LINE : IDLE_LINE; wtSay(L[Math.floor(Math.random() * L.length)]); } }, 4500);
 // 👋 콕: 아직 고르는 중인 친구에게 알림을 보내요 (8초에 한 번)
