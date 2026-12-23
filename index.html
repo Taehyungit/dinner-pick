@@ -23,9 +23,9 @@
 <meta name="twitter:image" content="https://dinner-pick-three.vercel.app/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="image" href="icons/yummi.webp?v=3">
+<link rel="preload" as="image" href="icons/yummi-clearD.webp?v=6" fetchpriority="high">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="icons/icon-96.png">
 <title>얌픽 · 얌미가 골라주는 오늘의 메뉴</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -81,9 +81,9 @@
   .set{position:absolute;right:0;top:52px;z-index:40;width:min(300px,100%);padding:6px 16px;border-radius:20px;background:var(--paper);border:1.5px solid var(--edge);box-shadow:0 18px 40px rgba(30,16,8,.28);animation:in .3s var(--spring)}
   .set>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}.set>div+div{border-top:1px solid var(--soft)}
   .set b{font-size:.95rem;font-weight:700}.set span{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--well)}
-  .set button{min-width:44px;min-height:38px;padding:0 9px;border:0;border-radius:9px;background:none;color:var(--sub);font-size:.9rem;font-weight:700;cursor:pointer}
+  .set button{min-width:44px;min-height:44px;padding:0 9px;border:0;border-radius:9px;background:none;color:var(--sub);font-size:.9rem;font-weight:700;cursor:pointer}
   .set button.on{background:var(--ink);color:var(--paper)}
-  .brand{font-family:var(--title);font-size:1.5rem;letter-spacing:0;display:flex;align-items:center;gap:8px}.brand img{width:36px;height:36px;border-radius:12px;display:block}
+  .brand{border:0;background:none;color:inherit;padding:0;min-height:44px;cursor:pointer;font-family:var(--title);font-size:1.5rem;letter-spacing:0;display:flex;align-items:center;gap:8px}.brand img{width:36px;height:36px;border-radius:12px;display:block}
   .chip{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:.92rem;white-space:nowrap;opacity:0;transition:opacity .4s}
   body[data-s=s-home] .chip{display:none}
   .chip.on{opacity:1}
@@ -132,15 +132,9 @@
 
   /* ---- 홈 ---- */
   .hero{position:relative;height:var(--hh);perspective:900px;margin-top:4px;touch-action:pan-y}
-  .plate{position:absolute;left:50%;top:12%;height:73%;aspect-ratio:204/224;transform-style:preserve-3d;transform:translateX(-50%) rotateX(var(--hx,0deg)) rotateY(var(--hy,0deg));transition:transform .15s;cursor:pointer;z-index:5}
+  .plate{position:absolute;left:50%;top:6%;height:80%;aspect-ratio:204/224;transform-style:preserve-3d;transform-origin:50% 94%;transform:translateX(-50%) rotateX(var(--hx,0deg)) rotateY(var(--hy,0deg)) skewX(var(--sk,0deg)) scale(var(--sx,1),var(--sy,1));transition:transform .15s;cursor:grab;z-index:5;border-radius:40px;-webkit-user-drag:none}
+  .plate.free{transition:none}.plate:active{cursor:grabbing}
   .plate .mw{position:absolute;inset:0;transform:translateZ(40px)}
-  .orbit{position:absolute;inset:0;pointer-events:none}
-  /* 비눗방울 속에 담긴 음식: 얌미의 생각 거품 */
-  .oi{position:absolute;left:50%;top:0;width:50px;height:50px;display:grid;place-items:center;font-size:1.6rem;line-height:1;cursor:pointer;pointer-events:auto;border-radius:50%;will-change:transform;margin:-25px 0 0 -25px;
-    background:var(--paper);border:1.5px solid var(--edge);box-shadow:0 5px 0 var(--ledge)}
-  .heroPop{position:absolute;left:50%;top:30px;font-size:3.4rem;transform:translate(-50%,0) scale(0);pointer-events:none;filter:drop-shadow(0 8px 6px rgba(20,30,60,.3));z-index:9}
-  .heroPop.go{animation:popup 1.3s var(--spring) forwards}
-  @keyframes popup{0%{transform:translate(-50%,40px) scale(0) rotate(-20deg)}30%{transform:translate(-50%,-20px) scale(1.2) rotate(8deg)}80%{transform:translate(-50%,-26px) scale(1)}100%{transform:translate(-50%,-26px) scale(1)}}
   .say{position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:12;background:var(--paper);border:1.5px solid var(--edge);border-radius:16px;padding:9px 16px;font-weight:700;font-size:.98rem;width:max-content;max-width:96%;text-align:center;box-shadow:var(--shadow)}
   .say::before{content:"";position:absolute;left:50%;top:-8px;width:13px;height:13px;margin-left:-7px;background:inherit;border:solid var(--edge);border-width:1.5px 0 0 1.5px;transform:rotate(45deg);border-radius:3px 0 0}
 
@@ -190,7 +184,7 @@
   .bubble::before{content:"";position:absolute;left:-7px;top:36px;width:14px;height:14px;background:inherit;border:solid var(--edge);border-width:0 0 1.5px 1.5px;transform:rotate(45deg);border-radius:0 0 0 4px}
   .bubble small{display:block;color:var(--sub);font-size:.92rem;font-weight:600;margin-top:4px}
   .tray{padding:12px 14px}
-  @media (max-width:959px){.tray{position:sticky;top:8px;z-index:6}.subtog{scroll-margin-top:150px}} /* 아래쪽 세부 취향을 고를 때도 접시가 보이게 */
+  @media (max-width:959px){.tray{position:sticky;top:8px;z-index:6}.subtog{scroll-margin-top:174px}} /* 아래쪽 세부 취향을 고를 때도 접시가 보이게 */
   .slots{display:flex;justify-content:space-between;gap:8px}
   .slot{flex:1;aspect-ratio:1;max-width:56px;padding:0;border-radius:50%;border:2px dashed var(--dash);background:none;color:inherit;display:flex;align-items:center;justify-content:center;font-size:1.75rem;line-height:1;cursor:default}
   /* 고른 음식은 접시 위에 올라가요 */
@@ -198,9 +192,9 @@
   @keyframes slotin{from{transform:scale(0) rotate(-90deg)}}
   .trayInfo{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:.96rem;font-weight:700;color:var(--sub);gap:8px}
   .nopes{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-  .nopes button{border:0;background:var(--well);border-radius:10px;padding:6px 10px;min-height:36px;cursor:pointer;color:var(--ink);font-size:.92rem;font-weight:700}
+  .nopes button{border:0;background:var(--well);border-radius:10px;padding:6px 10px;min-height:44px;cursor:pointer;color:var(--ink);font-size:.92rem;font-weight:700}
   .seg{display:flex;background:var(--paper);border:1.5px solid var(--edge);border-radius:18px;padding:4px;margin-top:12px;position:relative}
-  @media (max-width:959px) and (min-height:701px) and (orientation:portrait){.seg{position:sticky;top:131px;z-index:5}.subtog{scroll-margin-top:200px}}
+  @media (max-width:959px) and (min-height:701px) and (orientation:portrait){.seg{position:sticky;top:131px;z-index:5}.subtog{scroll-margin-top:224px}}
   .seg button{flex:1;border:0;background:transparent;font-size:1rem;font-weight:800;color:var(--sub);padding:11px 4px;border-radius:14px;cursor:pointer;position:relative;z-index:1;transition:color .3s}
   .seg button.on{color:#fff}
   .seg .knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:14px;background:var(--acc);transition:transform .4s var(--spring),background .3s}
@@ -259,7 +253,6 @@
   @keyframes float{50%{transform:translate(-50%,-57%)}}
   svg.art-i{width:1em;height:1em;display:block;overflow:visible}
   h4 svg.art-i,.msg svg.art-i{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.14em}
-  .heroPop svg.art-i{filter:none}
   .art .acc{position:absolute;right:2px;bottom:10px;font-size:2.2rem;animation:bob 2.4s ease-in-out infinite}
   .art .shadow{position:absolute;left:50%;bottom:2px;width:104px;height:14px;margin-left:-52px;border-radius:50%;background:rgba(20,30,60,.22);filter:blur(6px)}
   .name{font-family:var(--title);font-size:2rem;line-height:1.2;margin-top:6px;transform:translateZ(35px)}
@@ -341,7 +334,7 @@
   .wprog{height:10px;border-radius:10px;background:var(--well);border:1.5px solid var(--edge);max-width:340px;margin:14px auto 0;overflow:hidden}.wprog i{display:block;height:100%;width:0;border-radius:10px;background:var(--acc);transition:width .6s var(--spring)}
   .wbub::before{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;width:14px;height:14px;background:inherit;border-right:1px solid var(--edge);border-bottom:1px solid var(--edge);transform:rotate(45deg);border-radius:0 0 4px 0}
   .wcombo{min-height:30px;font-size:1.25rem;font-weight:800;margin-top:4px}.wcombo b{display:inline-block;animation:in .25s var(--spring)}
-  .nudge{border:0;border-radius:11px;padding:5px 12px;min-height:40px;font-size:.9rem;font-weight:800;background:var(--acc);color:#fff;cursor:pointer;margin-left:8px;touch-action:manipulation;white-space:nowrap}.nudge:active{transform:scale(.93)}
+  .nudge{border:0;border-radius:11px;padding:5px 12px;min-height:44px;font-size:.9rem;font-weight:800;background:var(--acc);color:#fff;cursor:pointer;margin-left:8px;touch-action:manipulation;white-space:nowrap}.nudge:active{transform:scale(.93)}
   .pen{display:inline-block;animation:wob .9s ease-in-out infinite}@keyframes wob{50%{transform:rotate(-16deg) translateY(-2px)}}
   #wtM{cursor:pointer;touch-action:manipulation}.wrow:not(.done):not(.away) .st{animation:blinkdot 1.1s infinite}.wrow.new{animation:in .5s var(--spring)}
   .wrow b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wrow .st{font-size:.92rem;color:var(--sub);font-weight:700;white-space:nowrap}.wrow.done .st{color:var(--ink)}.wrow.away{opacity:.55}
@@ -357,7 +350,7 @@
   .hrow .he{width:44px;height:44px;font-size:2rem;display:grid;place-items:center;flex:none}.hrow .he .art-i{width:44px;height:44px}
   .hrow .hm{flex:1;min-width:0}.hrow .hm b{display:block;font-size:1.05rem;font-weight:800}.hrow .hm small{display:block;color:var(--sub);font-weight:700;font-size:.92rem;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .hrow .hd{font-weight:800;font-size:.92rem;color:var(--sub);white-space:nowrap}
-  .hrow .hx{border:0;background:var(--soft);color:var(--sub);width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:.92rem}
+  .hrow .hx{border:0;background:var(--soft);color:var(--sub);width:44px;height:44px;border-radius:12px;cursor:pointer;font-size:.92rem}
   .hempty{text-align:center;padding:40px 10px;color:var(--sub);font-weight:700;line-height:1.7}
   .toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-16px);background:#2c1d15;color:#fff;border:1.5px solid rgba(255,255,255,.25);padding:11px 17px;border-radius:14px;font-weight:700;font-size:.94rem;opacity:0;pointer-events:none;transition:.35s var(--spring);z-index:200;width:max-content;max-width:90vw;text-align:center;word-break:keep-all}
   .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -370,9 +363,9 @@
   }
   /* 휴대폰·태블릿 첫 화면: 버튼이 내용 위에 떠서 가리지 않게 순서대로 놓아요 */
   @media (max-width:639px){#locBtn{padding:0;width:44px;font-size:1.15rem}.rt{display:none}}
-  @media (max-width:639px) and (max-height:760px){.oi{width:38px;height:38px;font-size:1.2rem;margin:-19px 0 0 -19px}.plate{top:17%;height:68%}}
+  @media (max-width:639px) and (max-height:760px){.plate{top:2%;height:76%}}
   @media (max-width:959px){#s-home .dock{position:static;padding:14px 0 0}#s-home .dock::before{display:none}}
-  @media (max-height:700px) and (max-width:959px){.big{min-height:48px;font-size:1rem}.dock{gap:8px;padding-top:8px}.dock .sq{flex-basis:48px}}
+  @media (max-height:700px) and (max-width:959px){.big{min-height:52px;font-size:1rem}.big.sm{min-height:46px}.dock{gap:8px;padding-top:8px}.dock .sq{flex-basis:52px}}
   @media (max-height:700px){.who .mw{width:80px;height:100px}.wart{height:130px}.wart .m{font-size:6rem}.wmas{width:118px;height:110px}}
   @media (display-mode:standalone){main{padding-top:calc(20px + env(safe-area-inset-top))}}
 
@@ -394,7 +387,9 @@
   .rowbtn .big{width:auto;flex:1;min-width:150px;max-width:260px}
 
   /* ===== 화면 크기에 맞춰 유기적으로: 폰 → 태블릿 → 데스크톱 ===== */
-  :focus-visible{outline:3px solid var(--acct);outline-offset:3px}.modal :focus-visible{outline-color:#ffc23d}
+  :focus-visible{outline:3px solid var(--acct);outline-offset:3px}.screen:focus{outline:none}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  main[inert] .mascot *{animation-play-state:paused}.modal :focus-visible{outline-color:#ffc23d}
   @media (min-width:640px){
     main{max-width:700px}
     .tiles{grid-template-columns:repeat(4,1fr)}
@@ -415,8 +410,6 @@
     .hl{grid-area:hl;font-size:4rem;margin:44px 0 6px}
     .bento{grid-area:bento;margin-top:18px}
     .hero{grid-area:hero;margin:0;align-self:center}
-    .oi{width:68px;height:68px;font-size:2.2rem;margin:-34px 0 0 -34px}
-    .heroPop{top:90px;font-size:4.6rem}
     .say{font-size:1.1rem;padding:12px 22px}
     /* 취향 선택: 왼쪽 얌미·선택 트레이 · 오른쪽 큰 타일 */
     #s-pick.on{grid-template-columns:400px minmax(0,1fr);grid-template-areas:"steps steps" "who seg" "tray tiles" "dock tiles";grid-template-rows:auto auto auto 1fr}
@@ -460,8 +453,7 @@
   @media (min-width:640px) and (max-width:959px){
     main{max-width:760px}
     :root{--h0:150px;--hh:clamp(300px,calc(100vh - 560px),500px)}
-    .oi{width:64px;height:64px;font-size:2.1rem;margin:-32px 0 0 -32px}
-    .heroPop{top:60px;font-size:4.2rem}.say{font-size:1.08rem;padding:12px 22px}
+    .say{font-size:1.08rem;padding:12px 22px}
     .tiles>.tile{padding:18px 6px 14px;font-size:1.03rem}.tiles>.tile .e{font-size:2.8rem}
     .stage{height:458px}.card{width:254px;height:380px;margin-left:-127px;top:32px}
     .art{height:176px;margin-top:58px}.art .main{font-size:7.4rem}.name{font-size:2.1rem}.rk{font-size:3rem}.ring{width:62px;height:62px}
@@ -469,6 +461,7 @@
   /* 폰을 가로로 눕혔을 때: 한 줄로 길게 늘어지지 않고 좌우로 나눠요 */
   @media (min-width:640px) and (max-height:520px) and (orientation:landscape){
     :root{--h0:40px;--hh:270px}
+    .plate{top:2%;height:78%}
     main{max-width:none;padding:calc(8px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 28px max(24px,env(safe-area-inset-left))}
     #s-lobby.on,#s-join.on,#s-wait.on,#s-pass.on,#s-hist.on{max-width:560px;margin-left:auto;margin-right:auto}
     .dock{position:static;padding:0;margin-top:10px}.dock::before{display:none}.dock>*{max-width:none}
@@ -484,6 +477,7 @@
     #s-res .dock,#s-res .rr{justify-content:center}
   }
   /* 큰 모니터(1080p 이상)에서는 전체를 키워서 작게 떠 보이지 않게 */
+  @media (min-width:1680px) and (min-height:920px){main{zoom:1.12}}
   @media (min-width:1680px) and (min-height:1040px){main{zoom:1.15}}
   @media (min-width:2200px) and (min-height:1250px){main{zoom:1.3}}
   /* 마우스가 있는 기기: 고르는 칸에 따뜻한 빛이 커서를 따라와요 */
@@ -499,6 +493,32 @@
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
   /* 느린 기기(.lite): 모양은 그대로 두고 계속 반복되는 움직임만 끔 */
   .lite :is(.orb,.wxico,.art .main,.art .acc){animation:none}
+  /* ===== 높이가 낮은 화면: 주요 버튼이 첫 화면 안에 들어오게 ===== */
+  @media (max-width:639px) and (max-height:700px){ /* 짧은 폰 */
+    .who{margin-top:6px}.who .mw{width:56px;height:70px}.bubble{padding:9px 14px;font-size:1rem}.bubble::before{top:26px}
+    .tray{margin-top:8px;padding:8px 12px}.slot{max-width:44px}.trayInfo{margin-top:6px}.seg{margin-top:8px}
+    .tiles{margin-top:10px}.tiles>.tile{padding:8px 4px 7px;gap:3px}.tiles>.tile .e{font-size:1.9rem}
+  }
+  @media (min-width:640px) and (max-height:520px) and (orientation:landscape){ /* 눕힌 폰 */
+    .who{margin-top:6px}.who .mw{width:48px;height:60px}.bubble{font-size:.88rem;padding:7px 10px}.bubble::before{top:22px}.bubble small{font-size:.8rem;margin-top:2px}
+    .seg{margin-top:6px}.tray{margin-top:6px;padding:8px 10px}.trayInfo{margin-top:6px}#s-pick .dock{margin-top:8px}
+    #s-res.on{grid-template-areas:"rhead nav" "stage why" "stage dock" "rr rr";grid-template-rows:auto auto auto auto}
+    #s-res .rhead{margin-top:4px}.stage{height:270px;margin:4px 0 0}.card{width:176px;height:246px;margin-left:-88px;top:8px}
+    .art{height:96px;margin-top:36px}.art .main{font-size:4.6rem}.name{font-size:1.45rem;margin-top:10px}.rk{font-size:1.9rem}.ring{width:46px;height:46px}
+    .card .tags{margin-top:4px;flex-wrap:nowrap}.card .tags span{padding:2px 6px;font-size:.76rem}
+    .why{margin-top:6px;max-height:204px;position:relative;top:0;padding-bottom:24px;-webkit-mask-image:linear-gradient(#000 calc(100% - 24px),transparent);mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}
+    #s-lobby .glass{display:grid;grid-template-columns:150px 1fr;column-gap:18px;align-items:center;margin-top:8px;padding:12px 16px}#lbM{grid-row:1/5;width:150px!important}
+    .msheet{width:min(100%,700px);display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-content:start}.mlabel{grid-column:1/-1}.wwrap{grid-row:2/7;width:356px;zoom:.62}.msheet .shareRow{margin-top:0} /* 카드 옆에 공유 버튼 */
+    .lbGuide{margin:0 0 8px;font-size:.98rem}#s-lobby .shareRow{margin-top:10px}#s-lobby .rstatus{margin-top:10px;padding:7px 14px;justify-self:center}#s-lobby .rhead{margin-top:2px!important}#s-lobby .dock{position:sticky;bottom:8px}
+  }
+  @media (min-width:640px) and (max-height:379px) and (orientation:landscape){.hl{margin-top:2px}.bento{margin-top:4px;gap:6px}.who{margin-top:0}.trayInfo{margin-top:2px}#s-res .rhead{margin-top:0}.why{max-height:182px}.stage{height:260px}#s-home .dock{padding-top:6px}}
+  @media (min-width:960px) and (max-height:720px){ /* 노트북의 낮은 창 */
+    #lbM{width:110px!important}#s-lobby .rhead{margin-top:0!important}.lbGuide{margin:6px 0 8px}#s-lobby :is(.rstatus,.shareRow,.dock){margin-top:10px}
+  }
+  @media (min-width:640px) and (max-width:959px) and (min-height:521px){ /* 태블릿 */
+    .slots{justify-content:flex-start;gap:14px}.dock:not(.stack){padding-inline:max(18px,calc(50% - 362px))}.dock:not(.stack)>.big:not(.sq){max-width:none}
+    #lbM{width:300px!important}#s-lobby .lbGuide{font-size:1.25rem;margin:22px 0}
+  }
 </style>
 <script>(function(){var n=navigator,done=0;function lite(){done=1;document.documentElement.classList.add("lite")}if((n.deviceMemory||8)<=2||(n.hardwareConcurrency||8)<=2)return lite();function measure(){if(done||document.hidden)return;var g=[],p=0;requestAnimationFrame(function step(t){if(p)g.push(t-p);p=t;if(g.length<40)requestAnimationFrame(step);else if(g.sort(function(a,b){return a-b})[20]>28)lite()})}addEventListener("load",function(){setTimeout(measure,800)});addEventListener("scroll",measure,{once:true,passive:true,capture:true})})()</script>
 </head>
@@ -509,7 +529,7 @@
 <div class="cloth"></div>
 <main>
   <header class="top">
-    <div class="brand"><img src="icons/icon-192.png" alt="" width="36" height="36">얌픽</div>
+    <button class="brand" id="home" aria-label="얌픽 처음 화면으로"><img src="icons/icon-96.png" alt="" width="36" height="36">얌픽</button>
     <div class="topr"><div class="chip" id="wxChip"></div>
       <button class="tbtn" id="histBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>기록</button>
       <button class="tbtn" id="setBtn" aria-expanded="false" aria-controls="setBox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>설정</button>
@@ -525,8 +545,7 @@
   <section class="screen on" id="s-home">
     <h1 class="hl">오늘 뭐먹지,<br><span>얌미랑 골라요!</span></h1>
     <div class="hero" id="hero">
-      <div class="orbit" id="orbit"></div>
-      <div class="plate" id="plate"><div class="mw" id="heroM"></div><div class="heroPop" id="heroE">🍜</div></div>
+      <div class="plate" id="plate" role="button" tabindex="0" aria-label="얌미에게 메뉴 추천받기" aria-describedby="say"><div class="mw" id="heroM"></div></div>
       <div class="say" id="say">얌미를 눌러보세요 👆</div>
     </div>
     <div class="bento">
@@ -555,7 +574,7 @@
   <section class="screen" id="s-lobby">
     <div class="rhead" style="margin-top:14px"><h2>친구를 초대하세요</h2></div>
     <div class="glass center">
-      <img id="lbM" src="icons/yummi-float.webp?v=2" alt="물에 누워 뭐 먹을지 고민하는 얌미" style="display:block;width:170px;max-width:100%;height:auto;margin:0 auto">
+      <img id="lbM" loading="lazy" src="icons/yummi-float.webp?v=2" alt="물에 누워 뭐 먹을지 고민하는 얌미" style="display:block;width:170px;max-width:100%;height:auto;margin:0 auto">
       <p class="lbGuide">아래 버튼으로 링크를 보내 주세요.<br>친구는 링크만 누르면 들어와요.</p>
       <div class="linkbox" id="lbLink"></div>
       <div class="shareRow">
@@ -563,7 +582,7 @@
         <button class="sbtn sm" id="lbSms"><i>✉️</i>문자</button>
         <button class="sbtn mo" id="lbCopy"><i>🔗</i>링크 복사</button>
       </div>
-      <div class="rstatus" id="lbStatus"><span class="dot"></span>친구를 기다리는 중…</div>
+      <div class="rstatus" id="lbStatus" role="status"><span class="dot"></span>친구를 기다리는 중…</div>
     </div>
     <p class="lochint note" style="margin-top:12px">최대 6명까지 함께할 수 있어요. 모두 고르면 결과가 모든 폰에 동시에 나와요. 기다리는 동안 먼저 골라도 돼요.</p>
     <div class="dock"><button class="big" id="lbGo">내 취향 고르러 가기 →</button><button class="big ghost sq" id="lbBack" aria-label="취소">✕</button></div>
@@ -584,7 +603,7 @@
       <div class="wbub" id="wtBub">저를 눌러보세요! 🐾</div>
       <div class="mw" id="wtM" style="width:210px;height:260px;margin:6px auto 0"></div>
       <div class="wcombo" id="wtCombo"></div>
-      <p id="wtTxt" style="margin-top:6px">기다리는 중…</p>
+      <p id="wtTxt" role="status" style="margin-top:6px">기다리는 중…</p>
       <p class="lochint" id="wtSub"></p>
       <div class="wprog"><i id="wtProg"></i></div><p class="lochint" id="wtFeed"></p>
       <div class="wlist" id="wtList"></div>
@@ -619,7 +638,7 @@
     <div class="load">
       <div class="mw" id="loadM" style="width:190px;height:228px;margin:0 auto 4px"></div>
       <div class="pot" id="pot"></div>
-      <p id="loadTxt">분석하는 중…</p>
+      <p id="loadTxt" role="status">분석하는 중…</p>
     </div>
   </section>
 
@@ -656,22 +675,24 @@
       </div>
     </div></div>
     <div class="shareRow" id="recvRow" style="display:none;grid-template-columns:1fr"><button class="big" id="recvGo">나도 해보기 🚀</button></div>
-    <div id="wNear"></div>
     <div class="shareRow" id="shareRow">
       <button class="sbtn kk" id="shKakao"><i>💬</i>카카오톡</button>
       <button class="sbtn sm" id="shSms"><i>✉️</i>문자</button>
       <button class="sbtn mo" id="shMore"><i>🖼️</i>이미지 공유</button>
     </div>
     <div class="mini" id="miniRow"><button id="shCopy">🔗 링크 복사</button><button id="shSave">⬇️ 이미지 저장</button></div>
+    <div id="wNear"></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div class="sr" id="sr" role="status"></div>
 <div class="conn" id="conn" role="status">🔌 연결이 끊겼어요 · 다시 연결하는 중…</div>
 
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still = () => document.documentElement.dataset.motion === 'off'; // 설정에서 '움직임'을 끈 상태
+const setHTML = (el, h) => { if (el._h !== h) { el._h = h; el.innerHTML = h; } }; // 같은 내용이면 다시 쓰지 않아요 (화면 낭독이 되풀이되지 않게)
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // 받침에 따라 은/는, 이/가, 을/를, 과/와 를 알맞게 붙여요
@@ -679,19 +700,19 @@ const hasBatchim = s => { const c = String(s).trim().slice(-1).charCodeAt(0); re
 const josa = (s, withB, noB) => s + (hasBatchim(s) ? withB : noB);
 // 실수로 누르면 곤란한 버튼: 3초 안에 한 번 더 눌러야 실행돼요
 function twice(b, msg) { clearTimeout(b._arm); if (b._arm) { b._arm = 0; return true; } toast(msg); b._arm = setTimeout(() => b._arm = 0, 3000); return false; }
-const LEAVE_MSG = '한 번 더 누르면 방에서 나가요', sureLeave = b => !ROOM || twice(b, LEAVE_MSG);
+let solo = null; // 한 폰 모드로 하는 중이면 그 판을 가리켜요
+const leaveMsg = () => ROOM ? '한 번 더 누르면 방에서 나가요' : '한 번 더 누르면 처음으로 가요. 고른 취향은 지워져요', sureLeave = b => !ROOM || twice(b, leaveMsg());
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); }
 
 // ---------- 마스코트 '얌미' (날씨·낮밤에 맞는 옷차림 8벌 중에서 골라 입어요) ----------
 // 일러스트 한 벌 = 한 장 (icons/yummi-<키>.png, 모두 같은 캔버스·같은 발 위치라서 갈아입어도 자리가 그대로예요)
-const YUMMI = 'icons/yummi.webp?v=3'; // 앱 아이콘·OG 이미지용 기본 모습
 const OUT = {
   clearD:{ n:'베레모 + 체크 손수건', w:'sun' },  hotD:{ n:'밀짚 챙모자 + 선글라스 + 손풍기', w:'sun' },
   rainD:{ n:'노란 우비 + 우산', w:'rain' },      windD:{ n:'민트 후드 + 마스크 + 고글', w:'cloud' },
   starN:{ n:'별무늬 가디건 + 랜턴', w:'night' }, rainN:{ n:'투명 우비 + 우산', w:'rain' },
-  snowN:{ n:'빨간 비니 + 목도리', w:'snow' },     fogN:{ n:'트렌치코트 + 따뜻한 차', w:'cloud' }
+  snowN:{ n:'빨간 비니 + 목도리', w:'snow' },     fogN:{ n:'트렌치코트', w:'cloud' }
 };
-const OUTV = 5, outSrc = o => `icons/yummi-${OUT[o] ? o : 'clearD'}.webp?v=${OUTV}`;
+const OUTV = 6, outSrc = o => `icons/yummi-${OUT[o] ? o : 'clearD'}.webp?v=${OUTV}`;
 const OUT_OF_WX = { sun:'clearD', cloud:'fogN', rain:'rainD', snow:'snowN', night:'starN' }; // 예전 링크·기기에서 온 날씨 → 가장 가까운 옷
 // 오늘 날씨 → 얌미의 옷: 비(낮/밤) > 눈·한파 > 미세먼지·강풍 > 더위 > 안개·선선 > 맑음(낮/밤)
 function outfitKey() {
@@ -737,7 +758,7 @@ function mascot(o = outfitKey(), href, full, ex, faceHref) {
     <g class="fx fx-happy"><text x="318" y="74" font-size="34">💖</text><text x="66" y="96" font-size="26">✨</text><text x="340" y="212" font-size="24">✨</text></g>
     <g class="fx fx-wow"><text x="316" y="72" font-size="42">❗</text><text x="66" y="96" font-size="26">✨</text></g>
     <g class="fx fx-sad"><text x="318" y="76" font-size="30">💧</text></g>
-    <g class="fx fx-think"><text x="300" y="60" font-size="46">💭</text><text x="320" y="44" font-size="20">🍜</text></g>
+    <g class="fx fx-think"><text x="300" y="60" font-size="46">💭</text></g>
   </g></svg>`;
 }
 function setMood(el, mood, ms = 1000) {
@@ -785,7 +806,7 @@ const SUBS = [
     ['asian','🥢','아시안','쌀국수 팟타이 분짜 반미 똠얌꿍 월남쌈 나시고렝 인도_커리 케밥 카오팟 푸팟퐁커리 미고렝 락사 쏨땀 탄두리치킨 비리야니 치킨라이스 분보후에 팔라펠 반세오 팟카파오 그린커리 버터치킨커리 사테 바쿠테 팟씨유 짜조 샤와르마 나시르막']]],
 ];
 const SUBL = SUBS.flatMap(g => g[1]), ALLT = [...TAGS, ...SUBL.map(x => x.slice(0, 3))];
-const TN = Object.fromEntries(ALLT.map(t => [t[0], t[2]]));
+const TN = Object.fromEntries(ALLT.map(t => [t[0], t[2]])), has = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k), isTag = k => has(TN, k);
 // w: warm=추울 때 좋음 / cool=더울 때 좋음, r: 비 오는 날 인기
 const ART = {
   ttk: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sc" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#ff8a55"/><stop offset="1" stop-color="#d93a1c"/></radialGradient><linearGradient id="rk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf3"/><stop offset="1" stop-color="#ffd8c4"/></linearGradient><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eadccf"/></linearGradient></defs><ellipse cx="50" cy="90" rx="38" ry="5" fill="rgba(0,0,0,.16)"/><path d="M8 52 Q10 90 50 91 Q90 90 92 52Z" fill="url(#bw)" stroke="#d9c6b4" stroke-width="2"/><ellipse cx="50" cy="52" rx="42" ry="21" fill="#fff" stroke="#d9c6b4" stroke-width="2"/><ellipse cx="50" cy="53" rx="36" ry="16.5" fill="url(#sc)"/><g stroke="#e0775a" stroke-width="1.2"><rect x="22" y="44" width="26" height="11" rx="5.5" fill="url(#rk)" transform="rotate(-18 35 49)"/><rect x="48" y="40" width="26" height="11" rx="5.5" fill="url(#rk)" transform="rotate(12 61 45)"/><rect x="60" y="52" width="24" height="11" rx="5.5" fill="url(#rk)" transform="rotate(-14 72 57)"/><rect x="26" y="56" width="26" height="11" rx="5.5" fill="url(#rk)" transform="rotate(8 39 61)"/><rect x="46" y="55" width="24" height="11" rx="5.5" fill="url(#rk)" transform="rotate(-24 58 60)"/></g><path d="M18 52 l12 -4 l-3 11 z" fill="#f5b85a" stroke="#d28a2c" stroke-width="1.2" stroke-linejoin="round"/><path d="M70 44 l12 4 l-10 7 z" fill="#f5b85a" stroke="#d28a2c" stroke-width="1.2" stroke-linejoin="round"/><g fill="none" stroke="#5cc45c" stroke-width="2.4"><circle cx="42" cy="50" r="2.4"/><circle cx="66" cy="49" r="2.4"/><circle cx="52" cy="64" r="2.4"/><circle cx="30" cy="62" r="2.4"/></g><g fill="#fff3d6"><circle cx="38" cy="47" r="1"/><circle cx="56" cy="45" r="1"/><circle cx="70" cy="58" r="1"/><circle cx="46" cy="62" r="1"/><circle cx="62" cy="57" r="1"/></g><path d="M40 28 q-4 -6 0 -12 M52 26 q-4 -6 0 -12 M64 28 q-4 -6 0 -12" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3" stroke-linecap="round"/></svg>`,
@@ -1258,6 +1279,7 @@ const isLite = () => document.documentElement.classList.contains('lite');
 let bgOdd = false;
 function bgLoop() {
   if (isLite() && (bgOdd = !bgOdd)) return requestAnimationFrame(bgLoop); // 느린 기기에서는 두 번에 한 번만 그려요
+  if (document.querySelector('main').inert) return requestAnimationFrame(bgLoop); // 1등 창이 덮고 있으면 쉬어요
   bx.clearRect(0, 0, BW, BH);
   if (bgKind() !== bmode) seed();
   for (const p of P) {
@@ -1384,44 +1406,65 @@ const SFX = {
 addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('button:not(:disabled), .card, .nitem, .nbtn a, #wtM, #passM')) SFX.tap(); }, true);
 function toggleMute() { MUTED = !MUTED; try { localStorage.setItem('dp_mute', MUTED ? '1' : '0'); } catch (e) {} if (!MUTED) SFX.pop(); }
 
-// ---------- 홈: 얌미 + 돌아가는 음식 궤도 ----------
+// ---------- 홈: 얌미와 놀기 (콕 누르면 메뉴 추천 · 머리를 문지르면 쓰다듬기 · 옆으로 당기면 말랑하게 늘어나요) ----------
 $('#heroM').innerHTML = mascot();
-const hero = $('#hero'), plate = $('#plate'), orbit = $('#orbit');
-const OFOOD = ['🍕','🍣','🍗','🥟','🍔','🌮','🍜'];
-orbit.innerHTML = OFOOD.map(e => `<div class="oi">${e}</div>`).join('');
-const oitems = [...orbit.children]; let oang = 0, ovel = .008, hw = 0, hh = 0;
-const heroSize = () => { hw = hero.clientWidth; hh = hero.clientHeight; }; // 매 프레임 재지 않고 크기가 바뀔 때만
-heroSize(); if (window.ResizeObserver) new ResizeObserver(heroSize).observe(hero); else addEventListener('resize', heroSize);
-function orbitLoop() {
-  if ($('#s-home').classList.contains('on')) {
-    if (!still()) { ovel += (.008 - ovel) * .03; oang += ovel; }
-    const rx = Math.min(hh * .42, hw * .36), ry = hh * .04, cy = hh * .1; // 머리 위쪽 띠에서만 돌아서 문구를 가리지 않아요
-    oitems.forEach((el, i) => {
-      const a = oang + i * 6.2832 / oitems.length, s = Math.sin(a);
-      el.style.transform = `translate(${Math.cos(a) * rx}px,${cy + s * ry}px) scale(${.78 + .3 * (s + 1) / 2})`;
-      el.style.zIndex = s > 0 ? 8 : 2; el.style.opacity = s > 0 ? 1 : .75;
-    });
-  }
-  requestAnimationFrame(orbitLoop);
+const hero = $('#hero'), plate = $('#plate'), heroSay = t => { $('#say').textContent = t; }, any = a => a[Math.random() * a.length | 0];
+const PET = ['히히, 거기예요 거기 ☺️', '쓰다듬어 주니까 기분 좋아요', '한 번만 더 해 주세요!'], PULL = ['으아아, 늘어나요!', '저 떡 아니에요!', '뿅! 돌아왔어요'];
+let pull = 0, pullV = 0, drag = null, springing = false, touched = false;
+function drawPull() {
+  const a = Math.min(1, Math.abs(pull) / 90), p = plate.style;
+  p.setProperty('--sk', (-pull * .16).toFixed(2) + 'deg'); p.setProperty('--sx', (1 + a * .1).toFixed(3)); p.setProperty('--sy', (1 - a * .06).toFixed(3));
 }
-orbitLoop();
-let lastX = null;
-hero.addEventListener('pointerdown', e => { lastX = e.clientX; });
-addEventListener('pointerup', () => { lastX = null; });
+function spring() { // 손을 떼면 용수철처럼 흔들리다 멈춰요. 멈추면 화면 계산도 끝나요
+  if (springing) return; springing = true; plate.classList.add('free'); let last = 0;
+  requestAnimationFrame(function step(t) {
+    if (drag) { springing = false; return; }
+    const dt = last ? Math.min(.032, (t - last) / 1000) : .016; last = t;
+    pullV += (-260 * pull - 9 * pullV) * dt; pull += pullV * dt;
+    if (Math.abs(pull) < .3 && Math.abs(pullV) < 4) { pull = pullV = 0; springing = false; plate.classList.remove('free'); return drawPull(); }
+    drawPull(); requestAnimationFrame(step);
+  });
+}
+function suggest(x, y) { // 오늘 날씨에 어울리는 메뉴를 말풍선으로 알려 줘요
+  const m = MENUS.map(q => [q, weatherFit(q).s + Math.random() * 2.4]).sort((a, b) => b[1] - a[1])[0][0];
+  touched = true; heroSay(`${WXPICK[wxKey()]} ${m.n} 어때요? 🤤`); hop($('#heroM')); setMood(hero, 'happy', 1200);
+  burst(x, y, ['✨', '💖'], 6); tick(500 + Math.random() * 400);
+}
+plate.addEventListener('pointerdown', e => {
+  if (e.button) return; const b = plate.getBoundingClientRect();
+  drag = { id:e.pointerId, x:e.clientX, at:e.clientX, dir:0, turns:0, far:0, petAt:0, head:e.clientY < b.top + b.height * .55 }; touched = true;
+});
+addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, st = e.clientX - drag.at; drag.far = Math.max(drag.far, Math.abs(dx));
+  if (Math.abs(st) > 10) { const d = Math.sign(st); if (drag.dir && d !== drag.dir) drag.turns++; drag.dir = d; drag.at = e.clientX; }
+  if (drag.head && drag.turns > 1 && Date.now() - drag.petAt > 900) { // 머리 위에서 두 번 넘게 왔다 갔다 하면 쓰다듬기
+    if (!drag.petAt) heroSay(any(PET)); drag.petAt = Date.now(); setMood(hero, 'happy', 1500); SFX.squeak(); burst(e.clientX, e.clientY, ['💖'], 3);
+  }
+  if (!still()) { plate.classList.add('free'); pull = clamp(dx * (drag.petAt ? .35 : 1), -110, 110); drawPull(); }
+});
+function drop(e) {
+  if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; plate._dragged = d.far > 8;
+  if (!d.petAt && d.far > 45 && !still()) { heroSay(any(PULL)); setMood(hero, 'wow', 700); SFX.squeak(); }
+  if (pull) spring();
+}
+addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+plate.onclick = e => { if (plate._dragged) { plate._dragged = false; return; } suggest(e.clientX, e.clientY); };
+plate.onkeydown = e => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); const b = plate.getBoundingClientRect(); suggest(b.left + b.width / 2, b.top + b.height / 2); };
+plate.addEventListener('dragstart', e => e.preventDefault());
 hero.addEventListener('pointermove', e => {
   const b = hero.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
   plate.style.setProperty('--hy', x * 30 + 'deg'); plate.style.setProperty('--hx', -y * 30 + 'deg');
-  if (lastX !== null) { ovel = clamp(ovel + (e.clientX - lastX) * .004, -.25, .25); lastX = e.clientX; } // 손가락으로 돌려요
 });
 hero.addEventListener('pointerleave', () => { plate.style.setProperty('--hx', '0deg'); plate.style.setProperty('--hy', '0deg'); });
-plate.onclick = e => {
-  const m = MENUS.map(x => [x, weatherFit(x).s + Math.random() * 2.4]).sort((a, b) => b[1] - a[1])[0][0]; // 오늘 날씨에 어울리는 메뉴를 골라줘요
-  const pop = $('#heroE'); pop.innerHTML = artHTML(m); pop.classList.remove('go'); void pop.offsetWidth; pop.classList.add('go');
-  $('#say').textContent = `${WXPICK[wxKey()]} ${m.n} 어때요? 🤤`;
-  hop($('#heroM')); setMood(hero, 'happy', 1200);
-  burst(e.clientX, e.clientY, [m.e, m.a, '✨', '💖'], 9); tick(500 + Math.random() * 400);
-};
-orbit.addEventListener('click', e => { const o = e.target.closest('.oi'); if (!o) return; ovel = .18; burst(e.clientX, e.clientY, [o.textContent, '✨'], 6); tick(700); setMood(hero, 'wow', 700); });
+// 가만히 두면 혼자 윙크하며 살짝 흔들려요. 아직 안 만져 봤다면 노는 방법을 알려 줘요
+let idleN = 0;
+setInterval(() => {
+  if (document.hidden || drag || springing || !onScreen('s-home')) return; idleN++;
+  if (!touched && idleN % 2) heroSay(idleN % 4 === 1 ? '저를 콕 눌러 보세요, 메뉴를 추천해요!' : '머리를 쓰다듬거나 옆으로 당겨 보세요');
+  if (still() || isLite()) return;
+  const m = hero.querySelector('.mascot'); m.dataset.ex = 'wink'; setTimeout(() => { if (m.dataset.ex === 'wink') m.dataset.ex = exprKey(); }, 900);
+  pullV = (idleN % 2 ? 1 : -1) * 170; spring();
+}, 6000);
 
 // ---------- 취향 선택 (좋아요 최대 5개 · 싫어요 최대 3개) ----------
 const MAXL = 5, MAXN = 3;
@@ -1454,7 +1497,10 @@ function saveHist(r) { // 같은 결과 화면에서 룰렛으로 바뀌면 같�
   histSaveAll(h);
 }
 let who = 0, mode = 'like', ROOM = null, resWx = { w:'sun', t:'', o:'clearD' };
-function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); document.body.dataset.s = id; window.scrollTo({top:0}); if (ROOM && id !== 's-hist') { ROOM.stage = id; persist(); } }
+const refocus = q => requestAnimationFrame(() => { if (document.activeElement === document.body) $(q)?.focus({ preventScroll:true }); }); // 누른 버튼이 사라졌을 때 키보드 위치를 이어 줘요
+function show(id) { const from = document.body.dataset.s; document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); document.body.dataset.s = id; window.scrollTo({top:0});
+  if (from && from !== id) { const s = $('#' + id); s.tabIndex = -1; s.focus({ preventScroll:true }); }
+  if (ROOM && id !== 's-hist') { ROOM.stage = id; persist(); } }
 let pickMsg = '';
 const LIKE_MSG = { spicy:'오, 매콤한 게 당기는군요! 🌶️', soup:'따끈한 국물 좋죠 🍲', meat:'고기 앞에선 다 친구예요 🥩', noodle:'후루룩 면 좋아요 🍜', rice:'역시 밥심이죠 🍚', light:'가볍게 먹고 싶은 날이군요 🥗',
   heavy:'든든하게 먹어요! 💪', seafood:'바다 맛이 땡기는군요 🦐', fried:'바삭한 건 진리예요 🍗', western:'양식 분위기 내봐요 🍝', korean:'한식이 최고죠 🥘', japan:'깔끔한 일식 좋아요 🍣',
@@ -1465,12 +1511,12 @@ const NOPE_MSG = { spicy:'매운 건 빼 드릴게요 🙅', soup:'국물은 패
   jjigae:'찌개류는 빼 드릴게요', gukbap:'국밥은 오늘 패스!', bokkeum:'볶음·조림은 제외할게요', grill:'구이는 빼고 갈게요', bunsik:'분식은 건너뛸게요', pork:'돼지고기는 빼 드릴게요', beef:'소고기는 제외할게요', chicken:'닭 요리는 빼고 갈게요',
   chinese:'중식은 제외할게요', sushi:'회·초밥은 빼 드릴게요 🐟', don:'덮밥류는 제외할게요', pasta:'파스타는 빼 드릴게요', burger:'버거·샌드위치는 제외할게요', asian:'아시안은 오늘 패스!', bibim:'비빔밥류는 제외할게요', coldn:'차가운 면은 빼 드릴게요', brothn:'국물 면은 제외할게요', salad:'샐러드는 패스할게요' };
 const FULL_MSG = ['꽉 찼어요! 이제 다음으로 가요 🎉', '완벽해요! 취향이 확실하네요 😎', '5개 다 골랐네요, 기대하세요 ✨'];
-function say(msg) { pickMsg = msg; renderPick(true); clearTimeout(say._t); say._t = setTimeout(() => { pickMsg = ''; if (onScreen('s-pick')) renderPick(true); }, 2600); }
+function say(msg) { pickMsg = msg; $('#sr').textContent = msg; renderPick(true); clearTimeout(say._t); say._t = setTimeout(() => { pickMsg = ''; if (onScreen('s-pick')) renderPick(true); }, 2600); }
 function renderPick(keepM) {
   $('#steps').innerHTML = ROOM ? '<i class="on"></i>' : [0,1].map(i => `<i class="${i<=who?'on':''}"></i>`).join('');
   if (!keepM) { $('#pM').innerHTML = mascot(); pickMsg = ''; }
   const n = likes[who].size, me = esc(names[who]), other = esc(names[1 - who] || '친구');
-  $('#bubble').innerHTML = (pickMsg || (n === 0 ? `${W.temp === null ? '오늘' : WXASK[wxKey()]}<br>${['나', '방장'].includes(names[who]) ? '' : `<b>${me}</b>님, `}뭐가 당겨요? (5개까지)` : n < MAXL ? `좋아요! 더 골라도 돼요 (${n}/${MAXL})` : FULL_MSG[0]))
+  $('#bubble').innerHTML = (pickMsg || (n === 0 ? `${W.temp === null ? '오늘' : WXASK[wxKey()]}<br>${['나', '방장'].includes(names[who]) ? '' : `<b>${me}</b>님, `}뭐가 당겨요? (1~5개)` : n < MAXL ? `좋아요! 더 골라도 돼요 (${n}/${MAXL})` : FULL_MSG[0]))
     + (ROOM ? `<small>🔒 다른 사람들은 결과가 나올 때까지 내 선택을 볼 수 없어요</small>` : `<small>🙈 ${josa(other, '은', '는')} 화면을 볼 수 없어요</small>`);
   const sl = $('#slots'); if (!sl.children.length) sl.innerHTML = '<button class="slot" disabled></button>'.repeat(MAXL);
   [...sl.children].forEach((b, i) => { const k = [...likes[who]][i] || '', t = ALLT.find(x => x[0] === k); if (b.dataset.k === k) return;
@@ -1485,14 +1531,14 @@ function renderPick(keepM) {
   box.querySelectorAll('.tile').forEach(b => { const k = b.dataset.k, st = likes[who].has(k) ? 'like' : nopes[who].has(k) ? 'nope' : ''; if (b.dataset.st === st) return;
     b.dataset.st = st; b.classList.toggle('like', st === 'like'); b.classList.toggle('nope', st === 'nope'); b.firstChild.textContent = st === 'like' ? '♥' : '✕';
     b.setAttribute('aria-pressed', !!st); b.setAttribute('aria-label', TN[k] + (st === 'like' ? ', 좋아요' : st === 'nope' ? ', 싫어요' : '')); });
-  $('#seg').dataset.m = mode; document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+  $('#seg').dataset.m = mode; document.querySelectorAll('#seg button').forEach(b => { b.classList.toggle('on', b.dataset.m === mode); b.setAttribute('aria-pressed', b.dataset.m === mode); });
   $('#pNext').disabled = n === 0;
-  $('#pNext').textContent = ROOM ? '✅ 선택 완료' : who === 0 ? `${names[1]}에게 넘기기 →` : '🔍 메뉴 분석하기';
+  $('#pNext').textContent = n === 0 ? '😋 좋아요를 1개 이상 골라 주세요' : ROOM ? '✅ 선택 완료' : who === 0 ? `${names[1]}에게 넘기기 →` : '🔍 메뉴 분석하기';
   if (ROOM) persist();
 }
 let subOpen = false;
 function pickTile(e) {
-  if (e.target.closest('#subTog')) { subOpen = !subOpen; renderPick(true); if (subOpen) $('#subTog').scrollIntoView({ block:'start', behavior:'smooth' }); return; }
+  if (e.target.closest('#subTog')) { subOpen = !subOpen; renderPick(true); refocus('#subTog'); if (subOpen) $('#subTog').scrollIntoView({ block:'start', behavior:'smooth' }); return; }
   const b = e.target.closest('.tile'); if (!b) return;
   const k = b.dataset.k, mine = mode === 'like' ? likes[who] : nopes[who], other = mode === 'like' ? nopes[who] : likes[who], max = mode === 'like' ? MAXL : MAXN;
   if (mine.has(k)) { mine.delete(k); tick(380); setMood($('#pM'), 'idle', 300); pickMsg = ''; }
@@ -1512,8 +1558,8 @@ function pickTile(e) {
 }
 $('#tiles').onclick = pickTile;
 $('#seg').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; tick(mode === 'like' ? 600 : 300); renderPick(true); };
-$('#slots').onclick = e => { const s = e.target.closest('.slot[data-k]'); if (!s) return; likes[who].delete(s.dataset.k); tick(380); renderPick(true); };
-$('#nopeRow').onclick = e => { const s = e.target.closest('[data-k]'); if (!s) return; nopes[who].delete(s.dataset.k); tick(380); renderPick(true); };
+$('#slots').onclick = e => { const s = e.target.closest('.slot[data-k]'); if (!s) return; likes[who].delete(s.dataset.k); tick(380); renderPick(true); refocus('#seg .on'); };
+$('#nopeRow').onclick = e => { const s = e.target.closest('[data-k]'); if (!s) return; nopes[who].delete(s.dataset.k); tick(380); renderPick(true); refocus('#seg .on'); };
 $('#pM').onclick = () => { hop($('#pM')); setMood($('#pM'), 'happy', 900); tick(700); };
 $('#passM').onclick = () => { hop($('#passM')); SFX.squeak(); setMood($('#passM'), 'wow', 800); setTimeout(() => setMood($('#passM'), 'happy', 99999), 850); };
 $('#passGo').onclick = () => { who = 1; mode = 'like'; renderPick(); show('s-pick'); tick(500); };
@@ -1521,7 +1567,7 @@ $('#start').onclick = e => {
   if ($('#n1card').style.display === 'none') { // 한 폰 모드: 처음 누르면 친구 이름 칸을 보여주고, 한 번 더 누르면 시작해요
     $('#n1card').style.display = ''; $('#n0card').classList.remove('span2'); $('#start').textContent = '📱 이 이름으로 시작하기'; $('#n1').focus(); $('#n1').select(); return;
   }
-  leaveRoom(); setPeople(2);
+  leaveRoom(); setPeople(2); solo = {}; guardOn();
   names[0] = $('#n0').value.trim() || '나'; names[1] = $('#n1').value.trim() || '친구';
   if (names[0] === names[1]) names[1] += '2';
   who = 0; mode = 'like'; likes.forEach(s => s.clear()); nopes.forEach(s => s.clear());
@@ -1540,7 +1586,7 @@ $('#pNext').onclick = async () => {
   if (who === 0) { // 친구 화면으로 바로 넘어가면 내 선택이 보여요. 폰을 건넬 시간을 주고, 누르면 시작해요
     $('#passM').innerHTML = mascot(); setMood($('#passM'), 'happy', 99999); SFX.join(); tick(500);
     const hon = n => esc(n === '나' || n === '친구' ? n : n + '님'); $('#passTxt').innerHTML = `${hon(names[0])} 선택 완료! ✅<br>이제 ${hon(names[1])} 차례예요 📱`; $('#passGo').textContent = `🙋 ${names[1]}예요, 시작할게요`; show('s-pass'); return; }
-  await analyzing(); compute(); show('s-res'); reveal();
+  const run = solo; await analyzing(); if (solo !== run) return; compute(); show('s-res'); reveal();
 };
 
 // ---------- 점수 계산 ----------
@@ -1567,6 +1613,7 @@ function timeFit(m, hr = new Date().getHours()) {
 const pScore = (p, m) => { const w = likes[p].size <= 3 ? 3 : 9 / likes[p].size;
   return m.t.reduce((a, t) => a + (likes[p].has(t) ? w : 0) - (nopes[p].has(t) ? 6 : 0), 0); };
 let R = [], POOL = [], cur = 0, busy = false, winner = null; // POOL: TOP5에 못 든 후보(점수순). '이 메뉴 빼기'로 하나씩 채워 넣어요
+let maxTotal = 0; const pctOf = t => maxTotal > 0 ? Math.max(30, Math.round(t / maxTotal * 97)) : 50;
 function compute(rc, avoid = []) { // rc: 다른 사람 기기에서 알려준 '최근 먹은 메뉴' (이름 → 며칠 전)
   const seen = seenLoad().flat(), rec = { ...recentMap() }; if (rc) for (const k in rc) if (rec[k] === undefined || rc[k] < rec[k]) rec[k] = rc[k];
   const N = names.length;
@@ -1578,10 +1625,11 @@ function compute(rc, avoid = []) { // rc: 다른 사람 기기에서 알려준 '
   const pick = []; // 같은 그림(이모지)의 메뉴가 TOP5에 몰리면 카드가 똑같아 보여서, 두 번째부터는 살짝 감점해서 뽑아요
   while (pick.length < 5) { const c = raw.filter(r => !pick.includes(r)).map(r => ({ r, v:r.total - 1.4 * pick.filter(q => q.m.e === r.m.e).length - 0.9 * pick.filter(q => q.m.t[0] === r.m.t[0]).length })).sort((a, b) => b.v - a.v)[0].r; pick.push(c); }
   POOL = raw.filter(r => !pick.includes(r));
+  pick.sort((a, b) => b.total - a.total); // 고를 때만 감점하고, 순위는 %와 같은 점수로 매겨요
   raw.length = 0; raw.push(...pick);
   try { localStorage.setItem(SEENK, JSON.stringify([pick.map(r => r.m.n), ...seenLoad()].slice(0, 3))); } catch (e) {}
-  const max = Math.max(...raw.map(r => r.total));
-  R = raw.map(r => ({ ...r, pct: max > 0 ? Math.max(30, Math.round(r.total / max * 97)) : 50, reasons: reasons(r) }));
+  maxTotal = raw[0].total;
+  R = raw.map(r => ({ ...r, pct:pctOf(r.total), reasons: reasons(r) }));
   resWx = { w:wxOf(), t:wxText(), o:outfitKey() }; resId = Date.now();
   setupResult();
 }
@@ -1595,19 +1643,19 @@ function setupResult() {
   renderStage(); place();
 }
 function reasons(r) {
-  const out = [], m = r.m, n = names.length, N = i => esc(names[i]);
+  const out = [], m = r.m, n = names.length, N = i => names[i]; // 글자 그대로예요. 화면에 넣을 때 esc를 씌워요
   const lst = (ks, a, b) => `${ks.map(k => `‘${TN[k]}’`).join(', ')}${a ? (hasBatchim(TN[ks[ks.length - 1]]) ? a : b) : ''}`; // 목록 + 조사
   if (r.w.why) out.push({i: W.rain && m.r ? '🌧️' : W.kind==='hot' ? '☀️' : W.kind==='mild' ? '🌤️' : '🌡️', t: r.w.why});
   const hit = names.map((_, p) => m.t.filter(t => likes[p].has(t)));
   const all = m.t.filter(t => likes.every(s => s.has(t))), who_ = hit.map((h, p) => h.length ? p : -1).filter(p => p >= 0);
   if (all.length) out.push({i:'🤝', t:`${n === 2 ? `${josa(N(0), '과', '와')} ${N(1)} 모두` : '모두가'} ${lst(all, '을', '를')} 골랐어요. 의견이 일치해요!`});
   else if (who_.length === n) out.push({i:'⚖️', t: n === 2 ? `${josa(N(0), '은', '는')} ${lst(hit[0])}, ${josa(N(1), '은', '는')} ${lst(hit[1], '을', '를')} 골라서 둘의 취향을 모두 챙길 수 있어요.`
-    : `한 명도 빠짐없이 취향이 담겼어요. ${names.map((nm, p) => `${esc(nm)}(${hit[p].map(k => TN[k]).join('·')})`).join(', ')}` });
+    : `한 명도 빠짐없이 취향이 담겼어요. ${names.map((nm, p) => `${nm}(${hit[p].map(k => TN[k]).join('·')})`).join(', ')}` });
   else if (who_.length === 1) out.push({i:'😋', t:`${josa(N(who_[0]), '이', '가')} 고른 ${hit[who_[0]].map(k => `‘${TN[k]}’`).join(', ')} 메뉴예요.`});
   else if (who_.length > 1) out.push({i:'😋', t:`${who_.map(N).join(', ')}의 취향이 담긴 메뉴예요. (${[...new Set(who_.flatMap(p => hit[p]))].map(k => `‘${TN[k]}’`).join(', ')})`});
   else out.push({i:'🧭', t:`취향이 서로 달라서, ${n === 2 ? '둘 다' : '모두가'} 거부감 없이 먹을 수 있는 메뉴를 골랐어요.`});
   names.forEach((_, p) => { const h = m.t.filter(t => nopes[p].has(t)); if (h.length) out.push({i:'⚠️', t:`${josa(N(p), '은', '는')} ${lst(h, '을', '를')} 피하고 싶다고 했어요. 다른 점수가 높아서 추천됐어요.`, warn:true}); });
-  if (r.recent !== undefined) out.push({i:'🗓️', t: r.recent === 0 ? '오늘 이미 드신 메뉴예요. 그래도 점수가 높아서 올라왔어요.' : `${r.recent}일 전에 드신 메뉴라 점수를 낮췄는데도 올라왔어요.`, warn:true});
+  if (r.recent !== undefined) out.push({i:'🗓️', t: r.recent === 0 ? '오늘 이미 나온 메뉴예요. 그래도 점수가 높아서 올라왔어요.' : `${r.recent}일 전에 나온 메뉴라 점수를 낮췄는데도 올라왔어요.`, warn:true});
   out.push({i:'💬', t:m.d});
   return out;
 }
@@ -1649,7 +1697,7 @@ function renderWhy(fate) {
       <div class="meter"><b>🌤️ 날씨</b><div class="tr"><i data-w="${w}"></i></div></div>
       ${r.sc.map((v, i) => `<div class="meter"><b>${esc(names[i] || '')}</b><div class="tr"><i data-w="${clamp(Math.round((v + 3) / 12 * 100), 8, 100)}" style="background:${MCOL[i % MCOL.length]}"></i></div></div>`).join('')}
     </div>
-    <div class="msgs">${r.reasons.map((x, i) => `<div class="msg ${x.warn?'warn':''}" style="animation-delay:${i * .08}s"><div class="ic">${x.i}</div><div class="tx">${x.t}</div></div>`).join('')}</div>${POOL.length && (!ROOM || ROOM.role === 'host') ? '<button class="drop" id="dropBtn">🙅 이 메뉴 빼기</button>' : ''}${nearHTML(r.m)}`;
+    <div class="msgs">${r.reasons.map((x, i) => `<div class="msg ${x.warn?'warn':''}" style="animation-delay:${i * .08}s"><div class="ic">${esc(x.i)}</div><div class="tx">${esc(x.t)}</div></div>`).join('')}</div>${POOL.length && (!ROOM || ROOM.role === 'host') ? '<button class="drop" id="dropBtn">🙅 이 메뉴 빼기</button>' : ''}${nearHTML(r.m)}`;
   nearFill(r.m, el.querySelector('.near'));
   setMood($('#wM'), fate || cur === 0 ? 'happy' : 'idle', 1600);
   requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('.tr i').forEach(i => i.style.width = i.dataset.w + '%')));
@@ -1660,17 +1708,17 @@ function showSwapped() {
   cur = Math.min(cur, R.length - 1); place(); renderWhy();
   if (winner && !R.some(r => r.m.n === winner.m.n)) { winner = null; closeWinner(); setTimeout(() => announce(R[0]), 400); } // 뽑힌 메뉴를 뺐다면 새 1위를 바로 발표해요
 }
-function dropCard() { // 지금 보는 카드를 빼고, 다음 후보를 맨 끝(5위)에 넣어요. 방에서는 방장만 할 수 있어요
+function dropCard() { // 지금 보는 카드를 빼고, 다음 후보를 점수에 맞는 자리에 넣어요. 방에서는 방장만 할 수 있어요
   if (busy || !POOL.length || (ROOM && ROOM.role !== 'host')) return;
-  const out = R[cur].m.n, rest = R.filter((_, i) => i !== cur), max = Math.max(...R.map(r => r.total));
+  const out = R[cur].m.n, rest = R.filter((_, i) => i !== cur);
   const best = POOL.map(r => ({ r, v:r.total - 1.4 * rest.filter(q => q.m.e === r.m.e).length - 0.9 * rest.filter(q => q.m.t[0] === r.m.t[0]).length })).sort((a, b) => b.v - a.v)[0].r;
   POOL.splice(POOL.indexOf(best), 1);
-  R = [...rest, { ...best, pct: max > 0 ? Math.max(30, Math.round(best.total / max * 97)) : 50, reasons: reasons(best) }];
+  R = [...rest, { ...best, pct:pctOf(best.total), reasons: reasons(best) }].sort((a, b) => b.total - a.total);
   SFX.nope(); toast(`‘${out}’ 빼고 ‘${best.m.n}’ 넣었어요`); showSwapped();
   if (ROOM) { ROOM.rev = (ROOM.rev || 0) + 1; setMe({ res:resPayload(out) }); }
 }
-$('#why').addEventListener('click', e => { if (e.target.closest('#dropBtn')) dropCard(); });
-function go(i, fate, quiet) { cur = (i + R.length) % R.length; place(); if (!quiet) { renderWhy(fate); tick(520 + cur * 40, .05); } }
+$('#why').addEventListener('click', e => { if (e.target.closest('#dropBtn')) { dropCard(); refocus('#next'); } });
+function go(i, fate, quiet) { cur = (i + R.length) % R.length; place(); if (!quiet) { $('#sr').textContent = `${cur + 1}위 ${R[cur].m.n}, ${R[cur].pct}%`; renderWhy(fate); tick(520 + cur * 40, .05); } }
 $('#prev').onclick = () => !busy && go(cur - 1);
 $('#next').onclick = () => !busy && go(cur + 1);
 addEventListener('keydown', e => {
@@ -1701,9 +1749,13 @@ async function reveal() {
     SFX.reveal(i + 1); await wait(i === 0 ? 800 : 650);
   }
   renderWhy(); busy = false; $('#spin').disabled = false; $('#trophy').disabled = false; $('#reroll').disabled = false;
-  announce(R[0]);
+  settle(R[0]);
 }
-function announce(r) { if (!onScreen('s-res')) return; winner = r; SFX.win(); saveHist(r); setTimeout(() => onScreen('s-res') && openWinner(buildWinner(r)), 500); }
+function settle(r) { const q = ROOM ? ROOM.spin : null; if (q == null || !onScreen('s-res')) return announce(r); ROOM.spin = null; runSpin(q); }
+function announce(r) {
+  if (onScreen('s-hist') && ROOM) { winner = r; saveHist(r); return renderHist(); } // 기록을 보는 중이면 창은 띄우지 않고 결과만 맞춰요
+  if (!onScreen('s-res')) return; winner = r; SFX.win(); saveHist(r); setTimeout(() => onScreen('s-res') && openWinner(buildWinner(r)), 500);
+}
 
 // ---------- 룰렛 ----------
 function pickTarget() {
@@ -1723,7 +1775,7 @@ async function runSpin(target) {
   const n = R.length, steps = n * 3 + ((target - cur + n) % n);
   for (let i = 0; i < steps; i++) { go(cur + 1, false, true); SFX.roll(i); await wait(60 + i * 10 + i * i * .4); }
   go(target, true); busy = false; $('#spin').disabled = false; $('#trophy').disabled = false; $('#reroll').disabled = false;
-  announce(R[target]);
+  settle(R[target]);
 }
 $('#reroll').onclick = () => { // 방금 나온 5개는 크게 감점해서 새 후보를 뽑아요. 기록 줄은 그대로 덮어써서 '먹은 메뉴'로 남지 않아요
   if (busy || (ROOM && ROOM.role !== 'host')) return; const id = resId, avoid = R.map(r => r.m.n);
@@ -1772,7 +1824,7 @@ function openWinner(w, opt = {}) {
   window._w = w;
   wcard.style.background = `linear-gradient(160deg,${w.m.c[0]},${w.m.c[1]})`;
   $('#wE').innerHTML = artHTML(w.m); $('#wA').textContent = w.m.a; $('#wName').textContent = w.m.n; $('#wName').className = 'wname' + NOJUA(w.m.n);
-  $('#wPct').textContent = `💘 궁합 ${w.pct}%`; $('#wWhy').innerHTML = w.why;
+  $('#wPct').textContent = `💘 궁합 ${w.pct}%`; $('#wWhy').textContent = w.why;
   $('#wDate').textContent = new Date().toLocaleDateString('ko-KR', {month:'long', day:'numeric', weekday:'short'});
   $('#wWho').innerHTML = esc(whoText(w.names)); $('#wMas').innerHTML = mascotFixed(w.o); $('#wWx').textContent = `${WXICON[w.wx] || ''} ${w.wxl}`;
   $('#mLabel').textContent = opt.recv ? '💌 친구가 고른 오늘의 메뉴예요' : '🎉 오늘의 메뉴가 정해졌어요';
@@ -1848,7 +1900,7 @@ async function makeImage(w) {
   let nf = 150; const nFont = () => NOJUA(w.m.n) ? `800 ${nf}px ${F}` : `400 ${nf}px Jua, ${F}`; x.font = nFont(); while (x.measureText(w.m.n).width > 900 && nf > 70) { nf -= 6; x.font = nFont(); }
   x.fillStyle = '#2c1d15'; x.fillText(w.m.n, S / 2, 870);
   pill(`💘 궁합 ${w.pct}%`, 960, 44, '#ffe3a1', '#2c1d15');
-  const plain = document.createElement('div'); plain.innerHTML = w.why; const why = plain.textContent;
+  const why = w.why;
   x.font = `600 42px ${F}`; x.fillStyle = 'rgba(44,29,21,.85)';
   let line = '', y = 1050; for (const ch of why) { if (x.measureText(line + ch).width > 820) { x.fillText(line, S / 2, y); y += 62; line = ch; if (y > 1170) break; } else line += ch; } if (y <= 1170) x.fillText(line, S / 2, y);
   x.font = `700 36px ${F}`; x.fillStyle = 'rgba(44,29,21,.7)'; x.fillText(`${whoText(w.names)}  ·  ${WXICON[w.wx] || ''} ${w.wxl}`, S / 2, 1262);
@@ -1891,7 +1943,7 @@ const onScreen = id => $('#' + id).classList.contains('on');
 // --- 끊겨도 이어가기: 방 정보를 이 기기에 3시간 동안 기억해요 (새로고침·화면 꺼짐·앱 전환 대비) ---
 function persist() {
   if (!ROOM) return;
-  try { localStorage.setItem(RKEY, JSON.stringify({ code:ROOM.code, role:ROOM.role, id:ROOM.id, me:ROOM.me, stage:ROOM.stage || '', who, picks:{ likes:[...likes[who]], nopes:[...nopes[who]] }, t:Date.now() })); } catch (e) {}
+  try { localStorage.setItem(RKEY, JSON.stringify({ code:ROOM.code, role:ROOM.role, id:ROOM.id, me:ROOM.me, stage:ROOM.stage || '', who, picks:{ likes:[...likes[who]], nopes:[...nopes[who]] }, all:ROOM.role === 'host' && ROOM.me.res ? [likes, nopes].map(a => a.map(q => [...q])) : null, t:Date.now() })); } catch (e) {}
 }
 function loadSaved() { try { const o = JSON.parse(localStorage.getItem(RKEY)); if (o && o.me && o.id && /^[A-Z0-9]{5}$/.test(o.code) && Date.now() - o.t < ((o.me.res || o.stage === 's-res') ? 30 * 60e3 : 3 * 3600e3)) return o; /* 결과가 나온 방은 30분만 */ } catch (e) {} return null; }
 const clearSaved = () => { try { localStorage.removeItem(RKEY); } catch (e) {} };
@@ -1900,9 +1952,11 @@ async function openRoom(role, code, name, saved) {
   const id = saved ? saved.id : role + rid();
   const me = saved ? { ...saved.me, role, id } : { role, id, name, done:false, j:Date.now(), rc:recentMap() };
   const room = ROOM = { role, code, id, client:null, ch:null, me, known:{}, computed:!!me.res, shown:false, stage:saved ? saved.stage : '', tries:0, up:false };
-  await connect(room);
+  if (role === 'host' && !saved) guardOn(); // '초대하기'를 누른 바로 그 순간이라 브라우저가 이 칸을 인정해요
+  try { await connect(room); } catch (e) { if (ROOM !== room) return false; throw e; }
+  if (ROOM !== room) { try { room.ch.untrack(); room.client.removeChannel(room.ch); } catch (e) {} return false; } // 연결되기 전에 나갔어요
   if (role === 'host') room.pt = setInterval(() => { if (ROOM === room) hostSync(); }, 10000); // 오래 안 돌아온 사람 정리
-  persist(); guardOn();
+  persist(); return true;
 }
 // 채널을 새로 만들어 붙여요. 같은 ROOM 객체를 유지하니 끊겼다 이어도 진행 상황이 그대로예요
 async function connect(room) {
@@ -1911,7 +1965,7 @@ async function connect(room) {
   room.client = client; room.ch = ch;
   ch.on('presence', { event:'sync' }, () => { if (ROOM === room && room.ch === ch) onSync(); });
   ch.on('broadcast', { event:'nudge' }, p => { if (ROOM === room && p.payload && p.payload.to === room.id) onNudge(String(p.payload.from || '친구').slice(0, 12)); });
-  ch.on('broadcast', { event:'spin' }, p => { if (ROOM === room && !busy && R.length && p.payload) runSpin(clamp(+p.payload.target || 0, 0, R.length - 1)); });
+  ch.on('broadcast', { event:'spin' }, p => { if (ROOM !== room || !R.length || !p.payload) return; const t = clamp(Math.round(+p.payload.target) || 0, 0, R.length - 1); if (busy) room.spin = t; else runSpin(t); }); // 카드 공개 중이면 끝난 뒤에 돌려요
   await new Promise((res, rej) => { let first = true;
     ch.subscribe(st => {
       if (room.ch !== ch) return;
@@ -1940,21 +1994,26 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) ensu
 addEventListener('online', ensureRoom); addEventListener('pageshow', ensureRoom);
 addEventListener('offline', () => { if (ROOM) setConn(true); });
 function leaveRoom() {
-  clearSaved(); setConn(false); if (!ROOM) return; const r = ROOM; ROOM = null; clearTimeout(r.timer); clearTimeout(r.rt); clearInterval(r.pt);
+  clearSaved(); setConn(false); solo = null; if (guard()) unwind(); else dropRoomUrl();
+  if (!ROOM) return; const r = ROOM; ROOM = null; clearTimeout(r.timer); clearTimeout(r.rt); clearInterval(r.pt);
   try { r.ch.untrack(); r.client.removeChannel(r.ch); } catch (e) {}
-  if (guard()) history.go(-guard()); else dropRoomUrl();
 }
 function quitRoom() { feed = 0; $('#wtCombo').textContent = ''; openSet(false); closeWinner(); leaveRoom(); show('s-home'); heroLine(); }
 const dropRoomUrl = () => { if (new URLSearchParams(location.search).get('room')) history.replaceState(null, '', location.pathname); };
-// 방에 있는 동안의 뒤로 가기: 방문 기록에 두 칸을 더 쌓아서, 첫 번째는 알려 주기만 하고 두 번째에 나가요
+// 방이나 한 폰 모드 중의 뒤로 가기: 방문 기록에 두 칸을 더 쌓아서, 첫 번째는 알려 주기만 하고 두 번째에 나가요
 const guard = () => (history.state || {}).g || 0;
-function guardOn() { history.scrollRestoration = 'manual'; for (let g = guard(); g < 2;) history.pushState({ g:++g }, ''); }
+let unwinding = false; // 쌓은 칸을 비우는 중 (뒤로 가기를 누른 것과 구별해요)
+function unwind() { unwinding = true; history.go(-guard()); }
+function guardOn() { if (unwinding) return; history.scrollRestoration = 'manual'; for (let g = guard(); g < 2;) history.pushState({ g:++g }, ''); }
+// 손으로 누르지 않고 쌓은 칸은 브라우저가 건너뛰어서, 친구 폰은 화면을 처음 누를 때 쌓아요
+addEventListener('click', () => { if (ROOM || solo) guardOn(); }, true);
 let backT;
 addEventListener('popstate', () => {
   const g = guard(); clearTimeout(backT);
-  if (!ROOM) return g ? history.go(-g) : dropRoomUrl(); // 이미 나온 방의 빈 칸은 건너뛰어요
+  if (unwinding) { unwinding = false; dropRoomUrl(); if (ROOM || solo) guardOn(); return; }
+  if (!ROOM && !solo) return g ? history.go(-g) : dropRoomUrl(); // 이미 나온 방의 빈 칸은 건너뛰어요
   if (g === 0) return quitRoom();
-  if (g === 1) { toast(LEAVE_MSG); backT = setTimeout(() => { if (ROOM && guard() === 1) history.go(1); }, 3000); }
+  if (g === 1) { toast(leaveMsg()); backT = setTimeout(() => { if ((ROOM || solo) && guard() === 1) history.go(1); }, 3000); }
 });
 const allPresence = () => { const m = new Map(); Object.values(ROOM.ch.presenceState()).flat().forEach(e => { if (e && e.id) m.set(e.id, e); }); return [...m.values()]; };
 const byJoin = (a, b) => (a.j || 0) - (b.j || 0) || (a.id > b.id ? 1 : -1);
@@ -1967,8 +2026,8 @@ function roster() {
 }
 function onSync() {
   if (!ROOM) return;
-  ROOM.host = allPresence().find(m => m.role === 'host') || null;
-  if (ROOM.role === 'host') hostSync(); else guestSync();
+  const was = ROOM.host; ROOM.host = allPresence().find(m => m.role === 'host') || null;
+  if (ROOM.role === 'host') hostSync(); else guestSync(was);
 }
 // --- 방장 ---
 function hostSync() {
@@ -1983,10 +2042,10 @@ function renderLobby() {
   $('#lbLink').textContent = inviteUrl(ROOM.code);
   const gs = roster().filter(e => e.role === 'guest'), st = $('#lbStatus');
   st.classList.toggle('ok', gs.length > 0);
-  st.innerHTML = gs.length ? `<span class="dot"></span>👋 ${esc(gs.map(g => g.name).join(', '))}님이 들어왔어요! (${gs.length + 1}/${MAXP}명)` : '<span class="dot"></span>친구를 기다리는 중…';
+  setHTML(st, gs.length ? `<span class="dot"></span>👋 ${esc(gs.map(g => g.name).join(', '))}님이 들어왔어요! (${gs.length + 1}/${MAXP}명)` : '<span class="dot"></span>친구를 기다리는 중…');
 }
 // 방장이 끝났고, 들어온 사람이 모두 끝나면 자동으로 결과를 만들어요. 기다리기 싫으면 '지금 결과 보기'로 끝낸 사람만으로 시작할 수 있어요
-const guestReady = g => g.done && g.picks && Array.isArray(g.picks.likes) && g.picks.likes.some(k => TN[k]);
+const guestReady = g => g.done && g.picks && Array.isArray(g.picks.likes) && g.picks.likes.some(isTag);
 function maybeCompute(force) {
   if (!ROOM || ROOM.role !== 'host' || ROOM.computed || !ROOM.me.done) return;
   const gs = Object.values(ROOM.known).sort(byJoin), ready = gs.filter(guestReady);
@@ -1997,7 +2056,7 @@ let lastRc; // 방장이 다시 추천할 때 쓰려고 기억해 둬요
 const resPayload = out => ({ out, id:resId, rev:ROOM.rev || 0, names:names.slice(), wx:resWx, R:R.map(r => ({ n:r.m.n, pct:r.pct, w:{ s:r.w.s, why:r.w.why }, sc:r.sc, reasons:r.reasons })) });
 async function hostCompute(ready) {
   const room = ROOM; room.computed = true;
-  const okK = a => new Set((Array.isArray(a) ? a : []).filter(k => TN[k]));
+  const okK = a => new Set((Array.isArray(a) ? a : []).filter(isTag));
   const rc = {}; ready.forEach(g => { const o = g.rc || {}; for (const k in o) if (typeof o[k] === 'number' && (rc[k] === undefined || o[k] < rc[k])) rc[k] = o[k]; });
   const nm = uniqNames([names[0], ...ready.map(g => String(g.name || '친구').slice(0, 6))]);
   setPeople(ready.length + 1); names[0] = nm[0];
@@ -2007,14 +2066,15 @@ async function hostCompute(ready) {
   await analyzing(); if (ROOM !== room) return; show('s-res'); reveal();
 }
 // --- 초대받은 친구 ---
-function guestSync() {
+function guestSync(was) { // was: 바로 전까지 있던 방장
   const h = ROOM.host;
   if (h) { names[0] = String(h.name || '친구').slice(0, 6); clearTimeout(ROOM.timer); }
   const gs = allPresence().filter(e => e.role === 'guest').sort(byJoin);
   if (!ROOM.me.done && gs.findIndex(e => e.id === ROOM.id) >= MAXP - 1) { // 정원(6명)이 찼어요
     leaveRoom(); show('s-join'); $('#jInfo').innerHTML = '방이 가득 찼어요<small>한 방에는 최대 6명까지 들어올 수 있어요</small>'; $('#jGo').disabled = true; $('#jMissing').style.display = 'flex'; return;
   }
-  if (onScreen('s-join')) renderJoin();
+  if (onScreen('s-join')) { renderJoin(); if (!h) armJoinTimer(); }
+  else if (was && !h && !ROOM.shown) toast('방장과 연결이 끊겼어요. 돌아오면 이어서 할 수 있어요');
   renderWait();
   if (h && h.res && (!ROOM.shown || (h.res.rev || 0) > (ROOM.rev || 0))) { if (ROOM.shown && !h.res.out) toast('방장이 다른 메뉴를 다시 골랐어요 🔁'); else if (!ROOM.me.done) toast('방장이 결과를 먼저 열었어요'); applyResult(h.res); }
 }
@@ -2023,14 +2083,23 @@ function renderJoin() {
   $('#jInfo').innerHTML = h ? `<b>${esc(hostGa())}</b> 메뉴를 같이 고르자고 해요 🍽️<small>이름을 확인하고 입장해 주세요</small>` : '방에 연결하는 중…';
   $('#jGo').disabled = !h; $('#jMissing').style.display = 'none';
 }
-async function applyResult(res) {
+// 방장 폰에서 온 결과: 누가 꾸며서 보내도 안전하게, 아는 메뉴와 숫자·짧은 글자만 받아요
+function cleanResult(r) {
+  const txt = (v, n) => String(v ?? '').slice(0, n), arr = v => Array.isArray(v) ? v : [], num = v => Number.isFinite(+v) ? +v : 0, wx = r.wx || {};
+  return { out:r.out ? txt(r.out, 12) : '', id:num(r.id) || Date.now(), rev:num(r.rev), names:arr(r.names).slice(0, MAXP).map(n => txt(n, 8)),
+    wx:{ w:has(OUT_OF_WX, wx.w) ? wx.w : 'sun', t:txt(wx.t, 20), o:has(OUT, wx.o) ? wx.o : 'clearD' },
+    R:arr(r.R).slice(0, 5).map(x => ({ m:MENUS.find(m => m.n === (x && x.n)), x })).filter(o => o.m).map(({ m, x }) => ({ m, pct:clamp(Math.round(num(x.pct)), 0, 100), w:{ s:num(x.w && x.w.s), why:txt(x.w && x.w.why, 120) }, sc:arr(x.sc).slice(0, MAXP).map(num),
+      reasons:[...arr(x.reasons).slice(0, 12).map(q => ({ i:txt(q && q.i, 8), t:txt(q && q.t, 240), warn:!!(q && q.warn) })), { i:'💬', t:m.d }].filter((q, i, a) => a.findIndex(z => z.t === q.t) === i) })) };
+}
+async function applyResult(raw) {
+  const res = cleanResult(raw || {});
   ROOM.shown = true; ROOM.rev = res.rev || 0; closeWinner(); const room = ROOM;
-  const rows = res.R.map(x => ({ m:MENUS.find(m => m.n === x.n), x })).filter(o => o.m);
-  if (!rows.length) { room.shown = false; return; }
-  setPeople(res.names.length); res.names.forEach((n, i) => { names[i] = n; }); resWx = res.wx; resId = res.id || Date.now();
+  if (!res.R.length || !res.names.length) { room.shown = false; return; }
+  room.spin = null;
+  setPeople(res.names.length); res.names.forEach((n, i) => { names[i] = n; }); resWx = res.wx; resId = res.id;
   const quiet = res.out && onScreen('s-res') && R.length && !busy; // 방장이 메뉴 하나만 뺀 경우: 연출 없이 카드만 바꿔요
-  R = rows.map(({ m, x }) => ({ m, pct:x.pct, w:x.w, sc:x.sc, reasons:x.reasons }));
-  if (quiet) { toast(`방장이 ‘${String(res.out).slice(0, 12)}’ 대신 새 메뉴를 넣었어요`); showSwapped(); return; }
+  R = res.R;
+  if (quiet) { toast(`방장이 ‘${res.out}’ 대신 새 메뉴를 넣었어요`); showSwapped(); return; }
   setupResult(); await analyzing(); if (ROOM !== room) return; show('s-res'); reveal();
 }
 // --- 취향 제출 ---
@@ -2044,13 +2113,14 @@ function renderWait() {
   const host = ROOM.role === 'host', ros = roster(), others = ros.filter(e => !e.self), pend = others.filter(e => !(e.done));
   $('#wtM').innerHTML = $('#wtM').innerHTML || mascot();
   let t, sub = '', mood = 'idle';
-  const hostGone = !host && !ROOM.host;
-  if (hostGone) { t = '방장과 연결이 끊겼어요'; sub = '다시 연결하는 중이에요. 잠시만 기다려 주세요'; mood = 'sad'; }
+  const hostGone = !host && !ROOM.host, canGo = host && ROOM.me.done && !ROOM.computed && pend.length && Object.values(ROOM.known || {}).some(guestReady);
+  if (hostGone) { t = '방장과 연결이 끊겼어요'; sub = '방장이 돌아오면 이어져요. 오래 걸리면 나가기를 눌러 새로 시작해 주세요'; mood = 'sad'; }
   else if (host && !others.length) { t = '친구가 아직 입장하지 않았어요'; sub = '링크를 다시 보내 볼까요?'; mood = 'sad'; }
-  else if (pend.length) { t = `${esc(pend.map(e => e.name).join(', '))}님이 고르는 중이에요 ✍️`; sub = host ? '모두 끝나면 결과가 바로 나와요. 기다리기 어려우면 아래 버튼을 눌러요' : '모두 끝나면 결과가 바로 나와요'; }
+  else if (pend.length && pend.every(e => e.away)) { t = `${esc(pend.map(e => e.name).join(', '))}님과 연결이 끊겼어요 🔌`; sub = '1분쯤 기다려도 안 오면 목록에서 빠져요'; mood = 'sad'; }
+  else if (pend.length) { t = `${esc(pend.map(e => e.name).join(', '))}님이 고르는 중이에요 ✍️`; sub = '모두 끝나면 결과가 바로 나와요' + (canGo ? '. 기다리기 어려우면 아래 버튼을 눌러요' : ''); }
   else { t = '모두 완료! 결과를 만드는 중…'; mood = 'happy'; }
   waitSince = pend.length ? waitSince || Date.now() : 0;
-  $('#wtTxt').innerHTML = t; $('#wtSub').textContent = sub;
+  setHTML($('#wtTxt'), t); $('#wtSub').textContent = sub;
   $('#wtShare').style.display = host && ros.length < MAXP ? '' : 'none';
   const dn = ros.filter(e => e.done).length; $('#wtProg').style.width = Math.round(dn / Math.max(1, ros.length) * 100) + '%';
   $('#wtFeed').textContent = `✅ ${dn}/${ros.length}명 완료` + (feed ? ` · 🍙 간식 ${feed}개` : '');
@@ -2058,8 +2128,7 @@ function renderWait() {
   const first = doneSeen.code !== ROOM.code; doneSeen.code = ROOM.code; ros.forEach(e => e.done && doneSeen.add(ROOM.code + e.id));
   if (!first && fresh.length) { const m = $('#wtM'); hop(m); SFX.join(); wtSay(`${esc(fresh[0].name)}님 완료! 👏`); toast(`${fresh[0].name}님이 선택을 마쳤어요 ✅`); const b = m.getBoundingClientRect(); try { burst(b.left + b.width / 2, b.top + b.height / 3, ['🎉', '✨', '💖'], 8); } catch (e) {} mood = 'happy'; }
   $('#wtList').innerHTML = ros.map(e => `<div class="wrow ${e.done ? 'done' : ''} ${e.away ? 'away' : ''} ${fresh.includes(e) ? 'new' : ''}"><span>${e.role === 'host' ? '👑' : '🍙'}</span><b>${esc(e.name)}${e.self ? ' (나)' : ''}</b><span class="st">${e.away ? '🔌 연결 끊김' : e.done ? '✅ 완료' : '<span class="pen">✍️</span> 고르는 중'}</span>${!e.self && !e.done && !e.away ? `<button class="nudge" data-id="${esc(e.id)}" aria-label="${esc(e.name)}님 콕 찌르기">👋 콕</button>` : ''}</div>`).join('');
-  const ready = Object.values(ROOM.known || {}).filter(guestReady).length;
-  $('#wtGo').style.display = host && ROOM.me.done && !ROOM.computed && ready && pend.length ? '' : 'none';
+  $('#wtGo').style.display = canGo ? '' : 'none';
   if (Date.now() - lastTap > 1500) setMood($('#wtM'), mood, mood === 'sad' ? 99999 : 1800); // 간식 주는 중의 반응은 덮어쓰지 않아요
 }
 // 기다리는 동안 얌미를 누르면 간식을 먹고, 표정이 계속 바뀌고, 가만히 있으면 혼잣말을 해요
@@ -2090,8 +2159,8 @@ $('#invite').onclick = async e => {
   const b = $('#invite'); setPeople(2); const nm = $('#n0').value.trim(); names[0] = !nm || nm === '나' ? '방장' : nm; names[1] = '친구'; // 친구 폰에도 보이는 이름이라 '나'로 두지 않아요
   likes.forEach(s => s.clear()); nopes.forEach(s => s.clear()); who = 0; mode = 'like';
   b.disabled = true; b.textContent = '방 만드는 중…'; leaveRoom();
-  try { await openRoom('host', newCode(), names[0]); renderLobby(); show('s-lobby'); burst(e.clientX, e.clientY, ['💌','🍽️','✨'], 8); SFX.pop(); }
-  catch (err) { ROOM = null; toast('연결에 실패했어요. 잠시 후 다시 시도해 주세요'); }
+  try { if (await openRoom('host', newCode(), names[0])) { renderLobby(); show('s-lobby'); burst(e.clientX, e.clientY, ['💌','🍽️','✨'], 8); SFX.pop(); } }
+  catch (err) { ROOM = null; leaveRoom(); toast('연결에 실패했어요. 잠시 후 다시 시도해 주세요'); }
   b.disabled = false; b.textContent = '👫 친구 초대해서 같이 하기';
 };
 $('#lbKakao').onclick = () => doShare('kakao', inviteText(), inviteUrl(ROOM.code));
@@ -2104,13 +2173,14 @@ $('#jGo').onclick = () => {
   who = 1; mode = 'like'; likes[1].clear(); nopes[1].clear(); setMe({ name:nm });
   renderPick(); show('s-pick'); SFX.pop();
 };
+$('#home').onclick = e => { if (onScreen('s-home')) return scrollTo({ top:0, behavior:still() ? 'auto' : 'smooth' }); if (!ROOM && !solo || twice(e.currentTarget, leaveMsg())) quitRoom(); };
 $('#jNew').onclick = () => { leaveRoom(); show('s-home'); heroLine(); };
 function armJoinTimer() {
-  ROOM.timer = setTimeout(() => { if (ROOM && !ROOM.host) { if (onScreen('s-join')) { $('#jInfo').innerHTML = '방을 찾을 수 없어요<small>방장이 방을 닫았거나 링크가 달라요</small>'; $('#jMissing').style.display = 'flex'; setMood($('#jM'), 'sad', 4000); } } }, 7000);
+  clearTimeout(ROOM.timer); ROOM.timer = setTimeout(() => { if (ROOM && !ROOM.host) { if (onScreen('s-join')) { clearSaved(); /* 없는 방으로 다시 돌아오지 않게 */ $('#jInfo').innerHTML = '방을 찾을 수 없어요<small>방장이 방을 닫았거나 링크가 달라요</small>'; $('#jMissing').style.display = 'flex'; setMood($('#jM'), 'sad', 4000); } } }, 7000);
 }
 async function joinFlow(code) {
   setPeople(2); $('#jM').innerHTML = mascot(); show('s-join'); $('#jGo').disabled = true;
-  try { await openRoom('guest', code, '친구'); }
+  try { if (!await openRoom('guest', code, '친구')) return; }
   catch (e) { ROOM = null; $('#jInfo').textContent = '연결에 실패했어요. 잠시 후 다시 열어 주세요'; $('#jMissing').style.display = 'flex'; return; }
   armJoinTimer();
 }
@@ -2118,14 +2188,16 @@ async function joinFlow(code) {
 async function resumeRoom(sv) {
   setPeople(2); names[0] = sv.role === 'host' ? sv.me.name : '친구'; names[1] = sv.role === 'guest' ? sv.me.name : '친구';
   who = sv.role === 'host' ? 0 : 1; mode = 'like';
-  likes[who] = new Set((sv.picks.likes || []).filter(k => TN[k])); nopes[who] = new Set((sv.picks.nopes || []).filter(k => TN[k]));
+  likes[who] = new Set((sv.picks.likes || []).filter(isTag)); nopes[who] = new Set((sv.picks.nopes || []).filter(isTag));
   $('#wtM').innerHTML = mascot(); $('#jM').innerHTML = mascot();
   show('s-wait'); $('#wtTxt').textContent = '하던 방에 다시 연결하는 중…'; $('#wtSub').textContent = ''; $('#wtList').innerHTML = '';
-  try { await openRoom(sv.role, sv.code, sv.me.name, sv); }
-  catch (e) { ROOM = null; clearSaved(); toast('이전 방에 다시 연결하지 못했어요'); show('s-home'); return; }
+  try { if (!await openRoom(sv.role, sv.code, sv.me.name, sv)) return; }
+  catch (e) { ROOM = null; leaveRoom(); toast('이전 방에 다시 연결하지 못했어요'); show('s-home'); return; }
   toast('🔄 하던 방으로 돌아왔어요');
   const me = ROOM.me;
-  if (me.res) { ROOM.shown = true; ROOM.computed = true; return applyResult(me.res); }
+  if (me.res) { ROOM.shown = true; ROOM.computed = true;
+    if (sv.all) { setPeople(me.res.names.length); [likes, nopes].forEach((a, i) => a.forEach((_, p) => { a[p] = new Set((sv.all[i][p] || []).filter(isTag)); })); } // 다시 추천할 때 친구 취향도 그대로 써요
+    return applyResult(me.res); }
   if (sv.role === 'guest') { armJoinTimer(); if (me.done) { show('s-wait'); renderWait(); } else if (sv.stage === 's-pick') { renderPick(); show('s-pick'); } else { show('s-join'); renderJoin(); } }
   else if (me.done) { show('s-wait'); renderWait(); onSync(); }
   else if (sv.stage === 's-pick') { renderPick(); show('s-pick'); }
@@ -2136,7 +2208,8 @@ function checkRoom() {
   const code = (new URLSearchParams(location.search).get('room') || '').toUpperCase(), ok = /^[A-Z0-9]{5}$/.test(code), sv = loadSaved();
   if (sv && (!ok || sv.code === code)) return resumeRoom(sv);
   if (sv) clearSaved();
-  if (ok) joinFlow(code);
+  if (ok) return joinFlow(code);
+  if (guard()) unwind(); // 한 폰 모드에서 새로고침하면 처음부터예요. 쌓아 둔 칸을 비워요
 }
 
 
@@ -2155,7 +2228,7 @@ function renderStat(h) {
     : mo.length >= 3 && cus[0][1].n / mo.length >= .6 ? `${cus[0][0]} 사랑이 가득한 한 달이에요 ${cus[0][1].e}`
     : mo.length >= 3 && kinds === mo.length ? '한 번도 안 겹쳤어요! 메뉴 탐험가 🧭' : '메뉴를 고를 때마다 여기에 쌓여요 🍙';
   el.style.display = '';
-  el.innerHTML = `<h3>📊 ${now.getMonth() + 1}월 요약</h3><small>${mo.length}번 먹었고, 서로 다른 메뉴는 ${kinds}개예요</small>
+  el.innerHTML = `<h3>📊 ${now.getMonth() + 1}월 요약</h3><small>${mo.length}번 골랐고, 서로 다른 메뉴는 ${kinds}개예요</small>
     <div class="stop">${top.map(([n, c]) => { const m = MENUS.find(x => x.n === n); return `<div class="srow"><span class="se">${m ? artHTML(m) : '🍽️'}</span><b>${esc(n)}</b><span class="sbar"><i style="width:${Math.round(c / top[0][1] * 100)}%"></i></span><em>${c}번</em></div>`; }).join('')}</div>
     <div class="scu">${cus.map(([n, c]) => `<i style="flex:${c.n};background:${c.col}"></i>`).join('')}</div>
     <div class="sleg">${cus.map(([n, c]) => `<span>${c.e} ${n} ${Math.round(c.n / mo.length * 100)}%</span>`).join('')}</div>
@@ -2165,8 +2238,8 @@ function renderHist() {
   const h = histLoad(); renderStat(h);
   $('#hSum').textContent = h.length ? `총 ${h.length}번` : '';
   $('#hList').innerHTML = h.length ? h.map(e => { const m = MENUS.find(x => x.n === e.n);
-    return `<div class="hrow"><div class="he">${m ? artHTML(m) : '🍽️'}</div><div class="hm"><b>${esc(e.n)}</b><small>${esc(whoText(e.names || []))} · ${esc(e.wxl || '')}</small></div><div class="hd">${dayLabel(e.t)}</div><button class="hx" data-id="${e.id}" aria-label="이 기록 삭제">✕</button></div>`; }).join('')
-    : '<div class="hempty">아직 기록이 없어요 🍙<br>메뉴를 고르면 여기에 쌓이고,<br>최근에 먹은 메뉴는 다음 추천에서 점수가 내려가요.<br><small>기록은 이 기기에만 저장돼요.</small></div>';
+    return `<div class="hrow"><div class="he">${m ? artHTML(m) : '🍽️'}</div><div class="hm"><b>${esc(e.n)}</b><small>${esc(whoText(e.names || []))} · ${esc(e.wxl || '')}</small></div><div class="hd">${dayLabel(e.t)}</div><button class="hx" data-id="${esc(e.id)}" aria-label="이 기록 삭제">✕</button></div>`; }).join('')
+    : '<div class="hempty">아직 기록이 없어요 🍙<br>메뉴를 고르면 여기에 쌓이고,<br>최근에 나온 메뉴는 다음 추천에서 점수가 내려가요.<br><small>기록은 이 기기에만 저장돼요.</small></div>';
 }
 let histFrom = 's-home';
 $('#histBtn').onclick = () => {
@@ -2178,7 +2251,7 @@ $('#hBack').onclick = () => { // 보던 화면으로 돌아가요. 방이 그사
   show(histFrom); if (histFrom === 's-home') heroLine(); if (histFrom === 's-res') place();
   if (ROOM) { renderLobby(); renderWait(); if (histFrom === 's-join') renderJoin(); }
 };
-$('#hList').onclick = e => { const b = e.target.closest('.hx'); if (!b) return; histSaveAll(histLoad().filter(x => String(x.id) !== b.dataset.id)); renderHist(); };
+$('#hList').onclick = e => { const b = e.target.closest('.hx'); if (!b) return; histSaveAll(histLoad().filter(x => String(x.id) !== b.dataset.id)); renderHist(); refocus('#hBack'); };
 $('#hClear').onclick = () => { if (!histLoad().length) return; if (!twice($('#hClear'), '한 번 더 누르면 기록이 모두 지워져요')) return;
   histSaveAll([]); renderHist(); toast('기록을 지웠어요'); };
 
