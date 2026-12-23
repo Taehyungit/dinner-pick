@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- © 2026 권태현 · Folio Studio. All rights reserved. 무단 복제·수정·재배포·판매 금지 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -9,6 +10,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="얌픽">
 <meta name="description" content="날씨와 친구들의 취향으로 오늘 뭐먹을지 골라드려요">
+<meta name="author" content="권태현">
+<meta name="copyright" content="© 2026 권태현 · Folio Studio. All rights reserved.">
+<link rel="license" href="LICENSE.txt">
 <meta property="og:type" content="website">
 <meta property="og:title" content="얌픽 · 얌미가 골라주는 오늘의 메뉴">
 <meta property="og:description" content="날씨와 친구들의 취향으로 오늘 뭐먹을지 골라드려요">
@@ -153,6 +157,7 @@
   .wx .lochint,.wx .locfix{flex-basis:100%}.locfix{margin-top:8px}.locfix select{flex:1;font:inherit;font-weight:700;font-size:.9rem;padding:11px 12px;border-radius:12px;border:1.5px solid var(--edge);background:var(--well);color:var(--ink,inherit)}
   .lochint{margin:10px 0 0;font-size:.94rem;line-height:1.5;color:var(--sub);font-weight:600;word-break:keep-all}
   .note{margin:0;padding:10px 14px;border-radius:16px;background:var(--paper);border:1.5px dashed var(--dash)}
+  .cp{font-size:.8rem;text-align:center}.cp p{margin:0}.cp summary{cursor:pointer;padding:12px 0;margin-bottom:-10px;text-decoration:underline;text-underline-offset:3px}.cp details p{padding:8px 0 4px;text-align:left}
   .pill .rf{display:inline-block}.pill.spin .rf{animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .pill{white-space:nowrap;border:0;background:var(--well);color:var(--ink);border-radius:12px;padding:0 13px;min-height:44px;font-size:.92rem;font-weight:700;cursor:pointer;transition:transform .2s var(--spring)}
@@ -534,7 +539,8 @@
       <div class="glass nm span2" id="n0card"><label for="n0">🙋 내 이름</label><input id="n0" value="나" maxlength="6"></div>
       <div class="glass nm" id="n1card" style="display:none"><label for="n1">👫 같이 하는 친구 이름</label><input id="n1" value="친구" maxlength="6"></div>
     </div>
-    <div class="dock stack"><button class="big" id="invite">👫 친구 초대해서 같이 하기</button><button class="big ghost sm" id="start">📱 한 폰으로 같이 하기</button><p class="lochint note">초대받은 친구는 자기 폰에서 골라요. 서로 고른 것은 결과가 나올 때까지 비밀이에요.</p></div>
+    <div class="dock stack"><button class="big" id="invite">👫 친구 초대해서 같이 하기</button><button class="big ghost sm" id="start">📱 한 폰으로 같이 하기</button><p class="lochint note">초대받은 친구는 자기 폰에서 골라요. 서로 고른 것은 결과가 나올 때까지 비밀이에요.</p>
+      <footer class="lochint note cp"><p>© 2026 권태현 · Folio Studio. All rights reserved.</p><details><summary>저작권·이용 안내</summary><p>이 서비스의 디자인, 화면 구성, 소스 코드는 저작권법의 보호를 받습니다. 사전 허락 없이 복제·수정·재배포·판매하거나 자신이 만든 것처럼 사용하는 것을 금지합니다. 글꼴 Pretendard와 Jua는 SIL Open Font License를 따릅니다.</p></details></footer></div>
   </section>
 
   <!-- 지난 메뉴 기록 -->
@@ -671,6 +677,9 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // 받침에 따라 은/는, 이/가, 을/를, 과/와 를 알맞게 붙여요
 const hasBatchim = s => { const c = String(s).trim().slice(-1).charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
 const josa = (s, withB, noB) => s + (hasBatchim(s) ? withB : noB);
+// 실수로 누르면 곤란한 버튼: 3초 안에 한 번 더 눌러야 실행돼요
+function twice(b, msg) { clearTimeout(b._arm); if (b._arm) { b._arm = 0; return true; } toast(msg); b._arm = setTimeout(() => b._arm = 0, 3000); return false; }
+const sureLeave = b => !ROOM || twice(b, '한 번 더 누르면 방에서 나가요');
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); }
 
 // ---------- 마스코트 '얌미' (날씨·낮밤에 맞는 옷차림 8벌 중에서 골라 입어요) ----------
@@ -1722,7 +1731,7 @@ $('#reroll').onclick = () => { // 방금 나온 5개는 크게 감점해서 새 
   if (ROOM) { ROOM.rev = (ROOM.rev || 0) + 1; setMe({ res:resPayload() }); }
   reveal();
 };
-$('#again').onclick = () => { closeWinner(); leaveRoom(); show('s-home'); heroLine(); };
+$('#again').onclick = e => { if (!sureLeave(e.currentTarget)) return; closeWinner(); leaveRoom(); show('s-home'); heroLine(); };
 $('#trophy').onclick = () => winner && openWinner(buildWinner(winner));
 
 // ---------- 1등 팝업 카드 + 공유 ----------
@@ -2063,7 +2072,7 @@ function onNudge(from) { if (Date.now() - nudgedAt < 5000) return; nudgedAt = Da
   if (onScreen('s-pick')) { setMood($('#pM'), 'wow', 900); hop($('#pM')); say(`${esc(from)}님이 기다리고 있어요! 서둘러 볼까요? 🏃`); } }
 $('#wtGo').onclick = () => maybeCompute(true);
 $('#wtShare').onclick = () => doShare('kakao', inviteText(), inviteUrl(ROOM.code));
-$('#wtLeave').onclick = () => { feed = 0; $('#wtCombo').textContent = ''; leaveRoom(); show('s-home'); heroLine(); };
+$('#wtLeave').onclick = e => { if (!sureLeave(e.currentTarget)) return; feed = 0; $('#wtCombo').textContent = ''; leaveRoom(); show('s-home'); heroLine(); };
 // --- 버튼 연결 ---
 $('#invite').onclick = async e => {
   const b = $('#invite'); setPeople(2); const nm = $('#n0').value.trim(); names[0] = !nm || nm === '나' ? '방장' : nm; names[1] = '친구'; // 친구 폰에도 보이는 이름이라 '나'로 두지 않아요
@@ -2077,7 +2086,7 @@ $('#lbKakao').onclick = () => doShare('kakao', inviteText(), inviteUrl(ROOM.code
 $('#lbSms').onclick = () => doShare('sms', inviteText(), inviteUrl(ROOM.code));
 $('#lbCopy').onclick = () => doShare('copy', inviteText(), inviteUrl(ROOM.code));
 $('#lbGo').onclick = () => { who = 0; renderPick(); show('s-pick'); SFX.pop(); };
-$('#lbBack').onclick = () => { leaveRoom(); show('s-home'); heroLine(); };
+$('#lbBack').onclick = e => { if (!sureLeave(e.currentTarget)) return; leaveRoom(); show('s-home'); heroLine(); };
 $('#jGo').onclick = () => {
   let nm = $('#jName').value.trim(); if (!nm || nm === '나') nm = '친구'; names[1] = nm;
   who = 1; mode = 'like'; likes[1].clear(); nopes[1].clear(); setMe({ name:nm });
@@ -2158,8 +2167,8 @@ $('#hBack').onclick = () => { // 보던 화면으로 돌아가요. 방이 그사
   if (ROOM) { renderLobby(); renderWait(); if (histFrom === 's-join') renderJoin(); }
 };
 $('#hList').onclick = e => { const b = e.target.closest('.hx'); if (!b) return; histSaveAll(histLoad().filter(x => String(x.id) !== b.dataset.id)); renderHist(); };
-$('#hClear').onclick = () => { if (!histLoad().length) return; if (!$('#hClear')._arm) { $('#hClear')._arm = 1; toast('한 번 더 누르면 기록이 모두 지워져요'); setTimeout(() => $('#hClear')._arm = 0, 3000); return; }
-  histSaveAll([]); $('#hClear')._arm = 0; renderHist(); toast('기록을 지웠어요'); };
+$('#hClear').onclick = () => { if (!histLoad().length) return; if (!twice($('#hClear'), '한 번 더 누르면 기록이 모두 지워져요')) return;
+  histSaveAll([]); renderHist(); toast('기록을 지웠어요'); };
 
 // ---------- 모바일 기능 ----------
 const coarse = matchMedia('(pointer:coarse)').matches;

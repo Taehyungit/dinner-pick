@@ -1,5 +1,5 @@
 // 네트워크 우선 → 실패하면 캐시 (배포 후 바로 최신 버전이 보이고, 오프라인에서도 열려요)
-const CACHE = 'dinner-pick-v28';
+const CACHE = 'dinner-pick-v29';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/yummi.webp', './icons/yummi-float.webp', './icons/yummi-clearD.webp', './icons/yummi-hotD.webp', './icons/yummi-rainD.webp', './icons/yummi-windD.webp', './icons/yummi-starN.webp', './icons/yummi-rainN.webp', './icons/yummi-snowN.webp', './icons/yummi-fogN.webp', './icons/face-joy.webp', './icons/face-ponder.webp', './icons/face-drool.webp', './icons/face-wow.webp', './icons/face-sulk.webp', './icons/face-nope.webp', './icons/face-wink.webp', './icons/face-full.webp', './icons/face-joy-up.webp', './icons/face-ponder-up.webp', './icons/face-drool-up.webp', './icons/face-wow-up.webp', './icons/face-sulk-up.webp', './icons/face-nope-up.webp', './icons/face-wink-up.webp', './icons/face-full-up.webp'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => clients.claim())); });

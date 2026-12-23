@@ -1,0 +1,21 @@
+Copyright (c) 2026 권태현. All rights reserved. / 저작권 (c) 2026 권태현. 모든 권리 보유.
+
+[English]
+This website, its design, layout, source code, and related files ("the Software") are the
+proprietary work of 권태현 (Folio Studio). Using the deployed service in a web browser is allowed.
+No licence is granted to copy, modify, merge, publish, distribute, sublicense, sell, scrape,
+mirror, or create derivative works from the Software, in whole or in part, without prior written
+permission. Presenting the Software or any part of it as your own work is prohibited.
+
+[한국어]
+이 사이트의 디자인, 화면 구성, 소스 코드 및 관련 파일(이하 "소프트웨어")은 권태현(Folio Studio)의 저작물입니다.
+배포된 서비스를 웹 브라우저로 이용하는 것은 허용합니다. 사전 서면 허락 없이 소프트웨어의 전부 또는 일부를
+복제, 수정, 결합, 게시, 재배포, 재라이선스, 판매, 수집(스크래핑), 미러링하거나 이를 바탕으로 2차적 저작물을
+만드는 행위는 허용되지 않습니다. 소프트웨어 또는 그 일부를 자신이 만든 것처럼 표시하는 것도 금지합니다.
+
+[Third-party / 제3자 구성요소]
+Pretendard font - SIL Open Font License 1.1 (https://github.com/orioncactus/pretendard).
+Jua font - SIL Open Font License 1.1 (https://fonts.google.com/specimen/Jua).
+Third-party components keep their own licences; this notice does not change them.
+
+Build: 2026-12-23
