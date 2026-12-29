@@ -38,7 +38,7 @@ applyTheme();themeMQ.addEventListener('change',applyTheme)</script>
 @font-face{font-family:Bagel;src:url(fonts/bagel.woff2) format('woff2');font-display:block}
 @font-face{font-family:DoHyeon;src:url(fonts/dohyeon.woff2) format('woff2');font-display:block}
 @font-face{font-family:Yeon;src:url(fonts/yeonsung.woff2) format('woff2');font-display:block}
-@font-face{font-family:Gugi;src:url(fonts/gugi.woff2) format('woff2');font-display:block}:root{color-scheme:light;--wall:#ccd4d6;--joint:#bcc5c8;--shade:#9aa5a9;--panel:#f1f3f3;--ink:#1c2225;--text:#1c2225;--soft:#4c575c;--edge:#7f8a8f;--btn:#1c2225;--onbtn:#fff;--pick:#1c2225;--onpick:#fff;--field:#fff;--off:#b5bec1;--offtext:#4e595e;--offline:#a2adb0;--offshade:#8f9a9e;--by:#1c2225;--focus:#1c2225}
+@font-face{font-family:Gugi;src:url(fonts/gugi.woff2) format('woff2');font-display:block}:root{color-scheme:light;--wall:#ccd4d6;--joint:#bcc5c8;--shade:#9aa5a9;--panel:#f1f3f3;--ink:#1c2225;--text:#1c2225;--soft:#4c575c;--edge:#7f8a8f;--btn:#1c2225;--onbtn:#fff;--pick:#1c2225;--onpick:#fff;--field:#fff;--off:#b5bec1;--offtext:#414b50;--offline:#a2adb0;--offshade:#8f9a9e;--by:#1c2225;--focus:#1c2225}
 /* 어둡게: 밤 골목 */
 :root.dark{color-scheme:dark;--wall:#262e33;--joint:#1f262a;--shade:#13181b;--panel:#1a1f22;--ink:#e9ebe8;--text:#e9ebe8;--soft:#b4bdc0;--edge:#6d797f;--btn:#f0c838;--onbtn:#1c2225;--pick:#e9ebe8;--onpick:#1c2225;--field:#252c30;--off:#171c1f;--offtext:#87949b;--offline:#2f383d;--offshade:#0f1315;--by:#e9ebe8;--focus:#fff}
 :root.dark .sign:not(.off){opacity:.9}   /* 밤에는 흰 간판이 눈부셔서 조금 어둡게 */
@@ -100,7 +100,7 @@ h1{font-size:clamp(23px,6.4vw,30px);font-weight:800;line-height:1.2;letter-spaci
 #sub{color:var(--soft);font-size:16px;line-height:1.45;margin-top:3px;min-height:2.9em}
 #face{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #face:active{transform:translateY(3px);box-shadow:0 1px 0 #c49a12}
-#wx{display:block}#wx button{font-weight:800;color:var(--text);text-decoration:underline;text-underline-offset:4px;padding:9px 12px 9px 0;margin:-9px 0}
+#wx{display:block}#wx button{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;padding:0 14px 0 10px;border:2px solid var(--text);border-radius:6px;font-weight:800;color:var(--text)}#wx svg{width:18px;height:18px;fill:currentColor}
 #act{grid-column:1/-1;margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (orientation:portrait){#act{min-height:110px;align-content:end}}
 @media (orientation:landscape){#act:empty{display:none}}
@@ -111,9 +111,8 @@ h1{font-size:clamp(23px,6.4vw,30px);font-weight:800;line-height:1.2;letter-spaci
 .people button+button{border-left:1px solid color-mix(in srgb,var(--ink) 40%,transparent)}
 
 .people button{white-space:nowrap}.people [aria-checked=true]{background:var(--pick);color:var(--onpick)}
-.bar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -16px;padding:2px 16px;-webkit-mask:linear-gradient(90deg,transparent,#000 16px calc(100% - 34px),transparent);mask:linear-gradient(90deg,transparent,#000 16px calc(100% - 34px),transparent)}
-.bar::-webkit-scrollbar{display:none}
-.bar button{flex:none;min-height:44px;padding:0 14px;border:2px solid var(--edge);border-radius:6px;font-weight:700;font-size:16px;white-space:nowrap}
+.bar{display:flex;gap:6px}
+.bar button{flex:1 0 auto;min-height:44px;padding:0 8px;border:2px solid var(--edge);border-radius:6px;font-weight:700;font-size:16px;white-space:nowrap}
 .bar [aria-pressed=true]{background:var(--pick);color:var(--onpick);border-color:var(--pick)}
 .box{width:100%;min-width:0;min-height:48px;border:2px solid var(--edge);border-radius:6px;background:var(--field);padding:0 12px;font-size:17px;font-weight:700}
 select.box{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23777f83' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center/12px;padding-right:30px;cursor:pointer}
@@ -154,15 +153,23 @@ select.box{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
  .box,.people button{min-height:clamp(44px,5.8vh,76px);font-size:clamp(16px,min(1.3vw,2.4vh),28px)}
  #exit,#mode{font-size:clamp(15px,min(1vw,1.8vh),22px)}
 }
-@media (orientation:landscape) and (min-height:560px){.bar{flex-wrap:wrap;margin:0;padding:0;overflow:visible;-webkit-mask:none;mask:none;gap:clamp(5px,.5vw,10px)}.bar button{min-height:clamp(34px,4.6vh,64px);padding:0 clamp(8px,.75vw,18px);font-size:clamp(14px,min(1.1vw,2vh),24px)}}
+@media (orientation:portrait),(max-height:559px){.bar button:not(.q){display:none}.bar .kinds{border-color:transparent;text-decoration:underline;text-underline-offset:4px}}
+@media (max-width:359px){.bar{gap:4px}.bar button{padding:0 5px;font-size:15px}}
+@media (orientation:landscape) and (min-height:560px){.bar .kinds{display:none}.bar button{flex:none}.bar{flex-wrap:wrap;gap:clamp(5px,.5vw,10px)}.bar button{min-height:clamp(34px,4.6vh,64px);padding:0 clamp(8px,.75vw,18px);font-size:clamp(14px,min(1.1vw,2vh),24px)}}
 @media (orientation:landscape) and (min-height:481px){#face{flex:none}}
 @media (orientation:landscape) and (min-height:481px) and (max-height:700px){#face{width:min(40%,15vh)}#copy{padding-top:10px}#act{margin-top:10px;gap:8px}#key{display:none!important}}
 @media (orientation:landscape) and (min-height:600px){.lab{display:block;font-size:15px;font-weight:700;margin-bottom:-4px}}
 @media (orientation:landscape) and (max-width:1000px){#mode b{display:none}#face{width:min(46%,22vh)}}
-@media (orientation:landscape) and (max-height:480px){#app{grid-template-columns:clamp(236px,36vw,330px) minmax(0,1fr)}#panel{padding-top:12px;padding-bottom:12px}#face{width:52px}#act{gap:8px;margin-top:8px}#act>*{grid-column:auto}#act>.w{grid-column:1/-1}.people button,.bar button{min-height:40px}.bar button{font-size:15px;padding:0 11px}.box{min-height:44px}.go{min-height:46px;font-size:15px}h1{font-size:23px}#sub{margin-top:2px}}
+@media (orientation:landscape) and (max-height:480px){#app{grid-template-columns:clamp(236px,36vw,330px) minmax(0,1fr)}#panel{padding-top:12px;padding-bottom:12px}#face{width:52px}#act{gap:8px;margin-top:8px}#act>*{grid-column:auto}#act>.w{grid-column:1/-1}.people button,.bar button{min-height:40px}.bar button{font-size:15px;padding:0 4px}.box{min-height:44px}.go{min-height:46px;font-size:15px}h1{font-size:23px}#sub{margin-top:2px}}
 /* 가로로 든 폰: 얼굴 옆에 글을 두어 높이를 아낌 */
 @media (orientation:landscape) and (max-height:480px){#panel{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;align-content:end;align-items:center}#copy{margin-top:0;padding-top:0}#sub{min-height:2.9em}#act{margin-top:4px;min-height:100px;align-content:end}#act:empty{display:grid}}
 @media (min-width:1000px) and (hover:hover) and (pointer:fine){#key{display:block;font-size:14px;margin-top:14px}}
+@media (orientation:landscape) and (min-height:700px) and (pointer:coarse){.bar button{min-height:44px;min-width:44px}}
+@media (orientation:landscape) and (max-height:480px) and (max-width:760px){#wx svg{display:none}#wx button{padding:0 10px;white-space:nowrap}}
+/* 종류 줄이 좁은 화면: 하나를 덜 보여 줘서 더 보기가 잘리지 않게 함 */
+@media (orientation:landscape) and (max-height:480px) and (max-width:900px),(orientation:portrait) and (min-width:640px) and (max-width:860px){.bar{gap:4px}.bar [data-cat="d매운 것"]:not([aria-pressed=true]),.bar.etc [data-cat="d국물"]{display:none}}
+@media (max-width:380px){.bar.etc [data-cat="d국물"]{display:none}}
+@media (orientation:landscape) and (max-height:480px) and (max-width:760px){.bar.etc [data-cat="s1"]{display:none}}
 #ed header p{color:var(--soft)}
 #ed{margin:auto;width:min(560px,calc(100vw - 24px));height:min(720px,calc(100vh - 24px));border:2px solid var(--edge);background:var(--panel);color:var(--text)}
 #cd{margin:auto;width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 16px);border:2px solid var(--edge);background:var(--panel);color:var(--text);padding:14px;overflow:auto}
@@ -171,8 +178,6 @@ select.box{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 #cd p{margin-top:8px;font-size:15px;color:var(--soft);text-align:center;min-height:1.4em}
 #cd footer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#cd .go{min-height:46px;font-size:16px}
 @media (max-height:480px){#cd[open]{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;width:min(620px,calc(100vw - 24px))}#cdI{grid-row:1/3;max-height:calc(100vh - 50px)}}
-/* 아주 작은 화면: 식당 버튼이나 지도 버튼 중 한 줄만. 지도 버튼은 식당 창 안에도 있음 */
-@media (max-height:480px),(max-width:359px) and (max-height:600px){#act [data-do=nearby]:not(.alt)+.two,#act .alt{display:none}}
 .two.sub .go{background:none;color:var(--text);border:2px solid var(--edge)}
 .pair{display:grid;grid-template-columns:auto 1fr;gap:6px;min-width:0}.pair .go{padding-left:8px;padding-right:8px;min-width:0}
 #pd,#ad{margin:auto;width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 16px);border:2px solid var(--edge);background:var(--panel);color:var(--text);padding:16px;overflow:auto}
@@ -180,15 +185,15 @@ select.box{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{min-height:44px;padding:0 13px;font-size:16px;font-weight:700;border:2px solid var(--edge);border-radius:4px}.chips [aria-pressed=true]{background:var(--text);color:var(--panel);border-color:var(--text)}
 #ad .box{width:100%;margin-top:10px;min-height:46px;font-size:16px}#pd footer,#ad footer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}#pd .go,#ad .go{min-height:48px;font-size:16px}
 #sub [data-do]{font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0;line-height:1;position:relative;color:var(--text)}#sub [data-do]::after{content:'';position:absolute;inset:-14px -8px}
-#nd{margin:auto auto 0;width:min(560px,100vw);max-width:100vw;max-height:min(88vh,720px);border:2px solid var(--edge);border-bottom:0;background:var(--panel);color:var(--text);padding:16px 16px max(16px,env(safe-area-inset-bottom));overflow:auto}
-@media (min-width:768px) and (min-height:600px){#nd{margin:auto;border-bottom:2px solid var(--edge)}}
-#nd h2{font-size:22px;letter-spacing:-.02em}#nd>p{font-size:15px;line-height:1.45;color:var(--soft);margin-top:4px}
-#ndS[hidden]{display:none}#ndL{list-style:none;display:grid;gap:8px;margin-top:12px}#ndL a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:11px 14px;border:2px solid var(--edge);border-radius:4px;color:inherit;text-decoration:none}
+#nd,#md{margin:auto auto 0;width:min(560px,100vw);max-width:100vw;max-height:min(88vh,720px);border:2px solid var(--edge);border-bottom:0;background:var(--panel);color:var(--text);padding:16px 16px max(16px,env(safe-area-inset-bottom));overflow:auto}
+@media (min-width:768px) and (min-height:600px){#nd,#md{margin:auto;border-bottom:2px solid var(--edge)}}
+#nd h2,#md h2{font-size:22px;letter-spacing:-.02em}#ndL h3,#md h3{font-size:16px;margin-top:14px}#nd>p{font-size:15px;line-height:1.45;color:var(--soft);margin-top:4px}
+#ndL{margin-bottom:10px}#ndL ul{list-style:none;display:grid;gap:8px;margin-top:8px}#ndL a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:11px 14px;border:2px solid var(--edge);border-radius:4px;color:inherit;text-decoration:none}
 #ndL svg{grid-row:1/3;width:30px;height:30px;fill:currentColor}#ndL svg .l{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}#ndL svg .w{stroke-width:6}
 #ndL b{font-size:18px;font-weight:800;overflow-wrap:anywhere}#ndL em{font-style:normal;font-weight:800;font-size:16px;white-space:nowrap}#ndL span{grid-column:2/-1;font-size:14px;color:var(--soft)}
-#nd{padding-bottom:0}#nd footer{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px;padding:8px 0 max(12px,env(safe-area-inset-bottom));background:var(--panel)}#nd .go{min-height:48px;font-size:16px;padding:0 6px}#nd .two{display:contents}#ndL .go{width:100%}
+#nd{padding-bottom:0;scroll-padding:12px 0 84px}#ndQ{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}#ndQ .go{padding:0 18px}#nd footer{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px;padding:8px 0 max(12px,env(safe-area-inset-bottom));background:var(--panel)}#nd .go{min-height:48px;font-size:16px;padding:0 6px}#nd .two{display:contents}#ndL .go{width:100%;margin-top:10px}#md{padding-bottom:max(16px,env(safe-area-inset-bottom))}#mdL{display:grid;gap:8px;margin-top:12px}#mdL h3{margin-top:8px}#mdL .chips{margin-top:0}#md footer{margin-top:14px;display:grid}#md .go{min-height:48px;font-size:16px}
 .nv{display:grid;place-items:center;min-height:44px;font-size:15px;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
-#pd::backdrop,#ad::backdrop,#nd::backdrop,#cd::backdrop,#ed::backdrop{background:rgba(8,11,13,.7)}
+#pd::backdrop,#ad::backdrop,#nd::backdrop,#md::backdrop,#cd::backdrop,#ed::backdrop{background:rgba(8,11,13,.7)}
 #ed form{height:100%;display:flex;flex-direction:column}
 #ed header{padding:16px 18px 12px}#ed h2{font-size:22px;letter-spacing:-.02em}#ed header p{font-size:15px;margin-top:2px}
 #edL{scroll-padding:10px;flex:1;overflow-y:auto;padding:4px 18px 12px;display:grid;gap:8px;align-content:start}
@@ -202,7 +207,7 @@ select option{background:var(--field);color:var(--text)}
 @media (forced-colors:active){.sign,#face,.go,.people button,.bar button,#mode i{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.sign.on2{animation:none}}
 </style></head><body>
-<div id="app">
+<main id="app">
 <section id="wall" aria-label="메뉴 간판"></section>
 <section id="panel">
 <svg id="face" viewBox="0 0 200 206" role="button" tabindex="0" aria-label="냠에게 말 걸기">
@@ -216,8 +221,9 @@ select option{background:var(--field);color:var(--text)}
 <div id="copy" aria-live="polite"><h1></h1><p id="sub"></p></div>
 <div id="act"></div>
 <button id="exit" hidden>나가기</button><button id="mode"><i></i><span><b>화면: </b><u></u></span></button>
-</section></div>
-<dialog id="nd" aria-labelledby="ndT"><h2 id="ndT">근처 식당</h2><p id="ndP" role="status"></p><div class="chips" id="ndS" role="group" aria-label="보는 순서" hidden><button data-s="fit">메뉴와 맞는 순</button><button data-s="near">가까운 순</button></div><ul id="ndL"></ul><footer id="ndF"></footer></dialog>
+</section></main>
+<dialog id="nd" aria-labelledby="ndT"><h2 id="ndT">근처 식당</h2><p id="ndP" role="status"></p><div id="ndL"></div><footer id="ndF"></footer></dialog>
+<dialog id="md" aria-labelledby="mdT"><h2 id="mdT"></h2><div id="mdL"></div><footer><button class="go line" data-do="shut">닫기</button></footer></dialog>
 <dialog id="pd" aria-labelledby="pdT"><h2 id="pdT">고른 것</h2><p>누르면 빠져요.</p><div id="pdL"></div><footer><button class="go w" data-do="shut">다 봤어요</button></footer></dialog>
 <dialog id="ad" aria-labelledby="adT"><h2 id="adT">못 먹는 것</h2><p>고르면 간판과 추천에서 빼요. 이 기기에만 저장하고, 친구 방에서는 추천에서 빼려고 방에 함께 보내요. 누구 것인지는 화면에 안 나와요.</p><div class="chips" id="adK" role="group" aria-label="못 먹는 것"></div><input class="box" id="adW" maxlength="60" autocomplete="off" aria-label="직접 적기" placeholder="직접 적기 (예: 고수, 가지)"><p><b>메뉴 이름과 흔한 재료로만 걸러서 빠뜨릴 수 있어요.</b> 재료는 가게마다 달라요. 알레르기가 있으면 꼭 식당에 확인하세요.</p><p id="adN" role="status"></p><footer><button class="go line" data-do="shut">취소</button><button class="go" data-do="ok">저장</button></footer></dialog>
 <dialog id="cd" aria-labelledby="cdT"><h2 id="cdT">결과 카드</h2><img id="cdI" alt="" width="1080" height="1350"><p id="cdP" role="status"></p><footer id="cdF"></footer></dialog>
@@ -448,16 +454,17 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!lite)lookSoon(e)
 const note=t=>{$('#sub').innerHTML=esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>')},star=t=>'*'+String(t).replace(/\*/g,'')+'*';
 function say(h,p,html){soon();$('#sub').className=mode==='pick'?'hold':'';$('h1').textContent=h;note(p);if(html!=null){act.innerHTML=html;refocus()}$('#exit').hidden=mode==='start'||(!ROOM&&mode==='end');$('#exit').textContent=mode==='who'?'뒤로':'나가기';$('#mode').hidden=!$('#exit').hidden}
 const btn=(d,t,c='')=>`<button class="go ${c}" data-do="${d}">${t}</button>`;
-/* 종류 고르기: 옆으로 미는 한 줄. 당기는 쪽(국물, 매운 것...)과 골목(한식, 중식...)을 한곳에 */
-const bar=()=>`<div class="bar w" role="group" aria-label="메뉴 종류">${[['s0','전체'],...Object.keys(DIRS).map(d=>['d'+d,d]),...STREETS.map((s,i)=>['s'+i,s.n]).filter(([k,n])=>k!=='s0'&&!DIRS[n]&&(mode!=='pick'||k!=='s'+CUSTOM))].map(([k,n])=>`<button data-cat="${k}" aria-pressed="${k===(dir?'d'+dir:'s'+street)}">${n}</button>`).join('')}${mode==='start'?`<button data-do="avoid">못 먹는 것${avoid.k.length+avoid.w.length?' '+(avoid.k.length+avoid.w.length):''}</button>`:''}</div>`;
+/* 종류 고르기: 좁은 화면은 자주 쓰는 것만 보이고 나머지는 한 번에 펼침. 고른 종류는 늘 보이게 함. 넓은 화면은 모두 보임 */
+const catNow=()=>dir?'d'+dir:'s'+street,avoidName=()=>`못 먹는 것${avoid.k.length+avoid.w.length?' '+(avoid.k.length+avoid.w.length):''}`;
+const catList=()=>[['s0','전체'],...Object.keys(DIRS).map(d=>['d'+d,d]),...STREETS.map((s,i)=>['s'+i,s.n]).filter(([k,n])=>k!=='s0'&&!DIRS[n]&&(mode!=='pick'||k!=='s'+CUSTOM))];
+const bar=()=>{const now=catNow(),q=['s0','s1','d국물','d매운 것'];if(!q.includes(now))q[3]=now;
+ return `<div class="bar w${q[3]==='d매운 것'?'':' etc'}" role="group" aria-label="메뉴 종류">${catList().map(([k,n])=>`<button${q.includes(k)?' class="q"':''} data-cat="${k}" aria-pressed="${k===now}">${n}</button>`).join('')}${mode==='start'?`<button data-do="avoid">${avoidName()}</button>`:''}${md.showModal?'<button class="q kinds" data-do="kinds">더 보기</button>':''}</div>`};
 const swapBtn=()=>street===CUSTOM?btn('edit','직접 쓰기','line slim'):btn('more','메뉴 바꾸기','line slim');
-let barX=0;
-function barBack(){const b=act.querySelector('.bar');if(b)b.scrollLeft=barX}
 /* 고르는 중에는 먹고 싶다고 한 간판은 그 자리에 남기고 나머지만 바꿈 */
 function cat(k){dir=k[0]==='d'?k.slice(1):'';const n=dir?0:+k.slice(1);
  if(mode==='pick'){const p=picks[turn],keep=new Map();M.forEach((m,i)=>p.yes.has(m[0])&&keep.set(i,m));draw(n,null,keep,dir,p.no);redraw(n);marks();return status()}
  if(!dir)store.set('np_street',n);if(n!==CUSTOM)draw(n,null,null,dir);redraw(n);
- if(ROOM){setMe({st:n,cm:M});act.querySelector('.bar').outerHTML=bar();act.querySelector('.slim').outerHTML=swapBtn();barBack()}else start(n)}
+ if(ROOM){setMe({st:n,cm:M});act.querySelector('.bar').outerHTML=bar();act.querySelector('.slim').outerHTML=swapBtn()}else start(n)}
 /* 간판이 돌아가며 바뀜(도로변 회전 간판처럼). 바뀐 것만 */
 function redraw(k){const old=signs.map(s=>s.getAttribute('aria-label'));street=-1;setStreet(k);if(!calm&&!lite&&(watch(),1))signs.forEach((s,i)=>{if(old[i]!==s.getAttribute('aria-label')){s.style.setProperty('--i',i);s.classList.add('turn');s.addEventListener('animationend',()=>s.classList.remove('turn'),{once:true})}})}
 const more=()=>cat(dir?'d'+dir:'s'+street);
@@ -465,7 +472,7 @@ let dir='';
 
 /* 처음 화면 */
 function start(k){mode='start';result=null;putMenu(CUSTOM,mine||SAMPLE);run++;turn=0;picks=[];base=null;setStreet(typeof k==='number'?k:street<0?0:street);lock(false);face('open');
- say(wxLine()||'오늘 뭐 먹지?','당기는 메뉴를 *눌러 보세요.*',`${bar()}${swapBtn()}${btn('who','고르기 시작')}<p id="key" class="w">방향키로 옮기고 엔터로 눌러요.</p>`);barBack();wxNote()}
+ say(wxLine()||'오늘 뭐 먹지?','당기는 메뉴를 *눌러 보세요.*',`${bar()}${swapBtn()}${btn('who','고르기 시작')}<p id="key" class="w">방향키로 옮기고 엔터로 눌러요.</p>`);wxNote()}
 /* 몇 명인지는 고르기 직전에만 물음. 전에 정한 대로 채워 둠 */
 let pend=-1;
 function who(i){mode='who';run++;pend=Number.isInteger(i)?i:-1;lock(false);say('몇 명이 먹어요?',people<2?'당기는 걸 눌러 봐도 되고, 바로 추천받아도 돼요.':'폰 하나를 돌려도 되고, 링크로 불러도 돼요.',
@@ -477,10 +484,10 @@ function wxLine(){const l=town&&M.map(m=>m[0]).filter(n=>town.m.includes(n));if(
 /* 안내 글 아래 한 줄: 날씨를 볼지 묻거나, 본 날씨를 알려 줌 */
 function wxNote(t){if(mode!=='start')return;let e=$('#wx');if(!e){e=document.createElement('span');e.id='wx';$('#sub').append(' ',e)}
  const w=wx&&`${wx.t}도, ${wx.sky}. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>`;
- e.innerHTML=t?esc(t):town||wx?(town?town.n+' 근처'+(w?', ':'예요.'):'지금 ')+(w||''):navigator.geolocation&&wxOk?'<button data-wx>내 위치로 추천받기</button>':'위치를 켜면 동네 메뉴를 보여 줘요.'}
+ e.innerHTML=t?esc(t):town||wx?(town?town.n+' 근처'+(w?', ':'예요.'):'지금 ')+(w||''):navigator.geolocation&&wxOk?'<button data-wx><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5a6 6 0 0 0-6 6c0 4.4 6 11 6 11s6-6.6 6-11a6 6 0 0 0-6-6Zm0 8.2a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4Z"/></svg>내 위치로 추천받기</button>':'위치를 켜면 동네 메뉴를 보여 줘요.'}
 let wxOk=true,touched=false;
 let locating=false;
-async function weather(auto){if(locating||!navigator.geolocation)return;locating=true;wxNote('내 위치를 확인하는 중이에요.');if(!auto)touched=false;
+async function weather(auto){if(locating||!navigator.geolocation)return;locating=true;wxNote(auto?'내 위치를 확인하는 중이에요.':'위치를 확인하고 있어요. 날씨를 보려고 대략적인 위치만 보내요.');if(!auto)touched=false;
  try{const g=await new Promise((y,n)=>navigator.geolocation.getCurrentPosition(y,n,{timeout:12000,maximumAge:36e5})),{latitude:a,longitude:b}=g.coords;town=townOf(a,b);
   const c=new AbortController(),t=setTimeout(()=>c.abort(),3000);
   try{const q=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${a.toFixed(1)}&longitude=${b.toFixed(1)}&current=temperature_2m,apparent_temperature,weather_code`,{signal:c.signal,referrerPolicy:'no-referrer',credentials:'omit'});if(q.ok)wx=weatherOf((await q.json()).current)}catch{}clearTimeout(t);
@@ -504,7 +511,7 @@ const marks=()=>M.forEach((_,i)=>mark(i));
 function press(i){const p=picks[turn],n=M[i][0];if(myBad(n))return note('못 먹는 것으로 정해 둔 메뉴예요.');if(p.yes.delete(n)||p.no.delete(n)){mark(i);return status()}p[side].add(n);mark(i);side==='yes'?chew():act2('flat');status()}
 function status(){const p=picks[turn],y=p.yes.size,x=p.no.size,l=y>1?likeTags([p]):[],all=M.every(m=>p.yes.has(m[0])),free=street!==CUSTOM;
  say(!ROOM&&people>1?`${turn+1}번 차례`:side==='yes'?'뭐가 당겨요?':'이건 싫다면?',side==='no'?x?'다른 사람에겐 안 보여요.':'싫은 걸 *다 누르세요.* 다른 사람에겐 안 보여요.':l.length?`*${l.join(', ')}* 쪽이 당기는군요.`:y?'더 골라도 돼요.':'먹고 싶은 걸 *다 누르세요.* 여러 개도 돼요.',
- `${free?bar():''}<div class="people seg w" role="radiogroup" aria-label="무엇을 고를지"><button role="radio" data-side="yes" aria-checked="${side==='yes'}">먹고 싶은 것${y?' '+y:''}</button><button role="radio" data-side="no" aria-checked="${side==='no'}">싫은 것${x?' '+x:''}</button></div>${free&&!all?btn('more','메뉴 바꾸기','line'):''}${btn('finish',ROOM||people>1?'다 골랐어요':y+x?'추천받기':'알아서 추천',free&&!all?'':'w')}`);barBack();if(y+x&&pd.showModal)$('#sub').insertAdjacentHTML('beforeend',` <button data-do="mine">고른 것 ${y+x}개 보기</button>`)}
+ `${free?bar():''}<div class="people seg w" role="radiogroup" aria-label="무엇을 고를지"><button role="radio" data-side="yes" aria-checked="${side==='yes'}">먹고 싶은 것${y?' '+y:''}</button><button role="radio" data-side="no" aria-checked="${side==='no'}">싫은 것${x?' '+x:''}</button></div>${free&&!all?btn('more','메뉴 바꾸기','line'):''}${btn('finish',ROOM||people>1?'다 골랐어요':y+x?'추천받기':'알아서 추천',free&&!all?'':'w')}`);if(y+x&&pd.showModal)$('#sub').insertAdjacentHTML('beforeend',` <button data-do="mine">고른 것 ${y+x}개 보기</button>`)}
 function finish(){const p=picks[turn]; if(ROOM){const pl={};[...p.yes].slice(0,NAMES).forEach(n=>{const o=placeOf(n);if(o&&Object.keys(pl).length<4)pl[n]=o});setMe({d:roundNow(),av:avoid,yes:[...p.yes].slice(0,NAMES),no:[...p.no].slice(0,NAMES),pl});return roomView()}
  turn++;
  if(people<2){turn=0;return localReveal()}
@@ -571,37 +578,53 @@ const KAKAO='92f7069a8a067b84a2f5cd7a329caa2b',nd=$('#nd');let kkLib=null,ndRun=
 const loadKk=()=>kkLib||(kkLib=new Promise((ok,no)=>{const s=document.createElement('script'),bad=()=>{kkLib=null;s.remove();no(new Error('load'))},t=setTimeout(bad,8000);s.src=`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KAKAO}&libraries=services&autoload=false`;s.onload=()=>{try{window.kakao.maps.load(()=>{clearTimeout(t);ok(window.kakao.maps)})}catch{clearTimeout(t);bad()}};s.onerror=()=>{clearTimeout(t);bad()};document.head.append(s)}));
 const placesOf=(m,q,o)=>new Promise((ok,no)=>{const S=m.services.Status,t=setTimeout(()=>no(new Error('time')),8000);new m.services.Places().keywordSearch(q,(d,s)=>{clearTimeout(t);s===S.OK?ok(d):s===S.ZERO_RESULT?ok([]):no(new Error('api'))},o)});
 /* 메뉴 이름 그대로 없으면 더 흔한 이름으로 한 번 더 */
-const wider=n=>(/(칼국수|국밥|해장국|짬뽕|짜장|냉면|라멘|우동|파스타|피자|치킨|떡볶이|돈가스|초밥|찌개|족발|버거|만두|쌀국수|카레|샐러드|김밥|덮밥|전골|갈비|곱창|삼겹살|마라탕|국수)/.exec(n)||[])[0];
-/* 이름이나 업종이 메뉴와 맞는 집을 가려 둠. 카카오 검색은 별점과 사진을 주지 않아서 그 순서로는 못 보여 줌 */
-const alike=(l,n)=>{const f=t=>String(t||'').replace(/\s/g,'').replace(/까스/g,'가스').replace(/자장/g,'짜장'),k=[n,wider(n)].filter(Boolean).map(f);return l.filter(x=>/^https?:\/\/place\.map\.kakao\.com\/\d+$/.test(x.place_url||'')).map(x=>({x,d:+x.distance||0,hit:k.some(w=>f(x.place_name+x.category_name).includes(w))})).sort((a,b)=>a.d-b.d)};
+const wider=n=>/파닭|닭강정|통닭/.test(n)?'치킨':/설렁탕|도가니탕/.test(n)?'곰탕':/알리오|카르보나라|까르보나라|봉골레/.test(n)?'파스타':/라면볶이/.test(n)?'떡볶이':(/(칼국수|국밥|해장국|짬뽕|짜장|냉면|라멘|우동|파스타|피자|치킨|떡볶이|돈가스|초밥|찌개|족발|버거|만두|쌀국수|카레|샐러드|김밥|덮밥|전골|갈비|곱창|삼겹살|마라탕|국수)/.exec(n)||[])[0];
+/* 카카오 검색은 메뉴를 파는지 확실하지 않은 집도 함께 줌. 이름이나 업종에 메뉴가 있는 집(3), 넓은 이름이 있는 집(2), 같은 나라 음식점(1), 알 수 없는 집(0)으로 나눔 */
+const FROM={중식:['중식','중식당'],일식:['일식','일식집'],양식:['양식','양식당'],아시안:['아시아음식','아시아 음식점'],분식:['분식','분식집']},fromOf=n=>{const c=POOL.find(c=>FROM[c.n]&&c.p.some(m=>m.n===n));return c&&FROM[c.n]};
+const alike=(l,n)=>{const f=t=>String(t||'').replace(/\s/g,'').replace(/까스/g,'가스').replace(/자장/g,'짜장').replace(/일본식라면/g,'라멘'),a=f(n),b=wider(n)&&f(wider(n)),c=fromOf(n),seen=new Set();
+ return l.filter(x=>/^https?:\/\/place\.map\.kakao\.com\/\d+$/.test(x.place_url||'')&&!seen.has(x.place_url)&&seen.add(x.place_url)).map(x=>{const t=f(x.place_name+' '+x.category_name);return{x,d:+x.distance||0,g:t.includes(a)?3:b&&t.includes(b)?2:c&&t.includes('>'+c[0])?1:0}}).sort((a,b)=>a.d-b.d)};
 /* 업종에 맞는 음식 그림. 가게 사진이 아니라 간판에 쓰는 그림이라 헷갈리지 않음 */
 const SHOP={육류:'삼겹살',고기:'삼겹살',돈까스:'돈가스',분식:'떡볶이',일식:'초밥',중식:'짬뽕',양식:'파스타',한식:'비빔밥',해물:'생선구이'};
 const shopIcon=(c,n)=>c.flatMap(t=>t.split(',')).map(t=>iconOf(SHOP[t]||t)).find(Boolean)||iconOf(n);
 let ndV=null;
-function shops(){const {l,n,s,all}=ndV,o=s==='fit'?[...l.filter(x=>x.hit),...l.filter(x=>!x.hit)]:l;
- $('#ndS').hidden=!l.some((x,i)=>x.hit&&i&&!l[i-1].hit);$('#ndS').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
- $('#ndL').innerHTML=(all?o:o.slice(0,5)).map(({x,d})=>{const c=String(x.category_name||'').split(' > ').slice(1).reverse(),kind=c.find(t=>!x.place_name.includes(t))||'';
-  return `<li><a href="${x.place_url.replace('http:','https:')}" target="_blank" rel="noopener">${shopIcon(c,n)}<b>${esc(x.place_name)}</b><em>${d>0?far(d):''}</em><span>${esc([kind.replace(/,/g,'·'),x.road_address_name||x.address_name].filter(Boolean).join(', '))}</span></a></li>`}).join('')+(all||o.length<6?'':`<li>${btn('all',`${o.length-5}곳 더 보기`,'line')}</li>`)}
+function shops(){const {l,n,all}=ndV,w=wider(n),sure=l.filter(x=>x.g>1),of=g=>l.filter(x=>x.g===g),o=[...of(3),...of(2),...of(1),...l.filter(x=>!x.g).slice(0,10)],cutAt=all?o.length:sure.length>2?Math.min(5,sure.length):5,shown=o.slice(0,cutAt);
+ const card=({x,d})=>{const c=String(x.category_name||'').split(' > ').slice(1).reverse(),kind=c.find(t=>!x.place_name.includes(t))||'';
+  return `<li><a href="${x.place_url.replace('http:','https:')}" target="_blank" rel="noopener">${shopIcon(c,n)}<b>${esc(x.place_name)}</b><em>${d>0?far(d):''}</em><span>${esc([kind.replace(/,/g,'·'),x.road_address_name||x.address_name].filter(Boolean).join(', '))}</span></a></li>`};
+ $('#ndL').innerHTML=[[3,`${n} 집`],[2,`${w} 집`],[1,(fromOf(n)||[])[1]],[0,`${n} 파는지 확인할 집`]].map(([g,t])=>{const a=shown.filter(x=>x.g===g);return a.length?`<h3>${esc(t)}</h3><ul>${a.map(card).join('')}</ul>`:''}).join('')+(o.length>cutAt?btn('all',`${o.length-cutAt}곳 더 보기`,'line'):'')}
 const far=m=>m<1000?Math.max(10,Math.round(m/10)*10)+'m':(m/1000).toFixed(1)+'km';
-async function nearby(){const me=++ndRun,n=won,spot=near,say2=t=>{if(me===ndRun)$('#ndP').textContent=t};$('#ndT').textContent=`${n}, 가까운 식당`;$('#ndL').innerHTML='';$('#ndS').hidden=true;$('#ndF').innerHTML=btn('shut','닫기','line')+find(n);
- say2(spot?`${spot} 근처를 카카오맵에서 찾고 있어요.`:'가까운 곳을 찾으려고 지금 위치를 카카오에 보내요. 저장하지 않아요.');nd.showModal();
+async function nearby(){const me=++ndRun,n=won,spot=near,say2=t=>{if(me===ndRun)$('#ndP').textContent=t},askSpot=t=>{say2(t);if(me===ndRun)$('#ndL').innerHTML=`<form id="ndQ"><input class="box" maxlength="${AMAX}" autocomplete="off" aria-label="식당을 찾을 곳" placeholder="예: 평택역" value="${esc(spot)}"><button class="go">찾기</button></form>`};$('#ndT').textContent=`${n}, 가까운 식당`;$('#ndL').innerHTML='';$('#ndF').innerHTML=btn('shut','닫기','line')+find(n);
+ say2(spot?`${spot} 근처를 카카오맵에서 찾고 있어요.`:'가까운 곳을 찾으려고 지금 위치를 카카오에 보내요. 저장하지 않아요.');if(!nd.open)nd.showModal();
  try{const m=await loadKk();let c;
-  if(spot){const l=await placesOf(m,spot,{size:1});if(!l.length)return say2(`“${spot}”이 어디인지 못 찾았어요. 아래 지도에서 찾아 보세요.`);c=new m.LatLng(l[0].y,l[0].x)}
-  else{let g;try{g=await new Promise((y,x)=>navigator.geolocation.getCurrentPosition(y,x,{timeout:12000,maximumAge:3e5,enableHighAccuracy:!lite}))}catch{return say2('위치를 알 수 없어서 가까운 곳을 못 찾았어요. 아래 지도에서 찾아 보세요.')}c=new m.LatLng(g.coords.latitude,g.coords.longitude)}
+  if(spot){const l=await placesOf(m,spot,{size:1});if(!l.length)return askSpot(`“${spot}” 위치를 못 찾았어요. 역이나 동네 이름으로 다시 적어 주세요.`);c=new m.LatLng(l[0].y,l[0].x)}
+  else{let g;try{g=await new Promise((y,x)=>navigator.geolocation.getCurrentPosition(y,x,{timeout:12000,maximumAge:3e5,enableHighAccuracy:!lite}))}catch{return askSpot('지금 위치를 알 수 없어요. 역이나 동네 이름을 적으면 그 근처에서 찾아 드려요.')}c=new m.LatLng(g.coords.latitude,g.coords.longitude)}
   if(me!==ndRun||!nd.open)return;
-  const ask=(q,r)=>placesOf(m,q,{location:c,radius:r,size:15,sort:m.services.SortBy.DISTANCE,category_group_code:'FD6'});let q=n,l=await ask(q,2000);if(!l.length&&wider(n)&&wider(n)!==n)l=await ask(q=wider(n),2000);if(!l.length)l=await ask(q=n,10000);
+  /* 잘 맞는 순과 가까운 순을 같이 찾아 합침. 맞는 집이 적으면 넓은 이름으로 한 번 더 */
+  const S=m.services.SortBy,ask=(q,r,by)=>placesOf(m,q,{location:c,radius:r,size:15,sort:by,category_group_code:'FD6'}),w=wider(n);let q=n,l=(await Promise.all([ask(n,2000,S.ACCURACY),ask(n,2000,S.DISTANCE)])).flat();
+  if(w&&w!==n&&alike(l,n).filter(x=>x.g>1).length<3){const more=await ask(w,2000,S.ACCURACY).catch(()=>[]);if(!l.length&&more.length)q=w;l=l.concat(more)}
+  if(!l.length)l=await ask(q=n,10000,S.DISTANCE);
   if(me!==ndRun||!nd.open)return;if(!l.length)return say2('가까운 곳을 못 찾았어요. 아래 지도에서 찾아 보세요.');
-  ndV={l:alike(l,n),n,s:'fit',all:false};if(!ndV.l.length)return say2('가까운 곳을 못 찾았어요. 아래 지도에서 찾아 보세요.');shops();nd.scrollTop=0;
-  say2(`${spot?spot:'내 위치'} 근처예요.${q!==n?` “${q}”로 찾았어요.`:''} 가게를 누르면 카카오맵에서 사진과 별점, 영업시간을 볼 수 있어요.`)}
+  ndV={l:alike(l,n),n,all:false};if(!ndV.l.length)return say2('가까운 곳을 못 찾았어요. 아래 지도에서 찾아 보세요.');shops();nd.scrollTop=0;
+  say2(`${spot?spot:'내 위치'} 근처를 묶음마다 가까운 순으로 보여 줘요.${q!==n?` “${q}”로 찾았어요.`:''} 가게를 누르면 카카오맵에서 사진과 별점, 영업시간을 볼 수 있어요.`)}
  catch{say2('지금은 식당을 불러올 수 없어요. 아래 지도에서 찾아 보세요.')}}
-nd.onclick=e=>{const b=e.target.closest('button');if(e.target===nd||b&&b.dataset.do==='shut')nd.close();else if(b&&b.dataset.s){ndV.s=b.dataset.s;shops()}else if(b&&b.dataset.do==='all'){ndV.all=true;shops();$('#ndL li:nth-child(6) a')?.focus({preventScroll:true})}};nd.addEventListener('close',()=>ndRun++);
+nd.onsubmit=e=>{e.preventDefault();const v=cut($('#ndQ input').value,AMAX);if(!v)return $('#ndQ input').focus();near=v;if(!ROOM)setAt(v);nearby()};
+nd.onclick=e=>{const b=e.target.closest('button');if(e.target===nd||b&&b.dataset.do==='shut')nd.close();else if(b&&b.dataset.do==='all'){const k=$('#ndL').querySelectorAll('li').length;ndV.all=true;shops();$('#ndL').querySelectorAll('li a')[k]?.focus({preventScroll:true})}};nd.addEventListener('close',()=>ndRun++);
 const quote=(e,b)=>`${b?star(e.p):e.p}${e.c?` “${e.c}”`:''}`;
 const why=r=>r.rec?(r.rec.by?`${r.rec.by} 추천: ${quote(r.rec,1)}`:`가 본 집: ${quote(r.rec,1)}`):r.back?'모두 괜찮은 메뉴가 없어서, 반대가 가장 적은 걸로 골랐어요.':r.y>1?`*${r.y}명이* 먹고 싶어 했어요.`:r.y?(ROOM||people>1?'모두가 고른 것과 *가장 잘 맞아요.*':'고른 것 중에 *가장 잘 맞아요.*'):r.t&&r.t.length?`*${r.t.join(', ')}* ${r.w?`쪽이고, ${WXD[r.w]} 많이 찾아요.`:'쪽을 골라서 추천해요.'}`:r.w?`*${WXD[r.w]}* 많이 찾는 메뉴예요.`:r.no&&(ROOM||people>1)?'싫다는 사람이 없는 메뉴예요.':'이제 먹으러 가세요.';
 const find=(n,p)=>{const k=(near?near+' ':'')+(p||n),q=esc(k),a=(u,t,c='go')=>`<a class="${c}" href="${u}" target="_blank" rel="noopener" aria-label="${t}에서 ${q} 찾기">${t}</a>`;return `<div class="two w${KAKAO?' sub':''}">${a(mapUrl(k),'카카오맵')}${a('https://map.naver.com/p/search/'+encodeURIComponent(k),'네이버 지도','nv')}</div>`};
 let shownNow=null;
 function final(e,i){mode='end';lock(true);[...lit].forEach(k=>k!==i&&light(k,false));light(i,true);signs[i].classList.add('win');face('wide');won=e.n;rec=e.rec||(placeOf(e.n)?{by:'',...placeOf(e.n)}:null);shownNow=e;near=whereAt();const b=signs[i].getBoundingClientRect();look(b.left+b.width/2,b.top+b.height/2);remember(won);endSay()}
-function endSay(){const guest=ROOM&&ROOM.role!=='host',many=result&&result.list.length>1;mode='end';
- say(`오늘은 ${won}`,(near&&!rec?`${star(near)} 근처로 찾아 드려요. `:'')+why({...shownNow,rec}),`${KAKAO&&nd.showModal?btn('nearby','근처 식당 보기',rec?'w alt':'w'):''}${find(won,rec&&rec.p)}${guest||!many?'':result.k?`<div class="pair">${btn('prev','이전','line')}${btn('next','다른 추천','line')}</div>`:btn('next','다른 추천','line')}${btn('share',canCard()?'결과 카드':sendLabel('결과'),'line')}${btn('place',rec&&!rec.by?'가 본 집 고치기':'가 본 집 추천','line'+(guest||many?'':' w'))}${guest?'':btn(ROOM?'again':'start','다시 고르기','line'+(many?'':' w'))}`)}
+/* 결과에는 다음에 할 일만: 식당 찾기, 다른 추천, 보내기. 나머지는 더 보기에 */
+const toEat=(n,p)=>p||!KAKAO||!nd.showModal?find(n,p):btn('nearby','근처 식당 보기','w');
+const endMany=()=>!(ROOM&&ROOM.role!=='host')&&result&&result.list.length>1;
+function endSay(){const many=endMany();mode='end';
+ say(`오늘은 ${won}`,(near&&!rec?`${star(near)} 근처로 찾아 드려요. `:'')+why({...shownNow,rec}),`${toEat(won,rec&&rec.p)}${many?btn('next','다른 추천','line'):''}${btn('share',canCard()?'결과 보내기':sendLabel('결과'),'line'+(many?'':' w'))}${md.showModal?btn('opts','더 보기','line w'):endMore()}`)}
+const endMore=()=>{const guest=ROOM&&ROOM.role!=='host';return `${endMany()&&result.k?btn('prev','이전 추천','line w'):''}${btn('place',rec&&!rec.by?'가 본 집 고치기':'가 본 집 추천','line w')}${KAKAO&&rec&&rec.p&&nd.showModal?btn('nearby','근처 식당 보기','line w'):''}${guest?'':btn(ROOM?'again':'start','다시 고르기','line w')}${rec&&rec.p?'':find(won)}`};
+/* 아래에서 올라오는 창 하나를 결과의 더 보기와 메뉴 종류에 같이 씀 */
+const md=$('#md');
+function sheet(t,html){$('#mdT').textContent=t;$('#mdL').innerHTML=html;md.showModal();md.scrollTop=0}
+md.onclick=e=>{const b=e.target.closest('button');if(e.target===md||b&&b.dataset.do==='shut')return md.close();if(!b)return;md.close();if(b.dataset.cat){lastDo='kinds';return cat(b.dataset.cat)}lastDo=b.dataset.do;DO[lastDo]()};
+function kinds(){const c=k=>`<button data-cat="${k[0]}" aria-pressed="${k[0]===catNow()}">${k[1]}</button>`,l=catList();
+ sheet('메뉴 종류',`<div class="chips">${c(l[0])}</div><h3>당기는 쪽</h3><div class="chips">${l.filter(k=>k[0][0]==='d').map(c).join('')}</div><h3>음식</h3><div class="chips">${l.filter(k=>k[0][0]==='s'&&k[0]!=='s0').map(c).join('')}</div>${mode==='start'?`<h3>빼고 싶은 것</h3><div class="chips"><button data-do="avoid">${avoidName()}</button></div>`:''}`)}
 /* 가 본 집: 결과가 나온 뒤에 적음. 이 기기에 남고, 방에서는 같이 고른 사람에게도 보임 */
 function place(){mode='place';const o=placeOf(won);say('가 본 집을 적어 주세요',`${near?star(near)+' 근처에서 ':''}${won} 맛있었던 곳이면 돼요.`,
   `<input class="box w" id="plc" maxlength="${PMAX}" autocomplete="off" aria-label="가 본 가게 이름" placeholder="가게 이름" value="${esc(o?o.p:'')}"><input class="box w" id="cmt" maxlength="${CMAX}" autocomplete="off" aria-label="추천 한마디" placeholder="한마디 (안 적어도 돼요)" value="${esc(o?o.c:'')}">`+btn('unplace','안 적을래요','line')+btn('saveplace','다 적었어요'));$('#plc').focus()}
@@ -659,7 +682,7 @@ cd.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const k=b.d
 cd.addEventListener('close',()=>{drawing++;act.querySelector('[data-do=share]')?.focus({preventScroll:true})});
 /* 결과 링크로 들어온 사람 */
 function received(n,p,a){n=n.slice(0,12);near=cut(a,AMAX);p=cut(p,PMAX);draw(0,ALLM.find(m=>m.n===n)||{n,d:'',r:1});street=-1;setStreet(0);mode='end';lock(true);M.forEach((m,i)=>light(i,m[0]===n));face('wide');won=n;
- say(`오늘은 ${n}`,(near&&!p?`${star(near)}에서 만나요. `:'')+(p?`친구 추천: ${star(p)}`:'친구가 보낸 결과예요.'),`${KAKAO&&nd.showModal?btn('nearby','근처 식당 보기',p?'w alt':'w'):''}${find(n,p)}${btn('fresh','나도 골라 보기','line w')}`)}
+ say(`오늘은 ${n}`,(near&&!p?`${star(near)}에서 만나요. `:'')+(p?`친구 추천: ${star(p)}`:'친구가 보낸 결과예요.'),`${toEat(n,p)}${btn('fresh','나도 골라 보기','line w')}`)}
 function fresh(){history.replaceState(history.state,'',location.pathname);dir='';draw(0);street=-1;start(0)}
 
 /* ---------- 여러 폰으로 같이 고르기 (Supabase Realtime, 서버에 저장하지 않음) ----------
@@ -793,14 +816,13 @@ for(const d of document.querySelectorAll('dialog'))d.addEventListener('close',so
 document.addEventListener('click',soon);document.addEventListener('keyup',soon);
 
 /* 누르기 */
-const DO={edit,more,prev:()=>next(-1),mine:()=>showMine(),avoid:()=>openAvoid(),who:()=>who(),go,quick,next:()=>next(),nearby:()=>nearby(),place,saveplace,unplace:()=>endSay(),begin:()=>{handed=turn;begin()},finish,localReveal,start:()=>start(),invite,invited,goPick,enter,again,publish,quit,share,fresh};
+const DO={kinds:()=>kinds(),opts:()=>sheet('더 보기',endMore()),edit,more,prev:()=>next(-1),mine:()=>showMine(),avoid:()=>openAvoid(),who:()=>who(),go,quick,next:()=>next(),nearby:()=>nearby(),place,saveplace,unplace:()=>endSay(),begin:()=>{handed=turn;begin()},finish,localReveal,start:()=>start(),invite,invited,goPick,enter,again,publish,quit,share,fresh};
 act.onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.n){people=+b.dataset.n;who(pend);act.querySelector(`[data-n="${people}"]`).focus({preventScroll:true});return}
  if(b.dataset.side){side=b.dataset.side;return status()}
  if(b.dataset.cat){cat(b.dataset.cat);if(e.detail===0)act.querySelector(`[data-cat="${b.dataset.cat}"]`)?.focus();return}
  lastDo=b.dataset.do;DO[lastDo]()};
 act.oninput=e=>{if(e.target.id==='at')setAt(e.target.value)};
-act.addEventListener('scroll',e=>{if(e.target.classList?.contains('bar'))barX=e.target.scrollLeft},true);
 act.onkeydown=e=>{if(e.target.id==='at'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();primary()?.focus();return}
  if((e.target.id==='plc'||e.target.id==='cmt')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.id==='plc'?$('#cmt').focus():saveplace();return}
  if(e.target.id==='nm'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();if(ROOM.role==='host')e.target.blur();else enter()}};
@@ -829,7 +851,9 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
  if(ok||(sv&&!q.get('r'))){const old=sv&&(!ok||sv.code===code)?sv:null;if(old&&int(old.me.st,0,CUSTOM))putMenu(old.me.st,cleanMenu(old.me.cm));setStreet(old&&int(old.me.st,0,CUSTOM)?old.me.st:0);quiet('room');face('shut');say(old?'하던 방으로 가는 중':'방을 찾는 중','잠깐만 기다려 주세요.','');
   try{await openRoom(old?old.role:'guest',old?old.code:code,old)}catch{mode='room';say('연결이 안 돼요','인터넷을 확인하고 다시 열어 주세요.',btn('reload','다시 열기','w')+btn('quit','혼자 고르기','line w'))}return}
  if(q.get('r'))return received(q.get('r'),q.get('p'),q.get('a'));
- const last=store.get('np_street');start(int(last,0,CUSTOM)?last:0);weather(true)})();
+ const last=store.get('np_street');start(int(last,0,CUSTOM)?last:0);
+ /* 위치는 버튼을 누를 때만 물음. 전에 허용한 사람은 묻는 창이 안 뜨므로 바로 씀 */
+ let ok2='';try{ok2=(await navigator.permissions.query({name:'geolocation'})).state}catch{}if(ok2==='granted'){if(mode==='start')weather(true)}else if(ok2==='denied'){wxOk=false;wxNote()}})();
 DO.reload=()=>location.reload();
 /* 새로 배포하면 열어 둔 화면도 바뀌게: 다시 볼 때마다 서버의 버전을 확인하고, 쓰는 중이 아니면 새로 엶 */
 {let seen;const peek=()=>fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(r=>r.ok?(r.headers.get('etag')||'').replace(/^W\//,''):'').catch(()=>'');
