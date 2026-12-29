@@ -5,10 +5,10 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 D={'Gasoek':('gasoek-one','gasoek'),'BlackHan':('black-han-sans','blackhan'),'SongM':('song-myung','songmyung'),'Dokdo':('east-sea-dokdo','dokdo'),'Bagel':('bagel-fat-one','bagel'),'DoHyeon':('do-hyeon','dohyeon'),'Yeon':('yeon-sung','yeonsung'),'Gugi':('gugi','gugi')}
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));h=open(root+'/index.html').read()
-style=re.findall(r"\['#\w+','#\w+','(\w+)'\]",h);use={}
-for ms,s in re.findall(r"\{n:'[^']+',m:\[(.*?)\],s:'([^']+)'\}",h):
-    s=s.replace(' ','');names=re.findall(r"\['([^']+)','[^']*'\]",ms);assert sorted(s)==sorted('0123456789ab') and len(names)==12,(s,names)
-    for n,k in zip(names,s): use.setdefault(style[int(k,16)],set()).update(n)
+names=[x.lstrip('.!').split(':')[0] for t in re.findall(r"^ '[^']+':'([^']+)'",h[h.index('const MENU={'):h.index('const POOL=')],re.M) for x in t.split(',')]
+fonts=list(dict.fromkeys(re.findall(r"\['#\w+','#\w+','(\w+)'\]",h)));use={}
+for n in names: use.setdefault(fonts[sum(map(ord,n))%len(fonts)],set()).update(n)
+print(len(names),'개 메뉴')
 os.makedirs(root+'/fonts',exist_ok=True)
 for k,(pkg,out) in D.items():
     f=TTFont(glob.glob(f'{sys.argv[1]}/{pkg}/files/*korean-400-normal.woff2')[0]);miss=[c for c in use[k] if ord(c) not in f.getBestCmap()]

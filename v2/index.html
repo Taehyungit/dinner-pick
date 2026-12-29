@@ -183,29 +183,18 @@ select option{background:var(--field);color:var(--text)}
 <div id="conn" role="status" hidden></div>
 <script>
 // 간판 자리: a c e = 가로로 긴 간판, b d h = 세로 간판, 나머지는 작은 간판
-const STREETS=[
- {n:'먹자골목',m:[['삼겹살','숯불에 구운'],['국밥','24시'],['짜장면','수타'],['냉면','살얼음'],['떡볶이','쌀떡 밀떡'],['김밥','한 줄도 포장'],['피자','화덕'],['치킨','한 마리'],['초밥','오늘 들어온'],['돈가스','바삭한'],['햄버거','수제'],['쌀국수','양지']],s:'0123456789ab'},
- {n:'먹자골목',m:[['김치찌개','돼지고기 듬뿍'],['족발','보쌈'],['부대찌개','라면 사리'],['찜닭','당면'],['마라샹궈','얼얼한'],['파스타','생면'],['라멘','진한 국물'],['곱창','소곱창'],['카레','향신료'],['제육볶음','쌈 채소'],['칼국수','바지락'],['만두','손으로 빚은']],s:'5b70926a8413'},
- {n:'먹자골목',m:[['닭갈비','철판'],['회','제철'],['샤브샤브','채소 듬뿍'],['순대국','들깨'],['돼지갈비','양념'],['우동','가락'],['타코','고수'],['마라탕','맵기 조절'],['규동','한 그릇'],['비빔밥','돌솥'],['샐러드','가볍게'],['감자탕','우거지']],s:'20b8713a6459'},
- {n:'한식',m:[['김치찌개','돼지고기 듬뿍'],['곰탕','맑은 국물'],['제육볶음','쌈 채소'],['갈비','양념'],['부대찌개','라면 사리'],['비빔밥','돌솥'],['칼국수','바지락'],['족발','보쌈'],['순두부','뚝배기'],['불고기','서울식'],['감자탕','뼈해장국'],['낙지볶음','매운맛']],s:'5b70926a8413'},
- {n:'한식',m:[['콩나물국밥','아삭한'],['삼계탕','인삼'],['차돌된장찌개','구수한'],['육개장','고사리'],['뼈해장국','우거지'],['갈비탕','당면'],['순대국','들깨'],['설렁탕','소면'],['닭곰탕','맑은 국물'],['떡만둣국','사골'],['청국장','두부'],['동태탕','무']],s:'a946b0812753'},
- {n:'한식',m:[['닭볶음탕','감자'],['찜닭','당면'],['오삼불고기','매콤한'],['아구찜','콩나물'],['콩나물불고기','볶음밥까지'],['닭갈비','철판'],['김치찜','통돼지'],['수육','새우젓'],['쭈꾸미','불맛'],['갈비찜','밤 대추'],['두부김치','볶은 김치'],['낙곱새','매운 국물']],s:'87b1a5269304'},
- {n:'한식',m:[['영양돌솥밥','누룽지'],['쌈밥','우렁된장'],['꼬막비빔밥','양념장'],['보리밥','열무'],['고등어구이','밥 한 공기'],['곤드레밥','양념간장'],['육회비빔밥','배'],['백반','집밥 반찬'],['게장','간장 양념'],['갈치조림','무'],['전복죽','고소한'],['굴국밥','부추']],s:'40a27b185936'},
- {n:'한식',m:[['들깨수제비','걸쭉한'],['막국수','메밀'],['닭칼국수','닭고기'],['콩국수','콩물'],['해물파전','쪽파'],['비빔국수','새콤달콤'],['감자옹심이','쫀득한'],['빈대떡','녹두'],['만두전골','손만두'],['샤브샤브','채소 듬뿍'],['김치전','바삭한'],['매운탕','쑥갓']],s:'0123456789ab'},
- {n:'고기 치킨',m:[['대패삼겹살','얇게'],['곱창','소곱창'],['돼지갈비','양념'],['막창','쫄깃한'],['소고기구이','숯불'],['목살','두툼한'],['항정살','고소한'],['장어','소금 양념'],['차돌박이','살짝'],['오리구이','부추'],['닭꼬치','숯불'],['육회','배']],s:'5b70926a8413'},
- {n:'고기 치킨',m:[['후라이드치킨','바삭한'],['닭발','불맛'],['양념치킨','달콤한'],['모둠전','여러 가지'],['조개구이','불판에'],['간장치킨','짭짤한'],['골뱅이무침','소면'],['꼬치','구운'],['닭강정','한입에'],['감자튀김','케첩'],['오돌뼈','주먹밥'],['먹태','청양마요']],s:'20b8713a6459'},
- {n:'중식',m:[['마라샹궈','얼얼한'],['짜장면','수타'],['찹쌀탕수육','쫄깃한'],['마라탕','맵기 조절'],['삼선짬뽕','해물'],['볶음밥','고슬고슬'],['깐풍기','매콤한'],['딤섬','찜통'],['마파두부','얼얼한'],['양꼬치','쯔란'],['꿔바로우','바삭 쫄깃'],['유린기','양상추']],s:'a946b0812753'},
- {n:'중식',m:[['쟁반짜장','해물'],['훠궈','홍탕 백탕'],['고추잡채','꽃빵'],['우육면','소고기'],['크림새우','마요네즈'],['탄탄면','땅콩'],['군만두','바삭한'],['양장피','겨자'],['짬뽕밥','불맛'],['멘보샤','새우 빵'],['유산슬','해삼 새우'],['중국냉면','땅콩소스']],s:'87b1a5269304'},
- {n:'일식',m:[['돈코츠라멘','진한 국물'],['초밥','한 접시'],['등심돈가스','바삭한'],['규동','한 그릇'],['연어덮밥','와사비'],['우동','가락'],['텐동','갓 튀긴'],['소바','메밀'],['회덮밥','초장'],['카츠카레','바삭한'],['야키소바','철판'],['가츠동','달걀']],s:'40a27b185936'},
- {n:'일식',m:[['오코노미야키','철판'],['회','제철'],['스키야키','날달걀'],['나베','뜨끈한'],['장어덮밥','달콤한'],['야키토리','숯불'],['규카츠','와사비'],['물회','새콤한'],['타코야키','문어'],['츠케멘','찍어 먹는'],['오야코동','닭 달걀'],['가라아게','레몬']],s:'0123456789ab'},
- {n:'양식',m:[['크림파스타','베이컨'],['피자','화덕'],['마르게리타','바질'],['뇨끼','감자'],['함박스테이크','달걀 프라이'],['리조또','버섯'],['라자냐','치즈'],['감바스','새우 마늘'],['수제버거','두툼한'],['까르보나라','노른자'],['스테이크','그릴'],['오믈렛','치즈']],s:'5b70926a8413'},
- {n:'양식',m:[['토마토파스타','바질'],['부리또','꽉 찬'],['봉골레파스타','바지락'],['타코','고수'],['고르곤졸라','꿀'],['빠에야','해산물'],['파히타','또띠아'],['케밥','구운 고기'],['샌드위치','두툼한'],['로제파스타','새우'],['피시앤칩스','레몬'],['퀘사디아','치즈']],s:'20b8713a6459'},
- {n:'아시안',m:[['소고기쌀국수','양지'],['분짜','하노이식'],['푸팟퐁커리','게'],['팟타이','새우'],['나시고렝','달걀'],['똠얌꿍','새콤한'],['반미','바게트'],['월남쌈','채소'],['카레','향신료'],['탄두리치킨','화덕'],['반쎄오','숙주'],['미고렝','볶음면']],s:'a946b0812753'},
- {n:'분식',m:[['잔치국수','멸치 육수'],['라면','계란 탁'],['순대볶음','깻잎'],['쫄면','새콤달콤'],['로제떡볶이','부드러운'],['주먹밥','참치마요'],['토스트','철판'],['만두','손으로 빚은'],['핫도그','설탕 솔솔'],['샐러드','가볍게'],['어묵탕','따끈한'],['오므라이스','케첩']],s:'87b1a5269304'},
- {n:'분식',m:[['치즈라볶이','라면 사리'],['순대','간 허파'],['매운떡볶이','밀떡'],['튀김','김말이'],['즉석떡볶이','볶음밥까지'],['참치김밥','깻잎'],['떡꼬치','달콤한'],['어묵','국물'],['김치볶음밥','달걀'],['비빔만두','양배추'],['치즈돈가스','쭉'],['냉모밀','살얼음']],s:'87b1a5269304'},
- {n:'가볍게',m:[['연어샐러드','아보카도'],['포케','연어 참치'],['에그베네딕트','수란'],['김밥','한 줄'],['그릭요거트','과일'],['샐러드','닭가슴살'],['베이글','크림치즈'],['토스트','달걀'],['주먹밥','참치마요'],['브런치','빵과 달걀'],['유부초밥','달콤한'],['도토리묵밥','시원한']],s:'40a27b185936'}];
-/* 같은 이름의 골목이 여러 개면 '다른 간판 보기'로 넘겨 봄 */
-const ALLM=[...new Map(STREETS.flatMap(s=>s.m).map(m=>[m[0],m])).values()];
+// 메뉴: 이름:짧은 설명. 앞의 . 은 흔한 메뉴, ! 는 색다른 메뉴, 없으면 그 사이
+const MENU={
+ '한식':'.김치찌개:돼지고기 듬뿍,곰탕:맑은 국물,.제육볶음:쌈 채소,.갈비:양념,.부대찌개:라면 사리,.비빔밥:돌솥,.칼국수:바지락,.족발:보쌈,.순두부:뚝배기,.불고기:서울식,.감자탕:뼈해장국,낙지볶음:매운맛,콩나물국밥:아삭한,.삼계탕:인삼,차돌된장찌개:구수한,육개장:고사리,뼈해장국:우거지,.갈비탕:당면,.순대국:들깨,.설렁탕:소면,닭곰탕:맑은 국물,떡만둣국:사골,청국장:두부,동태탕:무,닭볶음탕:감자,.찜닭:당면,오삼불고기:매콤한,아구찜:콩나물,콩나물불고기:볶음밥까지,.닭갈비:철판,김치찜:통돼지,수육:새우젓,쭈꾸미:불맛,갈비찜:밤 대추,두부김치:볶은 김치,낙곱새:매운 국물,영양돌솥밥:누룽지,쌈밥:우렁된장,꼬막비빔밥:양념장,보리밥:열무,.고등어구이:밥 한 공기,곤드레밥:양념간장,육회비빔밥:배,.백반:집밥 반찬,게장:간장 양념,갈치조림:무,전복죽:고소한,굴국밥:부추,들깨수제비:걸쭉한,막국수:메밀,닭칼국수:닭고기,콩국수:콩물,해물파전:쪽파,비빔국수:새콤달콤,감자옹심이:쫀득한,빈대떡:녹두,만두전골:손만두,샤브샤브:채소 듬뿍,김치전:바삭한,매운탕:쑥갓,.냉면:살얼음,돼지국밥:부추,순대국밥:다진 양념,소머리국밥:소금 간,고추장찌개:감자,짜글이:돼지고기,강된장:보리밥에,황태해장국:무,선지해장국:우거지,우거지탕:구수한,부추전:바삭한,감자전:강판에 간,육전:달걀옷,평양냉면:슴슴한,함흥냉면:매콤한,밀면:부산식,김치말이국수:살얼음,바지락칼국수:애호박,닭한마리:칼국수까지,대구뽈찜:콩나물,코다리찜:매콤한,떡갈비:다진 갈비,언양불고기:석쇠,오징어볶음:불맛,비지찌개:콩비지,버섯전골:들깨,연잎밥:찰밥,충무김밥:오징어무침,콩나물비빔밥:양념장,꼬리곰탕:소꼬리,!도가니탕:쫄깃한,!연포탕:낙지,!다슬기국:부추,!고기국수:제주식,!어탕국수:산초,!안동국시:콩가루,!메밀전병:김치소,!능이백숙:능이버섯,!홍어삼합:묵은지,!몸국:모자반,!보말칼국수:제주식,!육회낙지:참기름,!물갈비:콩나물,!재첩국:부추,!문어숙회:초장,!과메기:김 배추,!묵은지찜:등갈비',
+ '고기 치킨':'대패삼겹살:얇게,.곱창:소곱창,.돼지갈비:양념,막창:쫄깃한,소고기구이:숯불,.목살:두툼한,항정살:고소한,장어:소금 양념,차돌박이:살짝,오리구이:부추,닭꼬치:숯불,육회:배,.후라이드치킨:바삭한,닭발:불맛,.양념치킨:달콤한,모둠전:여러 가지,조개구이:불판에,.간장치킨:짭짤한,골뱅이무침:소면,꼬치:구운,닭강정:한입에,감자튀김:케첩,오돌뼈:주먹밥,먹태:청양마요,.삼겹살:숯불에 구운,.치킨:한 마리,등갈비:양념,숯불닭갈비:소금구이,파닭:파채,마늘치킨:알싸한,닭목살:숯불,갈매기살:쫄깃한,대창구이:고소한,훈제오리:머스터드,꽃게튀김:통째로,새우구이:소금 위에,!뭉티기:대구식,!양갈비:쯔란,!토시살:진한 육향,!닭똥집:마늘,!소막창:대구식,!바비큐플래터:훈연,!꿩만두:강원도식',
+ '중식':'마라샹궈:얼얼한,.짜장면:수타,찹쌀탕수육:쫄깃한,.마라탕:맵기 조절,삼선짬뽕:해물,.볶음밥:고슬고슬,깐풍기:매콤한,딤섬:찜통,마파두부:얼얼한,양꼬치:쯔란,꿔바로우:바삭 쫄깃,유린기:양상추,쟁반짜장:해물,훠궈:홍탕 백탕,고추잡채:꽃빵,우육면:소고기,크림새우:마요네즈,탄탄면:땅콩,군만두:바삭한,양장피:겨자,짬뽕밥:불맛,멘보샤:새우 빵,유산슬:해삼 새우,중국냉면:땅콩소스,간짜장:갓 볶은,굴짬뽕:하얀 국물,차돌짬뽕:불맛,고추짬뽕:칼칼한,유니짜장:다진 고기,마라탕면:얼얼한,샤오룽바오:육즙,동파육:청경채,토마토달걀볶음:밥에,!어향가지:새콤매콤,!지삼선:가지 감자,!도삭면:칼로 깎은,!창펀:새우,!가지튀김:다진 고기,!마라롱샤:민물가재,!바오번:삼겹살,!카오야:밀전병,!토마토탕면:새콤한,!마장면:깨 소스,!훈툰:맑은 국물',
+ '일식':'돈코츠라멘:진한 국물,.초밥:한 접시,등심돈가스:바삭한,.규동:한 그릇,연어덮밥:와사비,.우동:가락,텐동:갓 튀긴,소바:메밀,회덮밥:초장,카츠카레:바삭한,야키소바:철판,가츠동:달걀,오코노미야키:철판,.회:제철,스키야키:날달걀,나베:뜨끈한,장어덮밥:달콤한,야키토리:숯불,규카츠:와사비,물회:새콤한,타코야키:문어,츠케멘:찍어 먹는,오야코동:닭 달걀,가라아게:레몬,.돈가스:바삭한,.라멘:진한 국물,쇼유라멘:간장,미소라멘:된장,부타동:돼지고기,에비동:새우튀김,카이센동:해산물,카레우동:걸쭉한,오뎅:무,냉소바:살얼음,차슈덮밥:불향,니쿠우동:소고기,!마제소바:비벼 먹는,!모츠나베:부추 곱창,!히츠마부시:장어,!스프카레:구운 채소,!몬자야키:철판,!붓카케우동:쯔유,!오차즈케:녹차,!시오라멘:소금,!멘타이코동:명란,!지라시스시:흩뿌린',
+ '양식':'.크림파스타:베이컨,.피자:화덕,마르게리타:바질,뇨끼:감자,함박스테이크:달걀 프라이,리조또:버섯,라자냐:치즈,감바스:새우 마늘,.수제버거:두툼한,까르보나라:노른자,.스테이크:그릴,오믈렛:치즈,.토마토파스타:바질,부리또:꽉 찬,봉골레파스타:바지락,타코:고수,고르곤졸라:꿀,빠에야:해산물,파히타:또띠아,케밥:구운 고기,.샌드위치:두툼한,로제파스타:새우,피시앤칩스:레몬,퀘사디아:치즈,.햄버거:수제,.파스타:생면,해물리조또:새우 홍합,알리오올리오:마늘,라구파스타:다진 고기,바질파스타:페스토,명란파스타:김,치킨버거:바삭한,프렌치토스트:메이플,엔칠라다:치즈,나초:과카몰리,로스트치킨:허브,!트러플뇨끼:버섯 향,!먹물리조또:오징어,!부라타파스타:토마토,!슈니첼:레몬,!굴라쉬:파프리카,!라클렛:녹인 치즈,!클램차우더:조개,!잠발라야:소시지,!세비체:라임,!갈레트:메밀 달걀,!무사카:가지,!크로크무슈:햄 치즈,!잠봉뵈르:햄 버터,!필리치즈:소고기',
+ '아시안':'소고기쌀국수:양지,분짜:하노이식,푸팟퐁커리:게,팟타이:새우,나시고렝:달걀,똠얌꿍:새콤한,반미:바게트,월남쌈:채소,.카레:향신료,탄두리치킨:화덕,반쎄오:숙주,미고렝:볶음면,.쌀국수:양지,카오팟:볶음밥,쏨땀:파파야,그린커리:코코넛,버터치킨커리:난,팟카파오:바질,짜조:튀긴 롤,치킨라이스:닭 육수,넴느엉:숯불 완자,똠얌국수:새콤매콤,!락사:코코넛,!카오소이:치앙마이식,!분보후에:매운 국수,!나시르막:코코넛밥,!사테:땅콩 소스,!바쿠테:돼지갈비,!비리야니:향신료,!팔라펠:병아리콩,!샥슈카:토마토 달걀,!후무스:피타빵,!샤와르마:구운 고기,!팟씨유:간장,!탄두리양갈비:화덕,!사모사:감자,!모힝가:생선 국수,!껌땀:돼지갈비,!반꾸온:쌀 피',
+ '분식':'잔치국수:멸치 육수,.라면:계란 탁,순대볶음:깻잎,.쫄면:새콤달콤,로제떡볶이:부드러운,.주먹밥:참치마요,.토스트:철판,.만두:손으로 빚은,.핫도그:설탕 솔솔,.샐러드:가볍게,어묵탕:따끈한,.오므라이스:케첩,치즈라볶이:라면 사리,.순대:간 허파,매운떡볶이:밀떡,.튀김:김말이,즉석떡볶이:볶음밥까지,.참치김밥:깻잎,떡꼬치:달콤한,어묵:국물,김치볶음밥:달걀,비빔만두:양배추,치즈돈가스:쭉,냉모밀:살얼음,.떡볶이:쌀떡 밀떡,라볶이:달걀,크림떡볶이:베이컨,국물떡볶이:국물 자작,순대볶음밥:들깨,쫄볶이:쫄면 사리,소떡소떡:양념,멸치김밥:매콤한,키토김밥:달걀 가득,납작만두:대구식,찐만두:고기,라면볶이:치즈,김치만두:매콤한,!기름떡볶이:통인동식,!짜장떡볶이:달콤한,!콩나물라면:칼칼한,!묵사발:살얼음,!떡라면:달걀',
+ '가볍게':'연어샐러드:아보카도,포케:연어 참치,에그베네딕트:수란,.김밥:한 줄,그릭요거트:과일,베이글:크림치즈,브런치:빵과 달걀,유부초밥:달콤한,도토리묵밥:시원한,월남쌈샐러드:땅콩 소스,두부샐러드:오리엔탈,리코타샐러드:견과류,참치샌드위치:양상추,단호박죽:달콤한,호박죽:새알심,아사이볼:과일,그래놀라:요거트,냉두부:간장,메밀국수:담백한,닭가슴살볼:현미,샐러드파스타:차가운,!타르틴:오픈 샌드위치,!가스파초:차가운 수프,!부다볼:채소 곡물,!스모어브로드:연어,!타불레:파슬리'};
+const POOL=Object.entries(MENU).map(([n,t])=>({n,p:t.split(',').map(x=>{const r='.!'.indexOf(x[0]),[a,b]=x.slice(r<0?0:1).split(':');return{n:a,d:b,r:r<0?1:r*2}})}));
+const ALLM=POOL.flatMap(c=>c.p),STREETS=[{n:'먹자골목',p:ALLM},...POOL];
 /* 내 골목: 직접 쓴 12곳. 이 기기에 저장하고, 방을 열면 친구에게도 보냄 */
 const CUSTOM=STREETS.length,CKEY='np_custom_v1',NMAX=7,DMAX=8;
 const SAMPLE=[['제육덮밥','불향'],['순대국','들깨'],['돈까스','왕돈까스'],['포케','연어'],['마라샹궈','얼얼한'],['유부초밥','두 개 더'],['쌀국수','고수 빼고'],['버거','패티 두 장'],['김치찜','공깃밥'],['파스타','크림'],['라멘','차슈 추가'],['수제비','뜨끈한']];
@@ -271,18 +260,37 @@ const KIND=[[/피자|마르게리타|고르곤졸라/,'pizza'],[/버거/,'burger
 [/국밥|해장국|순대국|만둣국|탕$|국$|곰탕|똠얌/,'soup'],[/덮밥|비빔밥|볶음밥|동$|카레|커리|밥$|죽$|고렝|오므라이스|필라프|백반/,'rice'],
 [/샐러드|요거트|월남쌈|무침|포케/,'salad'],[/토스트|샌드위치|베이글|브런치|반미|핫도그|베네딕트|식빵/,'bread'],[/타코|부리또|파히타|케밥|퀘사디아|랩$/,'wrap'],
 [/전$|부침|빈대떡|오코노미|반쎄오/,'jeon'],[/고등어|갈치|장어|^회$|물회|생선|연어|먹태|방어/,'fish'],[/볶음|제육|두루치기|찜|닭갈비|쭈꾸미|낙지|불고기$|잡채|마파|샹궈|유산슬|감바스|양장피|크림새우|오돌뼈|닭발|골뱅이|조림|두부김치/,'pan'],
-[/삼겹|갈비|곱창|막창|구이|목살|항정|차돌|오리|스테이크|족발|보쌈|수육|육회|대창|탕수육|꿔바로우/,'meat']];
+[/삼겹|갈비|곱창|막창|구이|목살|항정|차돌|오리|스테이크|족발|보쌈|수육|육회|대창|탕수육|꿔바로우/,'meat'],
+ [/샤오룽바오|훈툰|바오번|사모사/,'dump'],[/안동국시|분보후에|락사|카오소이|팟씨유|모힝가|묵사발|쫄볶이/,'noodle'],[/게장|문어숙회|과메기|홍어|피시앤칩스|세비체|히츠마부시|지라시스시/,'fish'],[/파닭|닭똥집|닭가슴살/,'chick'],[/닭한마리|짜글이|강된장|능이백숙|라클렛|바쿠테|클램차우더|굴라쉬|가스파초|오뎅/,'soup'],[/갈매기살|뭉티기|토시살|바비큐|동파육|사테|넴느엉|카오야|샤와르마/,'meat'],[/메밀전병|창펀|반꾸온|몬자야키|갈레트/,'jeon'],[/어향가지|지삼선|마라롱샤|가지튀김|샥슈카|무사카|팟카파오|꽃게튀김|오믈렛/,'pan'],[/오차즈케|잠발라야|카오팟|나시르막|비리야니|껌땀/,'rice'],[/알리오올리오/,'pasta'],[/엔칠라다|나초/,'wrap'],[/슈니첼/,'cut'],[/크로크무슈|잠봉뵈르|필리치즈|타르틴|스모어브로드/,'bread'],[/쏨땀|부다볼|타불레|아사이볼|그래놀라|냉두부|후무스|팔라펠/,'salad'],[/짜조/,'roll'],[/소떡소떡/,'tteok']];
 const iconOf=n=>{const k=KIND.find(k=>k[0].test(n));return k?`<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k[1]]}</svg>`:''};
+/* 간판 고르기: 열 때마다 12곳을 새로 뽑음. 흔한 메뉴 3, 구체적인 메뉴 5, 색다른 메뉴 4.
+   세로 간판에는 짧은 이름, 작은 간판에는 중간 이름만. 비슷한 음식은 몰리지 않게, 최근에 본 것은 나중에 */
+const SKEY='np_seen_v1',PERM=['0123456789ab','5b70926a8413','20b8713a6459','a946b0812753','87b1a5269304','40a27b185936'];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const kindOf=n=>{const k=KIND.find(k=>k[0].test(n));return k?k[1]:n};
+function draw(k,must){const old=store.get(SKEY),seen=new Set(Array.isArray(old)?old:[]),bag=shuffle([...STREETS[k].p]),left=[3,5,4],kinds={},out=[],used=new Set();
+ const lim=i=>[1,3,7].includes(i)?4:i%2===0&&i<5?7:5;
+ const take=(i,m)=>{out[i]=[m.n,m.d];used.add(m.n);left[m.r]--;const t=kindOf(m.n);kinds[t]=(kinds[t]||0)+1};
+ if(must)take(must.n.length>5?0:must.n.length>4?4:1,must);
+ for(const i of [1,3,0,7,2,5,6,8,9,10,11,4]){if(out[i])continue;const fit=bag.filter(m=>!used.has(m.n)&&m.n.length<=lim(i)&&(lim(i)<7||m.n.length>(i===4?3:5)));
+  const a=m=>!seen.has(m.n),b=m=>(kinds[kindOf(m.n)]||0)<(k?3:2),c=m=>left[m.r]>0;
+  take(i,fit.find(m=>a(m)&&b(m)&&c(m))||fit.find(m=>b(m)&&c(m))||fit.find(m=>a(m)&&b(m))||fit.find(b)||fit[0]||bag.find(m=>!used.has(m.n)&&m.n.length<=lim(i))||bag.find(m=>!used.has(m.n)))}
+ store.set(SKEY,[...out.map(m=>m[0]),...seen].slice(0,k?60:120));
+ STREETS[k].m=out;STREETS[k].s=PERM[Math.random()*PERM.length|0]}
+/* 메뉴마다 정해진 글씨체. tools/make_fonts.py도 같은 방법으로 고름 */
+const FONTS=STYLE.map(s=>s[2]).filter((f,i,a)=>a.indexOf(f)===i),POOLN=new Set(ALLM.map(m=>m.n));
+const fontOf=n=>FONTS[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%FONTS.length];
 /* 간판 */
 const tag=i=>{const t=signs[i].querySelector('small');const a=ago(M[i][0]);t.textContent=a||M[i][1];t.className=a?'st':''};
 function setStreet(k){
- if(k===CUSTOM)loadWeb();
+ if(!STREETS[k].m)draw(k);
+ if(STREETS[k].m.some(m=>!POOLN.has(m[0])))loadWeb();
  if(k!==street){street=k;M=STREETS[k].m;lit.clear();
-  wall.innerHTML=M.map(([n],i)=>{const v='bdh'.includes(SLOT[i]),[bg,fg,f]=STYLE[parseInt(STREETS[k].s[i],16)];return `<button class="sign${v?' v':''}" data-i="${i}" style="grid-area:${SLOT[i]};--bg:${bg};--fg:${fg};--f:${f};--n:${n.length}${f==='Dokdo'?';--k:1.2':''};--f2:${WEB[f][1]}" aria-pressed="true" aria-label="${esc(n)}"><span><i>${iconOf(n)}<small></small></i><b>${v?[...n].map(c=>`<em style="font-style:normal">${esc(c)}</em>`).join(''):esc(n)}</b></span></button>`}).join('');
+  wall.innerHTML=M.map(([n],i)=>{const v='bdh'.includes(SLOT[i]),[bg,fg]=STYLE[parseInt(STREETS[k].s[i],16)],f=fontOf(n);return `<button class="sign${v?' v':''}" data-i="${i}" style="grid-area:${SLOT[i]};--bg:${bg};--fg:${fg};--f:${f};--n:${n.length}${f==='Dokdo'?';--k:1.2':''};--f2:${WEB[f][1]}" aria-pressed="true" aria-label="${esc(n)}"><span><i>${iconOf(n)}<small></small></i><b>${v?[...n].map(c=>`<em style="font-style:normal">${esc(c)}</em>`).join(''):esc(n)}</b></span></button>`}).join('');
   signs=[...wall.children]}
  wall.classList.remove('show');M.forEach((_,i)=>{tag(i);light(i,true);signs[i].classList.remove('on2','win','want')})}   // 다시 켤 때 깜빡이면 앞사람이 끈 곳이 들켜서 조용히 켬
 function light(i,on){const was=lit.has(i),s=signs[i];on?lit.add(i):lit.delete(i);s.classList.toggle('off',!on);s.classList.toggle('on2',on&&!was);s.setAttribute('aria-pressed',on)}
-const putMenu=m=>{if(STREETS[CUSTOM].m===m)return;const same=JSON.stringify(STREETS[CUSTOM].m)===JSON.stringify(m);STREETS[CUSTOM].m=m;if(!same&&street===CUSTOM){street=-1;setStreet(CUSTOM)}};
+const putMenu=(k,m)=>{const o=STREETS[k];if(!m||JSON.stringify(o.m)===JSON.stringify(m))return;o.m=m;o.s=o.s||PERM[k%PERM.length];if(street===k){street=-1;setStreet(k)}};
 function lock(v){wall.classList.toggle('locked',v)}
 
 /* 냠 글자의 ㅁ이 입 */
@@ -302,13 +310,12 @@ addEventListener('pointermove',e=>look(e.clientX,e.clientY));addEventListener('p
 const note=t=>{$('#sub').innerHTML=esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>')},star=t=>'*'+String(t).replace(/\*/g,'')+'*';
 function say(h,p,html){$('h1').textContent=h;note(p);if(html!=null)act.innerHTML=html;$('#exit').hidden=mode==='start'||(!ROOM&&mode==='end');$('#exit').textContent='나가기';$('#mode').hidden=!$('#exit').hidden}
 const btn=(d,t,c='')=>`<button class="go ${c}" data-do="${d}">${t}</button>`;
-const streetBox=()=>`<select class="box" id="st" aria-label="골목">${STREETS.map((s,i)=>i&&STREETS[i-1].n===s.n?'':`<option value="${i}"${STREETS[street].n===s.n?' selected':''}>${s.n}</option>`).join('')}</select>${street===CUSTOM?btn('edit','직접 쓰기','line slim'):pages().length>1?btn('more','다른 간판','line slim'):''}`;
-const pages=()=>STREETS.map((s,i)=>s.n===STREETS[street].n?i:-1).filter(i=>i>=0);
-function more(){const p=pages();toStreet(p[(p.indexOf(street)+1)%p.length])}
-function toStreet(k){store.set('np_street',k);if(ROOM){setMe({st:k,cm:k===CUSTOM?mine||SAMPLE:null});setStreet(k);const b=$('#st');if(b){const h=b.parentNode,t=document.createElement('template');t.innerHTML=streetBox();h.querySelectorAll('.slim').forEach(x=>x.remove());b.replaceWith(t.content)}}else start(k)}
+const streetBox=()=>`<select class="box" id="st" aria-label="골목">${STREETS.map((s,i)=>`<option value="${i}"${i===street?' selected':''}>${s.n}</option>`).join('')}</select>${street===CUSTOM?btn('edit','직접 쓰기','line slim'):btn('more','다른 간판','line slim')}`;
+function more(){draw(street);const k=street;street=-1;toStreet(k)}
+function toStreet(k){store.set('np_street',k);if(ROOM){setStreet(k);setMe({st:k,cm:M});const b=$('#st');if(b){const h=b.parentNode,t=document.createElement('template');t.innerHTML=streetBox();h.querySelectorAll('.slim').forEach(x=>x.remove());b.replaceWith(t.content)}}else start(k)}
 
 /* 처음 화면 */
-function start(k){mode='start';putMenu(mine||SAMPLE);run++;turn=0;offs=[];wants=[];setStreet(typeof k==='number'?k:street<0?0:street);lock(false);face('open');
+function start(k){mode='start';putMenu(CUSTOM,mine||SAMPLE);run++;turn=0;offs=[];wants=[];setStreet(typeof k==='number'?k:street<0?0:street);lock(false);face('open');
  say('오늘 뭐 먹지?','싫은 곳은 *몰래 끄세요.* 누가 껐는지는 안 보여 줘요.',`${streetBox()}<div class="people" role="radiogroup" aria-label="이 기기로 같이 고를 사람">${[1,2,3,4,5,6].map(n=>`<button role="radio" aria-checked="${n===people}" aria-label="${n}명" data-n="${n}">${n}</button>`).join('')}</div><input class="box" id="at" maxlength="${AMAX}" autocomplete="off" aria-label="만날 곳" placeholder="어디서 만나요?" value="${esc(at)}">${btn('begin','이 기기로 '+people+'명','line')}${btn('invite','각자 폰으로')}<p id="key" class="w">방향키로 옮기고 스페이스로 끌 수 있어요.</p>`)}
 /* 불 끄기. 사람이 많으면 한 사람이 끄는 수를 줄여서 남는 곳이 있게 함 */
 const cap=()=>{const n=ROOM?1+guests().length:people;return n<3?FEW:n<5?3:2};
@@ -364,9 +371,9 @@ async function send(text,url){
 const here=()=>location.origin+location.pathname;
 const share=()=>send(`오늘은 ${near?near+'에서 ':''}${won}. ${rec?`${rec.by&&/번$/.test(rec.by)?'':rec.by?rec.by+' 추천 ':''}${quote(rec)}`:'냠픽에서 골랐어요.'}`,here()+'?r='+encodeURIComponent(won)+(rec?'&p='+encodeURIComponent(rec.p):'')+(near?'&a='+encodeURIComponent(near):''));
 /* 결과 링크로 들어온 사람 */
-function received(n,p,a){n=n.slice(0,12);near=cut(a,AMAX);p=cut(p,PMAX);let s=STREETS.findIndex(s=>s.m.some(m=>m[0]===n));setStreet(s<0?0:s);mode='end';lock(true);M.forEach((m,i)=>light(i,m[0]===n));face('wide');won=n;
+function received(n,p,a){n=n.slice(0,12);near=cut(a,AMAX);p=cut(p,PMAX);draw(0,ALLM.find(m=>m.n===n)||{n,d:'',r:1});street=-1;setStreet(0);mode='end';lock(true);M.forEach((m,i)=>light(i,m[0]===n));face('wide');won=n;
  say(`오늘은 ${n}`,(near&&!p?`${star(near)}에서 만나요. `:'')+(p?`친구 추천: ${star(p)}`:'친구가 보낸 결과예요.'),`${find(n,p)}${btn('fresh','나도 골라 보기','line w')}`)}
-function fresh(){history.replaceState(null,'',location.pathname);start()}
+function fresh(){history.replaceState(null,'',location.pathname);draw(0);street=-1;start(0)}
 
 /* ---------- 여러 폰으로 같이 고르기 (Supabase Realtime, 서버에 저장하지 않음) ----------
    각자 자기 상태(me)를 방에 올리고, 화면은 그 상태를 보고 정한다.
@@ -383,7 +390,7 @@ const persist=()=>ROOM&&store.set(RKEY,{code:ROOM.code,role:ROOM.role,me:ROOM.me
 function saved(){const o=store.get(RKEY);return o&&o.me&&o.me.id&&/^[A-Z0-9]{5}$/.test(o.code)&&Date.now()-o.t<(o.me.res?30*6e4:3*36e5)?o:null}
 function setMe(p){Object.assign(ROOM.me,p);ROOM.me.v++;persist();try{ROOM.ch&&ROOM.ch.track(ROOM.me)}catch{}}
 async function openRoom(role,code,old){
- const room=ROOM={role,code,known:{},tries:0,t0:Date.now(),me:old?old.me:{role,id:role[0]+Math.random().toString(36).slice(2,10),name:store.get(NAME)||(role==='host'?'방장':'친구'),j:Date.now(),v:0,...(role==='host'?{st:street,at,rd:1,cm:street===CUSTOM?mine||SAMPLE:null}:{})}};
+ const room=ROOM={role,code,known:{},tries:0,t0:Date.now(),me:old?old.me:{role,id:role[0]+Math.random().toString(36).slice(2,10),name:store.get(NAME)||(role==='host'?'방장':'친구'),j:Date.now(),v:0,...(role==='host'?{st:street,at,rd:1,cm:M}:{})}};
  try{await connect(room)}catch(e){if(ROOM===room)ROOM=null;throw e}
  if(ROOM!==room){drop(room);return}
  room.pt=setInterval(()=>ROOM===room&&sync(),5000);persist();sync()}
@@ -424,7 +431,7 @@ function roomView(){
   return screen(lost?'none':'find',()=>{quiet('room');face('shut');lost?say('방을 찾지 못했어요','방장이 나갔거나 주소가 달라요.',btn('quit','새로 고르기','w')):say('방을 찾는 중','잠깐만 기다려 주세요.','')})}
  ROOM.t0=Date.now();
  const st=int(host.st,0,STREETS.length-1)?host.st:0,res=host.res&&host.res.rd===rd?host.res:null;
- if(st===CUSTOM)putMenu(cleanMenu(host.cm)||SAMPLE);
+ putMenu(st,cleanMenu(host.cm));if(mode==='room'&&street!==st){setStreet(st);lock(true)}
  if(!isHost&&!me.in){
   if(guests().length>=MAXP-1)return screen('full',()=>{quiet('room');say('자리가 다 찼어요','한 방에 6명까지 들어올 수 있어요.',btn('quit','따로 고르기','w'))});
   return screen('join',()=>{street!==st&&setStreet(st);quiet('room');face('open');say(`${josa(hostName(),'이','가')} 불렀어요`,`${whereAt()?star(whereAt())+'에서 만나요. ':''}같이 고를 이름을 적어 주세요.`,nameBox()+btn('enter','들어가기','w'))})}
@@ -456,8 +463,8 @@ $('#exit').onclick=e=>{const b=e.currentTarget;if(!ROOM&&!offs.some(o=>o.size))r
 /* 내 골목 고치기: 저장을 눌러야만 바뀜 */
 const ed=$('#ed'),fill=m=>$('#edL').innerHTML=m.map(([n,d],i)=>`<div><b>${i+1}</b><input class="box" maxlength="${NMAX}" list="all" aria-label="${i+1}번 메뉴" placeholder="메뉴" value="${esc(n)}"><input class="box" maxlength="${DMAX}" aria-label="${i+1}번 작은 글씨" placeholder="작은 글씨" value="${esc(d)}"></div>`).join('');
 function edit(){fill(mine||SAMPLE);ed.returnValue='';ed.showModal()}
-$('#edR').onclick=()=>{const a=[...ALLM];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}fill(a.slice(0,12))};
-$('#all').innerHTML=ALLM.map(m=>`<option value="${m[0]}">`).join('');
+$('#edR').onclick=()=>{const a=[...ALLM];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}fill(a.slice(0,12).map(m=>[m.n,m.d]))};
+$('#all').innerHTML=ALLM.map(m=>`<option value="${m.n}">`).join('');
 ed.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(!e.isComposing){const a=[...ed.querySelectorAll('input')];(a[a.indexOf(e.target)+2]||a[0]).focus()}}};
 ed.onclose=()=>{if(ed.returnValue!=='ok')return;const v=[...ed.querySelectorAll('input')].map(i=>i.value);mine=cleanMenu(SAMPLE.map((_,i)=>[v[i*2],v[i*2+1]]));store.set(CKEY,mine);start(CUSTOM)};
 
@@ -489,7 +496,7 @@ wall.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],Arr
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* 들어온 길: 초대 링크, 하던 방, 결과 링크, 처음 */
 (async()=>{const q=new URLSearchParams(location.search),code=(q.get('room')||'').toUpperCase(),ok=/^[A-Z0-9]{5}$/.test(code),sv=saved();
- if(ok||(sv&&!q.get('r'))){const old=sv&&(!ok||sv.code===code)?sv:null;setStreet(old&&int(old.me.st,0,CUSTOM-1)?old.me.st:0);quiet('room');face('shut');say(old?'하던 방으로 가는 중':'방을 찾는 중','잠깐만 기다려 주세요.','');
+ if(ok||(sv&&!q.get('r'))){const old=sv&&(!ok||sv.code===code)?sv:null;if(old&&int(old.me.st,0,CUSTOM))putMenu(old.me.st,cleanMenu(old.me.cm));setStreet(old&&int(old.me.st,0,CUSTOM)?old.me.st:0);quiet('room');face('shut');say(old?'하던 방으로 가는 중':'방을 찾는 중','잠깐만 기다려 주세요.','');
   try{await openRoom(old?old.role:'guest',old?old.code:code,old)}catch{mode='room';say('연결이 안 돼요','인터넷을 확인하고 다시 열어 주세요.',btn('reload','다시 열기','w')+btn('quit','혼자 고르기','line w'))}return}
  if(q.get('r'))return received(q.get('r'),q.get('p'),q.get('a'));
  const last=store.get('np_street');start(int(last,0,CUSTOM)?last:0)})();
