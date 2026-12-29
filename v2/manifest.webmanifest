@@ -1,7 +1,7 @@
 {
   "name": "냠픽",
   "short_name": "냠픽",
-  "description": "안 당기는 간판의 불을 끄세요. 끝까지 켜진 집에서 먹어요.",
+  "description": "싫은 곳은 몰래 끄고, 남은 한 집에서 먹어요.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
