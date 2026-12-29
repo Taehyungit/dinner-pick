@@ -99,6 +99,9 @@ h1{font-size:clamp(23px,6.4vw,30px);font-weight:800;line-height:1.2;letter-spaci
 .people button{flex:1;min-width:0;min-height:44px;font-weight:700;font-size:17px}
 .people button+button{border-left:1px solid color-mix(in srgb,var(--ink) 40%,transparent)}
 .people [aria-checked=true]{background:var(--pick);color:var(--onpick)}
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dirs button{min-height:44px;border:2px solid var(--edge);border-radius:6px;font-weight:700;font-size:16px;white-space:nowrap}
+.dirs [aria-pressed=true]{background:var(--pick);color:var(--onpick);border-color:var(--pick)}
 .box{width:100%;min-width:0;min-height:48px;border:2px solid var(--edge);border-radius:6px;background:var(--field);padding:0 12px;font-size:17px;font-weight:700}
 select.box{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23777f83' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center/12px;padding-right:30px;cursor:pointer}
 .go{min-height:52px;padding:0 10px;background:var(--btn);color:var(--onbtn);border-radius:6px;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;line-height:1.2}
@@ -135,12 +138,12 @@ select.box{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
  #act{margin-top:clamp(12px,2vw,30px)}
  #act>*{grid-column:1/-1}#act>#st:has(+.slim){grid-column:1}#act>.slim{grid-column:2}
  .go{min-height:clamp(46px,7vh,92px);font-size:clamp(16px,min(1.35vw,2.5vh),30px)}
- .box,.people button{min-height:clamp(44px,5.8vh,76px);font-size:clamp(16px,min(1.3vw,2.4vh),28px)}
+ .box,.people button,.dirs button{min-height:clamp(44px,5.8vh,76px);font-size:clamp(16px,min(1.3vw,2.4vh),28px)}
  #exit,#mode{font-size:clamp(15px,min(1vw,1.8vh),22px)}
 }
 @media (orientation:landscape) and (min-height:600px){.lab{display:block;font-size:15px;font-weight:700;margin-bottom:-4px}}
 @media (orientation:landscape) and (max-width:1000px){#mode b{display:none}#face{width:min(46%,30vh)}}
-@media (orientation:landscape) and (max-height:480px){#app{grid-template-columns:clamp(236px,36vw,330px) minmax(0,1fr)}#panel{padding-top:12px;padding-bottom:12px}#face{width:52px}#act{gap:8px;margin-top:8px}#act>*{grid-column:auto}#act>.w{grid-column:1/-1}.people button{min-height:40px}.box{min-height:44px}.go{min-height:46px;font-size:15px}h1{font-size:23px}#sub{margin-top:2px}}
+@media (orientation:landscape) and (max-height:480px){#app{grid-template-columns:clamp(236px,36vw,330px) minmax(0,1fr)}#panel{padding-top:12px;padding-bottom:12px}#face{width:52px}#act{gap:8px;margin-top:8px}#act>*{grid-column:auto}#act>.w{grid-column:1/-1}.people button,.dirs button{min-height:40px}.dirs{gap:6px}.dirs button{font-size:14px}.box{min-height:44px}.go{min-height:46px;font-size:15px}h1{font-size:23px}#sub{margin-top:2px}}
 /* 가로로 든 폰: 얼굴 옆에 글을 두어 높이를 아낌 */
 @media (orientation:landscape) and (max-height:480px){#panel{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;align-content:end;align-items:center}#copy{margin-top:0;padding-top:0}#sub{min-height:2.9em}#act{margin-top:4px;min-height:100px;align-content:end}#act:empty{display:grid}}
 @media (min-width:1000px) and (hover:hover) and (pointer:fine){#key{display:block;font-size:14px;margin-top:14px}}
@@ -157,7 +160,7 @@ select.box{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 .box::placeholder{color:var(--text);opacity:.6}
 select option{background:var(--field);color:var(--text)}
 /* 윈도우 고대비: 배경색이 지워지면 켜짐/꺼짐을 구별할 수 없어서 간판 색은 지킴 */
-@media (forced-colors:active){.sign,#face,.go,.people button,#mode i{forced-color-adjust:none}}
+@media (forced-colors:active){.sign,#face,.go,.people button,.dirs button,#mode i{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.sign.on2{animation:none}}
 </style></head><body>
 <div id="app">
@@ -268,15 +271,21 @@ const iconOf=n=>{const k=KIND.find(k=>k[0].test(n));return k?`<svg viewBox="0 0 
 const SKEY='np_seen_v1',PERM=['0123456789ab','5b70926a8413','20b8713a6459','a946b0812753','87b1a5269304','40a27b185936'];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const kindOf=n=>{const k=KIND.find(k=>k[0].test(n));return k?k[1]:n};
-function draw(k,must){const old=store.get(SKEY),seen=new Set(Array.isArray(old)?old:[]),bag=shuffle([...STREETS[k].p]),left=[3,5,4],kinds={},out=[],used=new Set();
+const DIRS={국물:m=>!/^라면볶이|가스파초/.test(m.n)&&(/^(soup|pot)$/.test(kindOf(m.n))||/칼국수|쌀국수|라멘|라면|우동|짬뽕|수제비|잔치국수|락사|훈툰|카오소이/.test(m.n)),
+ '매운 것':m=>!/^(크림|짜장)떡볶이/.test(m.n)&&(/매운|매콤|칼칼|얼얼|알싸/.test(m.d)||/떡볶이|마라|짬뽕|불닭|쭈꾸미|낙지볶|낙곱|제육|닭갈비|김치찌|김치찜|육개장|닭발|고추|비빔[국만]|쫄면|똠얌|부대|닭볶음탕|아구찜|탄탄|마파|깐풍|양념치킨|오돌뼈|짜글이/.test(m.n)),
+ 면:m=>/^(noodle|pasta)$/.test(kindOf(m.n))&&!/리조또|빠에야|묵사발/.test(m.n),밥:m=>m.n!=='짜조'&&(/^(rice|roll|sushi)$/.test(kindOf(m.n))||/국밥|리조또|빠에야/.test(m.n)),
+ 고기:m=>!/조개|새우|멘보샤/.test(m.n)&&(/^(meat|chick|cut)$/.test(kindOf(m.n))||/불고기|제육|닭갈비|찜닭|두루치기/.test(m.n)),가볍게:m=>!/골뱅이|필리치즈|핫도그|프렌치/.test(m.n)&&(POOL.at(-1).p.includes(m)||/^(salad|roll|bread)$/.test(kindOf(m.n)))};
+/* keep: 남겨 둔 간판(자리와 이름 그대로), dir: 당기는 쪽 */
+function draw(k,must,keep,dir){const old=store.get(SKEY),seen=new Set(Array.isArray(old)?old:[]),own=dir?STREETS[k].p.filter(DIRS[dir]):STREETS[k].p,bag=shuffle(own.length<20&&dir?ALLM.filter(DIRS[dir]):[...own]),left=[3,5,4],kinds={},out=[],used=new Set();
  const lim=i=>[1,3,7].includes(i)?4:i%2===0&&i<5?7:5;
  const take=(i,m)=>{out[i]=[m.n,m.d];used.add(m.n);left[m.r]--;const t=kindOf(m.n);kinds[t]=(kinds[t]||0)+1};
+ for(const i of keep||[]){const [n,d]=STREETS[k].m[i];take(i,ALLM.find(m=>m.n===n)||{n,d,r:1})}
  if(must)take(must.n.length>5?0:must.n.length>4?4:1,must);
  for(const i of [1,3,0,7,2,5,6,8,9,10,11,4]){if(out[i])continue;const fit=bag.filter(m=>!used.has(m.n)&&m.n.length<=lim(i)&&(lim(i)<7||m.n.length>(i===4?3:5)));
-  const a=m=>!seen.has(m.n),b=m=>(kinds[kindOf(m.n)]||0)<(k?3:2),c=m=>left[m.r]>0;
+  const a=m=>!seen.has(m.n),b=m=>(kinds[kindOf(m.n)]||0)<(dir?12:k?3:2),c=m=>left[m.r]>0;
   take(i,fit.find(m=>a(m)&&b(m)&&c(m))||fit.find(m=>b(m)&&c(m))||fit.find(m=>a(m)&&b(m))||fit.find(b)||fit[0]||bag.find(m=>!used.has(m.n)&&m.n.length<=lim(i))||bag.find(m=>!used.has(m.n)))}
  store.set(SKEY,[...out.map(m=>m[0]),...seen].slice(0,k?60:120));
- STREETS[k].m=out;STREETS[k].s=PERM[Math.random()*PERM.length|0]}
+ STREETS[k].m=out;if(!keep||!keep.size)STREETS[k].s=PERM[Math.random()*PERM.length|0]}
 /* 메뉴마다 정해진 글씨체. tools/make_fonts.py도 같은 방법으로 고름 */
 const FONTS=STYLE.map(s=>s[2]).filter((f,i,a)=>a.indexOf(f)===i),POOLN=new Set(ALLM.map(m=>m.n));
 const fontOf=n=>FONTS[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%FONTS.length];
@@ -310,8 +319,15 @@ addEventListener('pointermove',e=>look(e.clientX,e.clientY));addEventListener('p
 const note=t=>{$('#sub').innerHTML=esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>')},star=t=>'*'+String(t).replace(/\*/g,'')+'*';
 function say(h,p,html){$('h1').textContent=h;note(p);if(html!=null)act.innerHTML=html;$('#exit').hidden=mode==='start'||(!ROOM&&mode==='end');$('#exit').textContent='나가기';$('#mode').hidden=!$('#exit').hidden}
 const btn=(d,t,c='')=>`<button class="go ${c}" data-do="${d}">${t}</button>`;
-const streetBox=()=>`<select class="box" id="st" aria-label="골목">${STREETS.map((s,i)=>`<option value="${i}"${i===street?' selected':''}>${s.n}</option>`).join('')}</select>${street===CUSTOM?btn('edit','직접 쓰기','line slim'):btn('more','다른 간판','line slim')}`;
-function more(){draw(street);const k=street;street=-1;toStreet(k)}
+const streetBox=()=>`<select class="box" id="st" aria-label="골목">${STREETS.map((s,i)=>`<option value="${i}"${i===street?' selected':''}>${s.n}</option>`).join('')}</select>${street===CUSTOM?btn('edit','직접 쓰기','line slim'):btn('more','메뉴 바꾸기','line slim')}`;
+/* 메뉴 바꾸기: 누르면 바로 바뀜. 괜찮은 간판은 눌러서 남기고, 당기는 쪽을 고를 수도 있음 */
+let pins=new Set(),dir='',from='';
+function redraw(k){street=-1;setStreet(k)}
+function more(){if(ROOM){draw(street);const k=street;street=-1;return toStreet(k)}from=mode;pins=new Set();dir='';mode='swap';run++;lock(false);face('open');swap()}
+function swap(){const k=street;draw(k,null,pins,dir);redraw(k);pins.forEach(pin);chew();swapSay()}
+function pin(i){signs[i].classList.add('want');const t=signs[i].querySelector('small');t.textContent='남길게요';t.className='st'}
+function swapSay(){const n=pins.size;say('이건 어때요?',n>11?'다 남겼어요. 이 중에서 고르면 돼요.':n?`*${n}곳은* 그대로 두고 나머지만 바꿔요.`:'괜찮은 간판은 *눌러서 남겨 두세요.*',`<div class="dirs w" role="group" aria-label="당기는 쪽">${Object.keys(DIRS).map(d=>`<button data-dir="${d}" aria-pressed="${d===dir}">${d}</button>`).join('')}</div>${n>11?'':btn('swap',n?'나머지 바꾸기':'또 바꾸기','line')}${btn('keep','이걸로 고르기',n>11?'w':'')}`)}
+function keep(){from==='pick'?begin():start()}
 function toStreet(k){store.set('np_street',k);if(ROOM){setStreet(k);setMe({st:k,cm:M});const b=$('#st');if(b){const h=b.parentNode,t=document.createElement('template');t.innerHTML=streetBox();h.querySelectorAll('.slim').forEach(x=>x.remove());b.replaceWith(t.content)}}else start(k)}
 
 /* 처음 화면 */
@@ -320,7 +336,8 @@ function start(k){mode='start';putMenu(CUSTOM,mine||SAMPLE);run++;turn=0;offs=[]
 /* 불 끄기. 사람이 많으면 한 사람이 끄는 수를 줄여서 남는 곳이 있게 함 */
 const cap=()=>{const n=ROOM?1+guests().length:people;return n<3?FEW:n<5?3:2};
 function begin(){mode='pick';run++;offs[turn]=new Set();wants[turn]=null;setStreet(street);lock(false);face('open');status()}
-function status(){const n=offs[turn].size;say(!ROOM&&people>1?`${turn+1}번 차례`:'싫은 곳을 끄세요',n?`${n}곳 껐어요. ${cap()>n?`*${cap()-n}곳 더* 끌 수 있어요.`:'다시 켜려면 간판을 누르세요.'}`:`비싸서든 어제 먹어서든, *${cap()}곳까지* 몰래 끌 수 있어요.`,(n?btn('begin','모두 켜기','line'):'')+btn('done',n?'다 껐어요':'다 괜찮아요',n?'':'w'))}
+function status(){const n=offs[turn].size;say(!ROOM&&people>1?`${turn+1}번 차례`:'싫은 곳을 끄세요',n?`${n}곳 껐어요. ${cap()>n?`*${cap()-n}곳 더* 끌 수 있어요.`:'다시 켜려면 간판을 누르세요.'}`:`비싸서든 어제 먹어서든, *${cap()}곳까지* 몰래 끌 수 있어요.`,(n?btn('begin','모두 켜기','line'):'')+(swappable()&&!n?btn('more','메뉴 바꾸기','line'):'')+btn('done',n?'다 껐어요':'다 괜찮아요',n||swappable()?'':'w'))}
+const swappable=()=>!ROOM&&!turn&&street!==CUSTOM;   // 친구가 같은 간판을 봐야 해서 첫 사람이 고르기 전까지만
 function done(){if(!ROOM&&people<2)return localReveal();want()}
 /* 먹고 싶은 곳: 하나만, 없으면 넘어감. 가 본 집이 있으면 적어서 추천 */
 function want(ask){mode='want';lock(false);const w=wants[turn],n=w&&M[w.i][0],o=n&&placeOf(n);
@@ -474,9 +491,10 @@ $('#mode').onclick=()=>{theme={auto:'light',light:'dark',dark:'auto'}[theme];try
 modeLabel();
 
 /* 누르기 */
-const DO={edit,more,begin,done,unpick,ask,unask,finish,localReveal,start:()=>start(),invite,invited,goPick,enter,again,publish,quit,share,fresh};
+const DO={edit,more,swap,keep,begin,done,unpick,ask,unask,finish,localReveal,start:()=>start(),invite,invited,goPick,enter,again,publish,quit,share,fresh};
 act.onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.n){people=+b.dataset.n;store.set('nyampick-people',people);act.querySelectorAll('[data-n]').forEach(x=>x.setAttribute('aria-checked',x===b));act.querySelector('[data-do=begin]').textContent='이 기기로 '+people+'명';return}
+ if(b.dataset.dir){dir=dir===b.dataset.dir?'':b.dataset.dir;const d=b.dataset.dir;swap();if(e.detail===0)act.querySelector(`[data-dir="${d}"]`).focus();return}
  DO[b.dataset.do]();if(e.detail===0)act.querySelector('.go')?.focus()};
 act.oninput=e=>{if(e.target.id==='at')setAt(e.target.value)};
 act.onchange=e=>{if(e.target.id!=='st')return;toStreet(+e.target.value);$('#st').focus()};
@@ -485,6 +503,7 @@ act.onkeydown=e=>{if(e.target.id==='at'&&e.key==='Enter'&&!e.isComposing){e.prev
  if(e.target.id==='nm'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();if(ROOM.role==='host')e.target.blur();else enter()}};
 wall.onclick=e=>{const s=e.target.closest('.sign');if(!s)return;const i=+s.dataset.i;
  if(mode==='start')begin();
+ if(mode==='swap'){if(pins.delete(i)){s.classList.remove('want');tag(i)}else{pins.add(i);pin(i);chew()}return swapSay()}
  if(mode==='want')return wantAt(i);
  if(mode!=='pick')return;const o=offs[turn];
  if(o.has(i)){o.delete(i);tag(i);light(i,true)}else{if(o.size>=cap()){note(`${cap()}곳까지만 끌 수 있어요. 하나를 다시 켜세요.`);const t=s.querySelector('small');t.className='st';t.textContent=cap()+'곳까지만';clearTimeout(s._t);s._t=setTimeout(()=>{if(lit.has(i)&&s.isConnected)tag(i)},1600);return}o.add(i);light(i,false);const t=signs[i].querySelector('small');t.textContent='껐어요';t.className='by st';chew()}
