@@ -1,7 +1,7 @@
 {
   "name": "냠픽",
   "short_name": "냠픽",
-  "description": "싫은 곳은 몰래 끄고, 남은 한 집에서 먹어요.",
+  "description": "친구와 각자 먹고 싶은 걸 고르면 서로 맞는 메뉴 하나를 정하고, 그 메뉴를 파는 근처 식당까지 찾아 줘요.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

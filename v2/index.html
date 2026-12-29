@@ -12,23 +12,23 @@ applyTheme();themeMQ.addEventListener('change',applyTheme)</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="냠픽">
-<meta name="description" content="먹고 싶은 것과 싫은 것만 누르면 오늘 먹을 메뉴를 골라 줘요.">
+<meta name="description" content="친구와 각자 먹고 싶은 걸 고르면 서로 맞는 메뉴 하나를 정하고, 그 메뉴를 파는 근처 식당까지 찾아 줘요.">
 <meta name="author" content="권태현">
 <meta name="copyright" content="© 2026 권태현 · Folio Studio. All rights reserved.">
 <link rel="license" href="https://dinner-pick-three.vercel.app/LICENSE.txt">
 <meta property="og:type" content="website">
-<meta property="og:title" content="냠픽, 오늘 뭐 먹지?">
-<meta property="og:description" content="먹고 싶은 것과 싫은 것만 누르면 오늘 먹을 메뉴를 골라 줘요.">
-<meta property="og:image" content="https://nyampick-dinner.vercel.app/og.jpg?v=3">
+<meta property="og:title" content="친구랑 뭐 먹을지, 냠픽이 정해 드려요">
+<meta property="og:description" content="친구와 각자 먹고 싶은 걸 고르면 서로 맞는 메뉴 하나를 정하고, 그 메뉴를 파는 근처 식당까지 찾아 줘요.">
+<meta property="og:image" content="https://nyampick-dinner.vercel.app/og.jpg?v=4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="불 켜진 음식 간판들과 냠픽 얼굴">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://nyampick-dinner.vercel.app/og.jpg?v=3">
+<meta name="twitter:image" content="https://nyampick-dinner.vercel.app/og.jpg?v=4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=6">
 <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=2">
 <link rel="icon" type="image/png" href="icons/icon-96.png?v=6">
-<title>냠픽, 오늘 뭐 먹지?</title>
+<title>냠픽, 친구랑 뭐 먹을지 정하기</title>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 @font-face{font-family:Gasoek;src:url(fonts/gasoek.woff2) format('woff2');font-display:block}
@@ -57,7 +57,7 @@ button{border:0;background:none;cursor:pointer;touch-action:manipulation}
 .sign{container-type:size;position:relative;background:var(--bg);color:var(--fg);border-radius:3px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),0 4px 0 var(--shade);overflow:hidden}
 .sign span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4cqh;flex-direction:column;line-height:1}
 .sign b{font:400 26px/1 var(--f);font:400 min(calc(84cqw/var(--n)*var(--k,1)),calc(52cqh*var(--k,1)))/1 var(--f),var(--f2,sans-serif),'Pretendard Variable','Malgun Gothic',sans-serif;white-space:nowrap}
-.sign small{white-space:nowrap;line-height:1.1;font-size:clamp(12px,9cqmin,30px);font-weight:500;letter-spacing:.02em}
+.sign small{white-space:nowrap;line-height:1.1;font-size:clamp(13px,10cqmin,30px);font-weight:500;letter-spacing:.02em}
 .sign.want small,.sign.off small.by{font-weight:800}
 .seg button{font-size:16px}
 .sign i{display:flex;align-items:center;justify-content:center;gap:clamp(4px,3cqmin,14px);font-style:normal;max-width:96cqw}
@@ -73,9 +73,17 @@ button{border:0;background:none;cursor:pointer;touch-action:manipulation}
 .sign.v span{flex-direction:column;gap:3cqh}
 .sign.v b{display:flex;flex-direction:column;font-size:min(66cqw,calc(62cqh/var(--n)))}
 .sign.off{background:var(--off);color:var(--offtext);box-shadow:inset 0 0 0 2px var(--offline),0 4px 0 var(--offshade)}
-.sign.off small{visibility:hidden}
-.sign.off small.by{visibility:visible;color:var(--by)}
+.sign.off small:not(.by){display:none}
+.sign.off small.by{color:var(--by)}
 .sign.want{z-index:2;outline:clamp(3px,.55vmin,6px) solid var(--focus);outline-offset:1px}
+/* 정해진 메뉴: 벽에 있던 간판이 앞으로 나와 커짐 */
+.big{position:absolute;z-index:4;inset:20% 7% 24%;border-radius:5px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),0 6px 0 var(--shade);outline:clamp(5px,.8vmin,9px) solid var(--focus);outline-offset:3px;animation:big .38s cubic-bezier(.2,.8,.25,1)}
+.big small{font-size:clamp(15px,8cqmin,36px)}.big svg{width:clamp(26px,28cqh,150px);height:clamp(26px,28cqh,150px)}.big b{font-size:min(calc(80cqw/var(--n)*var(--k,1)),calc(46cqh*var(--k,1)))}
+:root.dark .sign.big{opacity:1}.has .sign.win{visibility:hidden}.has .sign.off{opacity:.55}
+@keyframes big{0%{transform:var(--from)}100%{transform:none}}
+:root.lite .big{animation:none}
+@supports not (width:1cqw){.big b{font-size:clamp(30px,9vmin,90px)}.big svg{width:44px;height:44px}}
+@media (orientation:landscape){.big{inset:18% 17% 20%}}
 .sign.on2{animation:tube .22s steps(1)}
 .sign.turn{animation:turn .42s cubic-bezier(.2,.8,.3,1) calc(var(--i)*22ms) backwards}
 @keyframes turn{0%{transform:perspective(700px) rotateX(-90deg)}100%{transform:perspective(700px)}}
@@ -100,7 +108,7 @@ h1{font-size:clamp(23px,6.4vw,30px);font-weight:800;line-height:1.2;letter-spaci
 #sub{color:var(--soft);font-size:16px;line-height:1.45;margin-top:3px;min-height:2.9em}
 #face{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #face:active{transform:translateY(3px);box-shadow:0 1px 0 #c49a12}
-#wx{display:block}#wx button{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;padding:0 14px 0 10px;border:2px solid var(--text);border-radius:6px;font-weight:800;color:var(--text)}#wx svg{width:18px;height:18px;fill:currentColor}
+#wx{display:block}
 #act{grid-column:1/-1;margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (orientation:portrait){#act{min-height:110px;align-content:end}}
 @media (orientation:landscape){#act:empty{display:none}}
@@ -130,6 +138,14 @@ select.box{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 #mode[data-v=dark] i{background:var(--ink)}
 #conn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;background:var(--field);border:2px solid var(--ink);padding:9px 16px;border-radius:4px;font-size:15px;font-weight:700;white-space:nowrap}
 #key{display:none}
+/* 첫 화면: 무엇을 하는 곳인지가 가장 크게. 위치와 종류는 글자만 */
+#wx button{font-size:15px;font-weight:600;color:var(--soft);min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:4px}
+.two2{flex-direction:column;gap:3px;padding:7px 6px}.two2 small{font-size:.78em;font-weight:500;opacity:.85}
+.quiet{min-height:44px;font-size:16px;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+h1{text-wrap:balance}@media (orientation:portrait){.first h1{font-size:clamp(23px,6.9vw,38px)}}@media (orientation:landscape) and (min-height:481px){.first h1{font-size:clamp(24px,min(2.65vw,6vh),70px)}}@media (orientation:landscape) and (max-height:480px) and (max-width:760px){#sub{font-size:14px!important;line-height:1.35}#wx button{min-height:36px}#mode span{display:none}.first h1{font-size:21px}}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tri .go{padding:0 3px;font-size:15px;min-height:46px}@media (orientation:landscape){.tri{gap:5px}.tri .go{font-size:13px;letter-spacing:-.03em}}
+#ab{display:block;margin-top:.3em}
+#talk{position:fixed;z-index:5;max-width:min(280px,80vw);padding:8px 13px;background:var(--btn);color:var(--onbtn);border-radius:6px;font-size:16px;font-weight:700;line-height:1.35;pointer-events:none}
 .lab{display:none}
 
 /* 태블릿 세로: 안내판이 한 줄 띠 */
@@ -153,9 +169,9 @@ select.box{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
  .box,.people button{min-height:clamp(44px,5.8vh,76px);font-size:clamp(16px,min(1.3vw,2.4vh),28px)}
  #exit,#mode{font-size:clamp(15px,min(1vw,1.8vh),22px)}
 }
-@media (orientation:portrait),(max-height:559px){.bar button:not(.q){display:none}.bar .kinds{border-color:transparent;text-decoration:underline;text-underline-offset:4px}}
+@media all{.bar button:not(.q){display:none}.bar .kinds{border-color:transparent;text-decoration:underline;text-underline-offset:4px}}
 @media (max-width:359px){.bar{gap:4px}.bar button{padding:0 5px;font-size:15px}}
-@media (orientation:landscape) and (min-height:560px){.bar .kinds{display:none}.bar button{flex:none}.bar{flex-wrap:wrap;gap:clamp(5px,.5vw,10px)}.bar button{min-height:clamp(34px,4.6vh,64px);padding:0 clamp(8px,.75vw,18px);font-size:clamp(14px,min(1.1vw,2vh),24px)}}
+@media (orientation:landscape) and (min-height:560px){.bar button{flex:1 1 auto}.bar{gap:clamp(4px,.4vw,10px)}.bar button{min-height:clamp(34px,4.6vh,64px);padding:0 clamp(3px,.35vw,18px);font-size:clamp(15px,min(1.15vw,2.1vh),24px)}}
 @media (orientation:landscape) and (min-height:481px){#face{flex:none}}
 @media (orientation:landscape) and (min-height:481px) and (max-height:700px){#face{width:min(40%,15vh)}#copy{padding-top:10px}#act{margin-top:10px;gap:8px}#key{display:none!important}}
 @media (orientation:landscape) and (min-height:600px){.lab{display:block;font-size:15px;font-weight:700;margin-bottom:-4px}}
@@ -165,7 +181,7 @@ select.box{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 @media (orientation:landscape) and (max-height:480px){#panel{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;align-content:end;align-items:center}#copy{margin-top:0;padding-top:0}#sub{min-height:2.9em}#act{margin-top:4px;min-height:100px;align-content:end}#act:empty{display:grid}}
 @media (min-width:1000px) and (hover:hover) and (pointer:fine){#key{display:block;font-size:14px;margin-top:14px}}
 @media (orientation:landscape) and (min-height:700px) and (pointer:coarse){.bar button{min-height:44px;min-width:44px}}
-@media (orientation:landscape) and (max-height:480px) and (max-width:760px){#wx svg{display:none}#wx button{padding:0 10px;white-space:nowrap}}
+@media (orientation:landscape) and (max-height:480px) and (max-width:760px){.quiet,#wx button{font-size:14px}}
 /* 종류 줄이 좁은 화면: 하나를 덜 보여 줘서 더 보기가 잘리지 않게 함 */
 @media (orientation:landscape) and (max-height:480px) and (max-width:900px),(orientation:portrait) and (min-width:640px) and (max-width:860px){.bar{gap:4px}.bar [data-cat="d매운 것"]:not([aria-pressed=true]),.bar.etc [data-cat="d국물"]{display:none}}
 @media (max-width:380px){.bar.etc [data-cat="d국물"]{display:none}}
@@ -205,7 +221,7 @@ select.box{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 select option{background:var(--field);color:var(--text)}
 /* 윈도우 고대비: 배경색이 지워지면 켜짐/꺼짐을 구별할 수 없어서 간판 색은 지킴 */
 @media (forced-colors:active){.sign,#face,.go,.people button,.bar button,#mode i{forced-color-adjust:none}}
-@media (prefers-reduced-motion:reduce){.sign.on2{animation:none}}
+@media (prefers-reduced-motion:reduce){.sign.on2,.big{animation:none}}
 </style></head><body>
 <main id="app">
 <section id="wall" aria-label="메뉴 간판"></section>
@@ -219,16 +235,16 @@ select option{background:var(--field);color:var(--text)}
  <g id="mouth"></g>
 </svg>
 <div id="copy" aria-live="polite"><h1></h1><p id="sub"></p></div>
-<div id="act"></div>
+<div id="act"></div><div id="talk" role="status" hidden></div>
 <button id="exit" hidden>나가기</button><button id="mode"><i></i><span><b>화면: </b><u></u></span></button>
 </section></main>
 <dialog id="nd" aria-labelledby="ndT"><h2 id="ndT">근처 식당</h2><p id="ndP" role="status"></p><div id="ndL"></div><footer id="ndF"></footer></dialog>
 <dialog id="md" aria-labelledby="mdT"><h2 id="mdT"></h2><div id="mdL"></div><footer><button class="go line" data-do="shut">닫기</button></footer></dialog>
 <dialog id="pd" aria-labelledby="pdT"><h2 id="pdT">고른 것</h2><p>누르면 빠져요.</p><div id="pdL"></div><footer><button class="go w" data-do="shut">다 봤어요</button></footer></dialog>
-<dialog id="ad" aria-labelledby="adT"><h2 id="adT">못 먹는 것</h2><p>고르면 간판과 추천에서 빼요. 이 기기에만 저장하고, 친구 방에서는 추천에서 빼려고 방에 함께 보내요. 누구 것인지는 화면에 안 나와요.</p><div class="chips" id="adK" role="group" aria-label="못 먹는 것"></div><input class="box" id="adW" maxlength="60" autocomplete="off" aria-label="직접 적기" placeholder="직접 적기 (예: 고수, 가지)"><p><b>메뉴 이름과 흔한 재료로만 걸러서 빠뜨릴 수 있어요.</b> 재료는 가게마다 달라요. 알레르기가 있으면 꼭 식당에 확인하세요.</p><p id="adN" role="status"></p><footer><button class="go line" data-do="shut">취소</button><button class="go" data-do="ok">저장</button></footer></dialog>
+<dialog id="ad" aria-labelledby="adT"><h2 id="adT">못 먹는 것</h2><p><b>고르면 간판과 추천에서 빠져요.</b> 이 기기에만 저장돼요. 친구 방에는 추천에서 빼려고 함께 보내고, 누구 것인지는 안 나와요.</p><div class="chips" id="adK" role="group" aria-label="못 먹는 것"></div><input class="box" id="adW" maxlength="60" autocomplete="off" aria-label="직접 적기" placeholder="직접 적기 (예: 고수, 가지)"><p><b>다 걸러 내지는 못해요.</b> 메뉴 이름과 흔한 재료만 보고 빼요. 알레르기가 있으면 꼭 식당에 확인하세요.</p><p id="adN" role="status"></p><footer><button class="go line" data-do="shut">취소</button><button class="go" data-do="ok">저장</button></footer></dialog>
 <dialog id="cd" aria-labelledby="cdT"><h2 id="cdT">결과 카드</h2><img id="cdI" alt="" width="1080" height="1350"><p id="cdP" role="status"></p><footer id="cdF"></footer></dialog>
 <dialog id="ed" aria-labelledby="edT"><form method="dialog" autocomplete="off">
-<header><h2 id="edT">내 골목 간판</h2><p>메뉴나 단골집 이름을 쓰세요. 한 글자만 써도 메뉴를 찾아 줘요.</p></header>
+<header><h2 id="edT">메뉴 직접 쓰기</h2><p>메뉴나 단골집 이름을 쓰세요. 한 글자만 써도 메뉴를 찾아 줘요.</p></header>
 <div id="edL"></div><datalist id="all"></datalist>
 <footer><button type="button" class="go line" id="edR">섞어 채우기</button><button class="go line" value="no" formnovalidate>취소</button><button class="go" value="ok">저장</button></footer>
 </form></dialog>
@@ -252,7 +268,7 @@ const CUSTOM=STREETS.length,CKEY='np_custom_v1',NMAX=7,DMAX=8;
 const SAMPLE=[['제육덮밥','불향'],['순대국','들깨'],['돈까스','왕돈까스'],['포케','연어'],['마라샹궈','얼얼한'],['유부초밥','두 개 더'],['쌀국수','고수 빼고'],['버거','패티 두 장'],['김치찜','공깃밥'],['파스타','크림'],['라멘','차슈 추가'],['수제비','뜨끈한']];
 const cleanMenu=a=>Array.isArray(a)&&a.length===12?a.map((x,i)=>{const n=String(x&&x[0]||'').replace(/\s+/g,' ').trim().slice(0,NMAX);return[n||SAMPLE[i][0],String(x&&x[1]||'').trim().slice(0,DMAX)]}):null;
 let mine=null;try{mine=cleanMenu(JSON.parse(localStorage.getItem(CKEY)))}catch{}
-STREETS.push({n:'내 골목',m:mine||SAMPLE,s:'40a27b185936'});
+STREETS.push({n:'직접 쓴 메뉴',m:mine||SAMPLE,s:'40a27b185936'});
 const STYLE=[['#5a3016','#ffdf9e','Gasoek'],['#be2a22','#ffffff','BlackHan'],['#9e1218','#ffe08a','SongM'],['#d7ecf5','#12407a','SongM'],['#c04c12','#ffffff','Dokdo'],['#fafaf7','#be2a22','BlackHan'],['#0c6e3e','#ffffff','Bagel'],['#efbd34','#8f150d','DoHyeon'],['#f5f3ec','#15181a','Yeon'],['#1d3f94','#ffffff','DoHyeon'],['#c4281f','#fff1cc','Bagel'],['#0a5f5e','#ffe27a','Gugi']];
 const SLOT='abcdefghijkl',MAXP=6;
 const $=s=>document.querySelector(s),wall=$('#wall'),act=$('#act'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -265,6 +281,8 @@ const josa=(s,a,b)=>{const c=s.charCodeAt(s.length-1);return s+(c>=0xac00&&c<=0x
 let lite=store.get('np_lite')===1||(navigator.deviceMemory||8)<=2||(navigator.hardwareConcurrency||8)<=2;
 const goLite=()=>{lite=true;document.documentElement.classList.add('lite')};if(lite)goLite();
 function watch(){if(lite||calm||watch.on)return;watch.on=1;let n=0,slow=0,t=performance.now();const f=now=>{const d=now-t;t=now;if(n++&&d>40)slow++;if(n<22&&!document.hidden)return requestAnimationFrame(f);watch.on=0;if(slow>5){goLite();store.set('np_lite',1)}};requestAnimationFrame(f)}
+/* 창 크기를 재면 배치를 한 번 더 하게 되므로 화면 조건으로 물음 */
+const LOW=matchMedia('(max-height:599px)');
 let kb=false,lastDo='',street=-1,M=[],signs=[],lit=new Set(),picks=[],people=2,turn=0,mode='start',run=0,ROOM=null;
 people=Math.min(MAXP,Math.max(1,+store.get('nyampick-people')||2));
 
@@ -395,10 +413,13 @@ const FONTS=STYLE.map(s=>s[2]).filter((f,i,a)=>a.indexOf(f)===i),POOLN=new Set(A
 const fontOf=n=>FONTS[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%FONTS.length];
 /* 간판 */
 const tag=i=>{const t=signs[i].querySelector('small');const a=ago(M[i][0]);t.textContent=a||M[i][1];t.className=a?'st':''};
-function signHTML(i){const n=M[i][0],v='bdh'.includes(SLOT[i]),[bg,fg]=STYLE[parseInt(STREETS[street].s[i],16)],f=fontOf(n);return `<button class="sign${v?' v':''}" data-i="${i}" style="grid-area:${SLOT[i]};--bg:${bg};--fg:${fg};--f:${f};--n:${n.length}${f==='Dokdo'?';--k:1.2':''};--f2:${WEB[f][1]}" aria-pressed="true" aria-label="${esc(n)}"><span><i>${iconOf(n)}<small></small></i><b>${v?[...n].map(c=>`<em style="font-style:normal">${esc(c)}</em>`).join(''):esc(n)}</b></span></button>`}
+function signHTML(i,big){const n=M[i][0],v=!big&&'bdh'.includes(SLOT[i]),[bg,fg]=STYLE[parseInt(STREETS[street].s[i],16)],f=fontOf(n);return `<${big?'div aria-hidden="true"':'button'} class="sign${v?' v':''}${big?' big':''}"${big?'':` data-i="${i}"`} style="${big?'':`grid-area:${SLOT[i]};`}--bg:${bg};--fg:${fg};--f:${f};--n:${n.length}${f==='Dokdo'?';--k:1.2':''};--f2:${WEB[f][1]}" ${big?'':`aria-pressed="true" aria-label="${esc(n)}"`}><span><i>${iconOf(n)}<small></small></i><b>${v?[...n].map(c=>`<em style="font-style:normal">${esc(c)}</em>`).join(''):esc(n)}</b></span></${big?'div':'button'}>`}
 /* 추천 메뉴가 벽에 없으면 간판 하나를 그 메뉴로 돌림 */
 function turnSign(i,m){M=[...M];M[i]=m;STREETS[street].m=M;const t=document.createElement('template');t.innerHTML=signHTML(i);const s=t.content.firstChild;signs[i].replaceWith(s);signs[i]=s;lit.delete(i);tag(i);if(!POOLN.has(m[0]))loadWeb();if(!calm&&!lite){s.style.setProperty('--i',0);s.classList.add('turn');s.addEventListener('animationend',()=>s.classList.remove('turn'),{once:true})}}
-function setStreet(k){
+/* 고른 간판을 크게 앞으로. 그림 한 장만 움직여서 느린 기기에서도 가벼움 */
+function bigSign(i){smallAgain();const o=signs[i],a=o.getBoundingClientRect(),t=document.createElement('template');t.innerHTML=signHTML(i,1);const e=t.content.firstChild,q=e.querySelector('small');q.textContent=M[i][1]===undefined?'':M[i][1];if(!q.textContent)q.remove();wall.append(e);wall.classList.add('has');if(calm||lite)return;const b=e.getBoundingClientRect();e.style.setProperty('--from',`translate(${(a.left+a.width/2-b.left-b.width/2).toFixed(0)}px,${(a.top+a.height/2-b.top-b.height/2).toFixed(0)}px) scale(${(a.width/b.width).toFixed(3)})`)}
+function smallAgain(){if(!wall.classList.contains('has'))return;wall.classList.remove('has');wall.querySelector('.big')?.remove()}
+function setStreet(k){smallAgain();
  if(!STREETS[k].m)draw(k);
  if(STREETS[k].m.some(m=>!POOLN.has(m[0])))loadWeb();
  if(k!==street){street=k;M=STREETS[k].m;lit.clear();
@@ -434,8 +455,11 @@ const act2=k=>rest==='shut'?0:play2(ACT[k]);
 let pokes=0,pokeT=0,said=-1;
 const TALK=[['lick',n=>`${n} 먹고 싶다`],['oh',n=>`${josa(n,'은','는')} 언제 먹었어요?`],['wink',()=>'저는 다 좋아요'],['munch',n=>`${n} 냄새 나요`],['grin',()=>'배고프면 다 맛있죠'],['flat',()=>'고민하다 식겠어요'],['lick',()=>'아까부터 배고파요']];
 function talk(quiet){let i;do i=Math.random()*TALK.length|0;while(i===said);said=i;const [k,f]=TALK[i];act2(k);
- if(mode!=='start')return;const c=$('#copy');c.setAttribute('aria-live',quiet?'off':'polite');const l=[...lit].map(i=>M[i][0]).filter(n=>n.length<5);$('h1').textContent=f(l[Math.random()*l.length|0]||M[0][0]);setTimeout(()=>c.setAttribute('aria-live','polite'),50)}
-function poke(){touched=true;const now=Date.now();pokes=now-pokeT<1200?pokes+1:1;pokeT=now;if(rest==='shut')return;if(pokes>4){pokes=0;act2('flat');if(mode==='start')$('h1').textContent='그만 찌르고 골라요';return}talk()}
+ if(mode!=='start')return;const l=[...lit].map(i=>M[i][0]).filter(n=>n.length<5);bubble(f(l[Math.random()*l.length|0]||M[0][0]),quiet)}
+/* 말은 말풍선으로만. 제목은 늘 무엇을 하는 곳인지 말함 */
+function bubble(t,quiet){const e=$('#talk'),b=$('#face').getBoundingClientRect(),w=$('#panel').getBoundingClientRect(),land=innerWidth>innerHeight,tall=land&&innerHeight>480;e.setAttribute('aria-live',quiet?'off':'polite');e.hidden=false;e.textContent=t;e.style.left=(tall?b.right+12:land?w.right+8:b.left)+'px';e.style.top=land?b.top+b.height*(tall?.45:.1)+'px':'';e.style.bottom=land?'':innerHeight-w.top+8+'px';clearTimeout(bubble.t);bubble.t=setTimeout(hush,2600)}
+function hush(){const e=$('#talk');if(!e.hidden)e.hidden=true}
+function poke(){touched=true;const now=Date.now();pokes=now-pokeT<1200?pokes+1:1;pokeT=now;if(rest==='shut')return;if(pokes>4){pokes=0;act2('flat');if(mode==='start')bubble('그만 찌르고 골라요');return}talk()}
 $('#face').onclick=poke;$('#face').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke()}};
 /* 가만히 둬도: 깜빡이고, 간판을 둘러보고, 가끔 입맛을 다심. 말은 처음 화면에서 세 번까지만 */
 let idles=0,spoke=0;
@@ -452,13 +476,15 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!lite)lookSoon(e)
 
 /* 별표로 감싼 말만 굵고 진하게 */
 const note=t=>{$('#sub').innerHTML=esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>')},star=t=>'*'+String(t).replace(/\*/g,'')+'*';
-function say(h,p,html){soon();$('#sub').className=mode==='pick'?'hold':'';$('h1').textContent=h;note(p);if(html!=null){act.innerHTML=html;refocus()}$('#exit').hidden=mode==='start'||(!ROOM&&mode==='end');$('#exit').textContent=mode==='who'?'뒤로':'나가기';$('#mode').hidden=!$('#exit').hidden}
+function say(h,p,html){soon();hush();$('#sub').className=mode==='pick'?'hold':'';$('#copy').className=mode==='start'?'first':'';$('h1').textContent=h;note(p);if(html!=null){act.innerHTML=html;refocus()}$('#exit').hidden=mode==='start'||(!ROOM&&mode==='end');$('#exit').textContent=mode==='who'?'뒤로':'나가기';$('#mode').hidden=!$('#exit').hidden}
 const btn=(d,t,c='')=>`<button class="go ${c}" data-do="${d}">${t}</button>`;
 /* 종류 고르기: 좁은 화면은 자주 쓰는 것만 보이고 나머지는 한 번에 펼침. 고른 종류는 늘 보이게 함. 넓은 화면은 모두 보임 */
 const catNow=()=>dir?'d'+dir:'s'+street,avoidName=()=>`못 먹는 것${avoid.k.length+avoid.w.length?' '+(avoid.k.length+avoid.w.length):''}`;
 const catList=()=>[['s0','전체'],...Object.keys(DIRS).map(d=>['d'+d,d]),...STREETS.map((s,i)=>['s'+i,s.n]).filter(([k,n])=>k!=='s0'&&!DIRS[n]&&(mode!=='pick'||k!=='s'+CUSTOM))];
 const bar=()=>{const now=catNow(),q=['s0','s1','d국물','d매운 것'];if(!q.includes(now))q[3]=now;
- return `<div class="bar w${q[3]==='d매운 것'?'':' etc'}" role="group" aria-label="메뉴 종류">${catList().map(([k,n])=>`<button${q.includes(k)?' class="q"':''} data-cat="${k}" aria-pressed="${k===now}">${n}</button>`).join('')}${mode==='start'?`<button data-do="avoid">${avoidName()}</button>`:''}${md.showModal?'<button class="q kinds" data-do="kinds">더 보기</button>':''}</div>`};
+ return `<div class="bar w${q[3]==='d매운 것'?'':' etc'}" role="group" aria-label="메뉴 종류">${catList().map(([k,n])=>`<button${q.includes(k)?' class="q"':''} data-cat="${k}" aria-pressed="${k===now}">${n}</button>`).join('')}${mayAvoid()?`<button data-do="avoid">${avoidName()}</button>`:''}${md.showModal?'<button class="q kinds" data-do="kinds">더 보기</button>':''}</div>`};
+/* 못 먹는 것은 이 기기 주인 것이라, 폰을 돌릴 때는 첫 사람에게만 보임 */
+const mayAvoid=()=>mode==='start'||mode==='pick'&&(ROOM||turn===0);
 const swapBtn=()=>street===CUSTOM?btn('edit','직접 쓰기','line slim'):btn('more','메뉴 바꾸기','line slim');
 /* 고르는 중에는 먹고 싶다고 한 간판은 그 자리에 남기고 나머지만 바꿈 */
 function cat(k){dir=k[0]==='d'?k.slice(1):'';const n=dir?0:+k.slice(1);
@@ -472,11 +498,14 @@ let dir='';
 
 /* 처음 화면 */
 function start(k){mode='start';result=null;putMenu(CUSTOM,mine||SAMPLE);run++;turn=0;picks=[];base=null;setStreet(typeof k==='number'?k:street<0?0:street);lock(false);face('open');
- say(wxLine()||'오늘 뭐 먹지?','당기는 메뉴를 *눌러 보세요.*',`${bar()}${swapBtn()}${btn('who','고르기 시작')}<p id="key" class="w">방향키로 옮기고 엔터로 눌러요.</p>`);wxNote()}
+ const c=catList().find(c=>c[0]===catNow());
+ say('친구랑 뭐 먹을지 정해 드려요',(LOW.matches?'각자 고르면':'각자 먹고 싶은 걸 고르면')+' *서로 맞는 메뉴*와 근처 식당을 찾아 줘요.',`${btn('who','친구와 같이 정하기','w')}${btn('solo','혼자 정하기','line')}${street===CUSTOM?`<button class="quiet" data-do="edit">메뉴 직접 쓰기</button>`:''}${md.showModal?`<button class="quiet kinds" data-do="kinds">${c&&c[0]!=='s0'?'메뉴 종류: '+c[1]:'메뉴 종류'}</button>`:''}<p id="key" class="w">방향키로 옮기고 엔터로 눌러요.</p>`);wxNote()}
 /* 몇 명인지는 고르기 직전에만 물음. 전에 정한 대로 채워 둠 */
-let pend=-1;
-function who(i){mode='who';run++;pend=Number.isInteger(i)?i:-1;lock(false);say('몇 명이 먹어요?',people<2?'당기는 걸 눌러 봐도 되고, 바로 추천받아도 돼요.':'폰 하나를 돌려도 되고, 링크로 불러도 돼요.',
- `<div class="people w" role="radiogroup" aria-label="같이 먹는 사람">${[1,2,3,4,5,6].map(n=>`<button role="radio" aria-checked="${n===people}" data-n="${n}">${n<2?'혼자':n+'명'}</button>`).join('')}</div><input class="box w" id="at" maxlength="${AMAX}" autocomplete="off" aria-label="만날 곳" placeholder="어디서 만나요? (안 적어도 돼요)" value="${esc(at)}">${people<2?btn('quick','바로 추천','line')+btn('go','골라 보기'):btn('go','폰 하나로','line')+btn('invite','각자 폰으로')}`)}
+let pend=-1,alone1=false,grp=people>1?people:2;
+function group(){alone1=false;people=grp;who()}
+function solo(){alone1=true;people=1;who()}
+function who(i){mode='who';loadAbout();if(people>1)grp=people;run++;pend=Number.isInteger(i)?i:-1;lock(false);say(alone1?'어디서 먹어요?':'몇 명이 먹어요?',people<2?'당기는 걸 눌러 봐도 되고, 바로 추천받아도 돼요.':'무엇을 골랐는지는 서로 안 보여요.',
+ `${alone1?'':`<div class="people w" role="radiogroup" aria-label="같이 먹는 사람">${[1,2,3,4,5,6].map(n=>`<button role="radio" aria-checked="${n===people}" data-n="${n}">${n<2?'혼자':n+'명'}</button>`).join('')}</div>`}<input class="box w" id="at" maxlength="${AMAX}" autocomplete="off" aria-label="만날 곳" placeholder="${people<2?'동네나 역 이름':'어디서 만나요?'} (안 적어도 돼요)" value="${esc(at)}">${people<2?btn('quick','바로 추천','line')+btn('go','골라 보기'):btn('go','폰 하나로<small>돌려 가며 골라요</small>','line two2')+btn('invite','각자 폰으로<small>링크로 불러요</small>','two2')}`)}
 function go(){via=true;quickly=false;handed=0;store.set('nyampick-people',people);const i=pend;pend=-1;begin();if(i>=0)signs[i].click()}
 function quick(){quickly=true;via=true;store.set('nyampick-people',1);turn=0;setBase();picks=[blank()];localReveal()}
 const wxPick=()=>{const l=M.map(([n])=>[n,fits(BYN.get(n))]).filter(x=>x[1]>.05).sort((a,b)=>b[1]-a[1]).slice(0,2);return l.length?l[Math.random()*l.length|0][0]:''};
@@ -484,7 +513,7 @@ function wxLine(){const l=town&&M.map(m=>m[0]).filter(n=>town.m.includes(n));if(
 /* 안내 글 아래 한 줄: 날씨를 볼지 묻거나, 본 날씨를 알려 줌 */
 function wxNote(t){if(mode!=='start')return;let e=$('#wx');if(!e){e=document.createElement('span');e.id='wx';$('#sub').append(' ',e)}
  const w=wx&&`${wx.t}도, ${wx.sky}. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>`;
- e.innerHTML=t?esc(t):town||wx?(town?town.n+' 근처'+(w?', ':'예요.'):'지금 ')+(w||''):navigator.geolocation&&wxOk?'<button data-wx><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5a6 6 0 0 0-6 6c0 4.4 6 11 6 11s6-6.6 6-11a6 6 0 0 0-6-6Zm0 8.2a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4Z"/></svg>내 위치로 추천받기</button>':'위치를 켜면 동네 메뉴를 보여 줘요.'}
+ e.innerHTML=t?esc(t):town||wx?esc(wxLine())+' '+(town?town.n+' 근처'+(w?', ':'예요.'):'지금 ')+(w||''):navigator.geolocation&&wxOk?'<button data-wx>동네와 날씨 반영하기</button>':'위치를 켜면 동네 메뉴를 보여 줘요.'}
 let wxOk=true,touched=false;
 let locating=false;
 async function weather(auto){if(locating||!navigator.geolocation)return;locating=true;wxNote(auto?'내 위치를 확인하는 중이에요.':'위치를 확인하고 있어요. 날씨를 보려고 대략적인 위치만 보내요.');if(!auto)touched=false;
@@ -495,7 +524,7 @@ async function weather(auto){if(locating||!navigator.geolocation)return;locating
  catch(e){locating=false;if(e&&e.code===1)wxOk=false;return wxNote(auto||!wxOk?'':'위치를 못 찾았어요. 그냥 골라도 돼요.')}
  locating=false;if(mode!=='start')return;
  // 그사이 화면을 만졌으면 간판은 그대로 두고 말만 바꿈
- if(touched||street===CUSTOM){const l=wxLine();if(l&&!touched)$('h1').textContent=l;wxNote()}else{draw(street,null,null,dir);redraw(street);start(street)}
+ if(touched||street===CUSTOM)wxNote();else{draw(street,null,null,dir);redraw(street);start(street)}
  act2(wx&&wx.k==='더위'?'pant':town?'lick':'grin')}
 $('#sub').onclick=e=>{if(e.target.closest('[data-wx]'))weather();else if(e.target.closest('[data-do=mine]'))showMine()};
 /* 고르기: 먹고 싶은 것과 싫은 것을 한 화면에서. 간판을 바꿔 가며 골라도 고른 이름은 남음 */
@@ -504,14 +533,14 @@ let side='yes',base=null;
 function setBase(){base={k:street,m:STREETS[street].m,s:STREETS[street].s,dir}}
 /* 다음 사람에게는 처음 간판을 그대로 보여 줌 */
 function toBase(){if(!base)return;const o=STREETS[base.k];dir=base.dir;if(street===base.k&&o.m===base.m)return setStreet(street);o.m=base.m;o.s=base.s;street=-1;setStreet(base.k)}
-function begin(){mode='pick';run++;side='yes';if(!turn)setBase();picks[turn]=blank();toBase();lock(false);face('open');if(avoid.k.length+avoid.w.length)marks();status()}
+function begin(){mode='pick';loadAbout();run++;side='yes';if(!turn)setBase();picks[turn]=blank();toBase();lock(false);face('open');if(avoid.k.length+avoid.w.length)marks();status()}
 const myBad=n=>avoid.k.length+avoid.w.length>0&&(ROOM||turn===0)&&hits(n,avoid);
 const mark=i=>{const p=picks[turn],n=M[i][0],y=p.yes.has(n),x=p.no.has(n),t=signs[i].querySelector('small');signs[i].classList.toggle('want',y);tag(i);const bad=myBad(n);light(i,!x&&!bad);if(bad){t.textContent='못 먹어요';t.className='by st'}else if(y||x){t.textContent=y?'먹고 싶어요':'싫어요';t.className=y?'st':'by st'}};
 const marks=()=>M.forEach((_,i)=>mark(i));
 function press(i){const p=picks[turn],n=M[i][0];if(myBad(n))return note('못 먹는 것으로 정해 둔 메뉴예요.');if(p.yes.delete(n)||p.no.delete(n)){mark(i);return status()}p[side].add(n);mark(i);side==='yes'?chew():act2('flat');status()}
 function status(){const p=picks[turn],y=p.yes.size,x=p.no.size,l=y>1?likeTags([p]):[],all=M.every(m=>p.yes.has(m[0])),free=street!==CUSTOM;
- say(!ROOM&&people>1?`${turn+1}번 차례`:side==='yes'?'뭐가 당겨요?':'이건 싫다면?',side==='no'?x?'다른 사람에겐 안 보여요.':'싫은 걸 *다 누르세요.* 다른 사람에겐 안 보여요.':l.length?`*${l.join(', ')}* 쪽이 당기는군요.`:y?'더 골라도 돼요.':'먹고 싶은 걸 *다 누르세요.* 여러 개도 돼요.',
- `${free?bar():''}<div class="people seg w" role="radiogroup" aria-label="무엇을 고를지"><button role="radio" data-side="yes" aria-checked="${side==='yes'}">먹고 싶은 것${y?' '+y:''}</button><button role="radio" data-side="no" aria-checked="${side==='no'}">싫은 것${x?' '+x:''}</button></div>${free&&!all?btn('more','메뉴 바꾸기','line'):''}${btn('finish',ROOM||people>1?'다 골랐어요':y+x?'추천받기':'알아서 추천',free&&!all?'':'w')}`);if(y+x&&pd.showModal)$('#sub').insertAdjacentHTML('beforeend',` <button data-do="mine">고른 것 ${y+x}개 보기</button>`)}
+ say((!ROOM&&people>1?`${turn+1}번, `:'')+(side==='yes'?'뭐가 당겨요?':'싫은 건요?'),side==='no'?x?'다른 사람에겐 안 보여요.':'싫은 걸 *다 누르세요.* 다른 사람에겐 안 보여요.':l.length?`*${l.join(', ')}* 쪽이 당기는군요.`:y?'더 골라도 돼요.':'먹고 싶은 걸 *다 누르세요.* 여러 개도 돼요.',
+ `<div class="people seg w" role="radiogroup" aria-label="무엇을 고를지"><button role="radio" data-side="yes" aria-checked="${side==='yes'}">먹고 싶은 것${y?' '+y:''}</button><button role="radio" data-side="no" aria-checked="${side==='no'}">싫은 것${x?' '+x:''}</button></div>${free?bar():''}${free&&!all?btn('more','메뉴 바꾸기','line'):''}${btn('finish',ROOM||people>1?'다 골랐어요':y+x?'추천받기':'알아서 추천',free&&!all?'':'w')}`);if(y+x&&pd.showModal)$('#sub').insertAdjacentHTML('beforeend',` <button data-do="mine">고른 것 ${y+x}개 보기</button>`)}
 function finish(){const p=picks[turn]; if(ROOM){const pl={};[...p.yes].slice(0,NAMES).forEach(n=>{const o=placeOf(n);if(o&&Object.keys(pl).length<4)pl[n]=o});setMe({d:roundNow(),av:avoid,yes:[...p.yes].slice(0,NAMES),no:[...p.no].slice(0,NAMES),pl});return roomView()}
  turn++;
  if(people<2){turn=0;return localReveal()}
@@ -533,7 +562,7 @@ function avNote(){const n=avLeft();$('#adN').textContent=n<12?`남는 메뉴가 
 function openAvoid(){if(!ad.showModal)return;av={k:[...avoid.k]};$('#adW').value=avoid.w.join(', ');$('#adK').innerHTML=AVK.map(k=>`<button data-k="${k}" aria-pressed="${av.k.includes(k)}">${k}</button>`).join('');avNote();ad.showModal()}
 $('#adW').oninput=()=>avNote();
 ad.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){const k=b.dataset.k,on=!av.k.includes(k);av.k=on?[...av.k,k]:av.k.filter(x=>x!==k);b.setAttribute('aria-pressed',on);return avNote()}
- if(b.dataset.do==='ok'){avoid=avNow();avoid.k.length+avoid.w.length?store.set(VKEY,avoid):store.del(VKEY);if(mode==='start'){if(street!==CUSTOM){draw(street,null,null,dir);redraw(street)}start(street)}}ad.close()};
+ if(b.dataset.do==='ok'){avoid=avNow();avoid.k.length+avoid.w.length?store.set(VKEY,avoid):store.del(VKEY);if(mode==='start'){if(street!==CUSTOM){draw(street,null,null,dir);redraw(street)}start(street)}else if(mode==='pick'){const p=picks[turn];for(const n of p.yes)if(hits(n,avoid))p.yes.delete(n);marks();status()}}ad.close()};
 
 /* 추천: 메뉴마다 특징(국물, 매운 것, 나라, 조리법)을 매기고, 고른 것과 얼마나 닮았는지로 점수를 냄.
    싫다고 한 메뉴는 한 명이라도 뺌. 여럿이면 평균과 가장 덜 맞는 사람을 함께 봐서 한 명만 좋아하는 쪽으로 쏠리지 않게 함 */
@@ -548,7 +577,10 @@ const tagName=t=>SHOW[t.slice(1)]||t.slice(1);
 function likeTags(ps,only){const l=ps.flatMap(p=>[...p.yes]),c={};for(const n of l)for(const [t] of tagsOf(n))if(t[0]!=='k')c[t]=(c[t]||0)+1;const need=l.length>1?Math.max(2,l.length*.45):1;
  return[...new Set(Object.keys(c).filter(t=>c[t]>=need&&(!only||only[t])).sort((a,b)=>c[b]*(IDF()[b]||1)-c[a]*(IDF()[a]||1)).map(tagName))].slice(0,2)}
 const AGO={'아까 고름':.35,'어제 고름':.25,'그저께 고름':.12};
-function decide(ps,solo){const bad=n=>ps.some(p=>p.av&&hits(n,p.av));const act=ps.filter(p=>p.yes.size||p.no.size),wants=ps.some(p=>p.yes.size),b=base||{k:street,m:M,dir},wallN=b.m.map(m=>m[0]);
+/* 서로 겹친 쪽: 두 사람 넘게 고른 특징만. 사람 수로 세고, 누가 골랐는지와 싫다고 한 것은 넣지 않음 */
+function shared(ps){const c={};for(const p of ps){const t=new Set;for(const n of p.yes)for(const [k] of tagsOf(n))if(k[0]!=='k'&&k!=='c고기 치킨')t.add(tagName(k));for(const k of t)c[k]=(c[k]||0)+1}
+ const w=k=>c[k]*(IDF()['d'+k]||IDF()['c'+k]||1);return Object.keys(c).filter(k=>c[k]>1).sort((a,b)=>w(b)-w(a)).map(k=>[k,c[k]===ps.length,c[k]/ps.length])}
+function decide(ps,solo){const sh=ps.length>1?shared(ps):[],top=l=>{const a=l.filter(x=>x[1]),u=(a.length?a:l).slice(0,2);return{o:u.map(x=>x[0]),oa:a.length>0}},wn=ps.filter(p=>p.yes.size).length,has1=n=>new Set(tagsOf(n).filter(t=>t[0]!=='c고기 치킨').map(t=>tagName(t[0]))),shN={};for(const x of sh)shN[x[0]]=x[2];const bad=n=>ps.some(p=>p.av&&hits(n,p.av));const act=ps.filter(p=>p.yes.size||p.no.size),wants=ps.some(p=>p.yes.size),b=base||{k:street,m:M,dir},wallN=b.m.map(m=>m[0]);
  let c=new Set([...wallN,...ps.flatMap(p=>[...p.yes])]);if(wants&&b.k!==CUSTOM)for(const m of b.dir?ALLM.filter(DIRS[b.dir]):STREETS[b.k].p)c.add(m.n);
  c=new Set([...c].filter(n=>!bad(n)));if(!c.size)c=new Set(ALLM.map(m=>m.n).filter(n=>!bad(n)));const nos=n=>ps.filter(p=>p.no.has(n)).length;let l=[...c].filter(n=>!nos(n)),back=false;
  if(!l.length){back=true;const m=Math.min(...[...c].map(nos));l=[...c].filter(n=>nos(n)===m)}
@@ -556,15 +588,19 @@ function decide(ps,solo){const bad=n=>ps.some(p=>p.av&&hits(n,p.av));const act=p
  const one=(o,n,v)=>{let x=0;if(o.yes.length)x+=.5*dot(o.my,v)+.5*Math.max(...o.yes.map(y=>dot(y,v)))+(o.p.yes.has(n)?.5:0);if(o.no.length)x-=.3*dot(o.mn,v)+.2*Math.max(...o.no.map(y=>dot(y,v)));return x};
  const W=wants?.3:1,Q=wants?.12:.4;   // 고른 것이 있으면 그것이 먼저고, 없으면 날씨와 누구나 먹는 메뉴로 정함
  const S=l.map(n=>{const v=vec(n),m=BYN.get(n),a=P.map(o=>one(o,n,v)),y=ps.filter(p=>p.yes.has(n)).length;
-  let x=a.length?.7*a.reduce((q,w)=>q+w,0)/a.length+.3*Math.min(...a):0;const f=fits(m);x+=W*(f+.6*timeOf(n))+Q*popOf(n);if(town&&town.m.includes(n))x+=wants?.05:.25;if(!y)x-=AGO[ago(n)]||0;if(!wallN.includes(n)&&!y)x-=.12;x+=Math.random()*(wants?.08:.2);return{n,v,y,x}}).sort((a,b)=>b.x-a.x);
+  let x=a.length?.7*a.reduce((q,w)=>q+w,0)/a.length+.3*Math.min(...a):0;const f=fits(m);x+=W*(f+.6*timeOf(n))+Q*popOf(n);if(town&&town.m.includes(n))x+=wants?.05:.25;if(sh.length&&wn>1){const h=has1(n);let q=0;for(const [k] of sh)if(h.has(k))q=Math.max(q,shN[k]);x+=.3*q}if(!y)x-=AGO[ago(n)]||0;if(!wallN.includes(n)&&!y)x-=.12;x+=Math.random()*(wants?.08:.2);return{n,v,y,x}}).sort((a,b)=>b.x-a.x);
  // 첫 추천은 점수가 가장 높은 것, 그다음은 고르지 않은 것 가운데 닮은 메뉴, 이후는 같은 종류가 이어지지 않게
  const list=[S.shift()];while(list.length<6&&S.length){let i=list.length===1&&wants?S.findIndex(e=>!e.y):-1;if(i<0){let q=-9;S.slice(0,60).forEach((e,j)=>{const z=e.x-.35*Math.max(...list.map(k=>dot(k.v,e.v)))-.15*list.filter(k=>kindOf(k.n)===kindOf(e.n)).length;if(z>q){q=z;i=j}})}list.push(S.splice(i,1)[0])}
- return{k:0,back,list:list.map(e=>({n:e.n,y:e.y,t:e.y?[]:likeTags(ps,e.v),no:ps.some(p=>p.no.size),w:wxTop(e.n)}))}}
+ const hit=n=>{const h=has1(n);return top(sh.filter(x=>h.has(x[0])))},f=hit(list[0].n);
+ return{k:0,back,p:ps.length,ov:wn>1?(f.o.length?f:top(sh)):null,list:list.map(e=>({n:e.n,y:e.y,...hit(e.n),t:e.y?[]:likeTags(ps,e.v),no:ps.some(p=>p.no.size),w:wxTop(e.n)}))}}
 let result=null;
-const current=()=>result&&{...result.list[result.k],back:result.back};
+const current=()=>result&&{...result.list[result.k],back:result.back,p:result.p,none:!!(result.ov&&!result.ov.o.length)};
+/* 겹친 쪽을 한 문장으로 */
+const both=(o,oa,p,q)=>oa?`${p===2?'둘 다':'모두'} ${q}${josa(o.join(', '),q+'을',q+'를')} 골랐어요`:`${q}${o.join(', ')}${q} 쪽이 겹쳤어요`;
 /* 결과: 하나씩 끄고 하나만 남김. 고르지 않은 메뉴를 추천할 때는 남은 간판이 그 메뉴로 돌아감 */
-async function reveal(e,quick){mode='show';const me=++run;let i=M.findIndex(m=>m[0]===e.n),far=i<0;if(far){const l=e.n.length,fit=l<5?[5,8,6,9,10,1,3,7]:l<6?[5,6,8,9]:[0,2,4];i=fit[Math.random()*fit.length|0]}
- if(!quick){toBase();const j=M.findIndex(m=>m[0]===e.n);if(j>=0){i=j;far=false}lock(true);face('open');say(picks.some(p=>p.yes.size)?'고른 것과 맞춰 볼게요':'하나만 남길게요','','');await wait(300);
+async function reveal(e,quick){smallAgain();mode='show';const me=++run;let i=M.findIndex(m=>m[0]===e.n),far=i<0;if(far){const l=e.n.length,fit=l<5?[5,8,6,9,10,1,3,7]:l<6?[5,6,8,9]:[0,2,4];i=fit[Math.random()*fit.length|0]}
+ if(!quick){toBase();const j=M.findIndex(m=>m[0]===e.n);if(j>=0){i=j;far=false}lock(true);face('open');const v=result&&result.ov;
+  v?say(v.o.length?both(v.o,v.oa,result.p,''):'겹치는 게 없네요',v.o.length?'여기에 잘 맞는 메뉴 하나를 찾을게요.':'그래도 서로 가장 가까운 메뉴를 찾을게요.',''):say(picks.some(p=>p.yes.size)?'고른 것과 맞춰 볼게요':'하나만 남길게요','','');await wait(v?900:300);
   for(const k of shuffle(M.map((_,k)=>k).filter(k=>k!==i))){if(me!==run)return false;light(k,false);await wait(110)}await wait(250)}
  else{signs.forEach((s,k)=>{s.classList.remove('win');light(k,false);tag(k)})}
  if(me!==run)return false;if(far){turnSign(i,[e.n,BYN.get(e.n)?.d||'']);await wait(450);if(me!==run)return false}final(e,i);return true}
@@ -592,7 +628,7 @@ function shops(){const {l,n,all}=ndV,w=wider(n),sure=l.filter(x=>x.g>1),of=g=>l.
   return `<li><a href="${x.place_url.replace('http:','https:')}" target="_blank" rel="noopener">${shopIcon(c,n)}<b>${esc(x.place_name)}</b><em>${d>0?far(d):''}</em><span>${esc([kind.replace(/,/g,'·'),x.road_address_name||x.address_name].filter(Boolean).join(', '))}</span></a></li>`};
  $('#ndL').innerHTML=[[3,`${n} 집`],[2,`${w} 집`],[1,(fromOf(n)||[])[1]],[0,`${n} 파는지 확인할 집`]].map(([g,t])=>{const a=shown.filter(x=>x.g===g);return a.length?`<h3>${esc(t)}</h3><ul>${a.map(card).join('')}</ul>`:''}).join('')+(o.length>cutAt?btn('all',`${o.length-cutAt}곳 더 보기`,'line'):'')}
 const far=m=>m<1000?Math.max(10,Math.round(m/10)*10)+'m':(m/1000).toFixed(1)+'km';
-async function nearby(){const me=++ndRun,n=won,spot=near,say2=t=>{if(me===ndRun)$('#ndP').textContent=t},askSpot=t=>{say2(t);if(me===ndRun)$('#ndL').innerHTML=`<form id="ndQ"><input class="box" maxlength="${AMAX}" autocomplete="off" aria-label="식당을 찾을 곳" placeholder="예: 평택역" value="${esc(spot)}"><button class="go">찾기</button></form>`};$('#ndT').textContent=`${n}, 가까운 식당`;$('#ndL').innerHTML='';$('#ndF').innerHTML=btn('shut','닫기','line')+find(n);
+async function nearby(){const me=++ndRun,n=won,spot=near,say2=t=>{if(me===ndRun)$('#ndP').textContent=t},askSpot=t=>{say2(t);if(me===ndRun)$('#ndL').innerHTML=`<form id="ndQ"><input class="box" maxlength="${AMAX}" autocomplete="off" aria-label="식당을 찾을 곳" placeholder="예: 평택역" value="${esc(spot)}"><button class="go">찾기</button></form>`};$('#ndT').textContent=`${n} 먹을 근처 식당`;$('#ndL').innerHTML='';$('#ndF').innerHTML=btn('shut','닫기','line')+find(n);
  say2(spot?`${spot} 근처를 카카오맵에서 찾고 있어요.`:'가까운 곳을 찾으려고 지금 위치를 카카오에 보내요. 저장하지 않아요.');if(!nd.open)nd.showModal();
  try{const m=await loadKk();let c;
   if(spot){const l=await placesOf(m,spot,{size:1});if(!l.length)return askSpot(`“${spot}” 위치를 못 찾았어요. 역이나 동네 이름으로 다시 적어 주세요.`);c=new m.LatLng(l[0].y,l[0].x)}
@@ -604,29 +640,33 @@ async function nearby(){const me=++ndRun,n=won,spot=near,say2=t=>{if(me===ndRun)
   if(!l.length)l=await ask(q=n,10000,S.DISTANCE);
   if(me!==ndRun||!nd.open)return;if(!l.length)return say2('가까운 곳을 못 찾았어요. 아래 지도에서 찾아 보세요.');
   ndV={l:alike(l,n),n,all:false};if(!ndV.l.length)return say2('가까운 곳을 못 찾았어요. 아래 지도에서 찾아 보세요.');shops();nd.scrollTop=0;
-  say2(`${spot?spot:'내 위치'} 근처를 묶음마다 가까운 순으로 보여 줘요.${q!==n?` “${q}”로 찾았어요.`:''} 가게를 누르면 카카오맵에서 사진과 별점, 영업시간을 볼 수 있어요.`)}
+  say2(`${spot?spot:'내 위치'}에서 가까운 순이에요.${q!==n?` “${q}”로 찾았어요.`:''} 가게를 누르면 사진과 별점을 볼 수 있어요.`)}
  catch{say2('지금은 식당을 불러올 수 없어요. 아래 지도에서 찾아 보세요.')}}
 nd.onsubmit=e=>{e.preventDefault();const v=cut($('#ndQ input').value,AMAX);if(!v)return $('#ndQ input').focus();near=v;if(!ROOM)setAt(v);nearby()};
 nd.onclick=e=>{const b=e.target.closest('button');if(e.target===nd||b&&b.dataset.do==='shut')nd.close();else if(b&&b.dataset.do==='all'){const k=$('#ndL').querySelectorAll('li').length;ndV.all=true;shops();$('#ndL').querySelectorAll('li a')[k]?.focus({preventScroll:true})}};nd.addEventListener('close',()=>ndRun++);
 const quote=(e,b)=>`${b?star(e.p):e.p}${e.c?` “${e.c}”`:''}`;
-const why=r=>r.rec?(r.rec.by?`${r.rec.by} 추천: ${quote(r.rec,1)}`:`가 본 집: ${quote(r.rec,1)}`):r.back?'모두 괜찮은 메뉴가 없어서, 반대가 가장 적은 걸로 골랐어요.':r.y>1?`*${r.y}명이* 먹고 싶어 했어요.`:r.y?(ROOM||people>1?'모두가 고른 것과 *가장 잘 맞아요.*':'고른 것 중에 *가장 잘 맞아요.*'):r.t&&r.t.length?`*${r.t.join(', ')}* ${r.w?`쪽이고, ${WXD[r.w]} 많이 찾아요.`:'쪽을 골라서 추천해요.'}`:r.w?`*${WXD[r.w]}* 많이 찾는 메뉴예요.`:r.no&&(ROOM||people>1)?'싫다는 사람이 없는 메뉴예요.':'이제 먹으러 가세요.';
+const why=r=>r.rec?(r.rec.by?`${r.rec.by} 추천: ${quote(r.rec,1)}`:`가 본 집: ${quote(r.rec,1)}`):r.back?'모두 괜찮은 메뉴가 없어서, 반대가 가장 적은 걸로 골랐어요.':r.y>1?(r.y===r.p?`*${r.p===2?'둘 다':'모두'}* 이 메뉴를 골랐어요.`:`*${r.y}명이* 이 메뉴를 골랐어요.`):r.o&&r.o.length?both(r.o,r.oa,r.p,'*')+'.':r.none?'겹친 건 없어서, 서로 고른 것과 *가장 가까운* 메뉴로 정했어요.':r.y?(ROOM||people>1?'모두가 고른 것과 *가장 잘 맞아요.*':'고른 것 중에 *가장 잘 맞아요.*'):r.t&&r.t.length?`*${r.t.join(', ')}* ${r.w?`쪽이고, ${WXD[r.w]} 많이 찾아요.`:'쪽을 골라서 추천해요.'}`:r.w?`*${WXD[r.w]}* 많이 찾는 메뉴예요.`:r.no&&(ROOM||people>1)?'싫다는 사람이 없는 메뉴예요.':'이제 먹으러 가세요.';
 const find=(n,p)=>{const k=(near?near+' ':'')+(p||n),q=esc(k),a=(u,t,c='go')=>`<a class="${c}" href="${u}" target="_blank" rel="noopener" aria-label="${t}에서 ${q} 찾기">${t}</a>`;return `<div class="two w${KAKAO?' sub':''}">${a(mapUrl(k),'카카오맵')}${a('https://map.naver.com/p/search/'+encodeURIComponent(k),'네이버 지도','nv')}</div>`};
 let shownNow=null;
-function final(e,i){mode='end';lock(true);[...lit].forEach(k=>k!==i&&light(k,false));light(i,true);signs[i].classList.add('win');face('wide');won=e.n;rec=e.rec||(placeOf(e.n)?{by:'',...placeOf(e.n)}:null);shownNow=e;near=whereAt();const b=signs[i].getBoundingClientRect();look(b.left+b.width/2,b.top+b.height/2);remember(won);endSay()}
+function final(e,i){mode='end';lock(true);[...lit].forEach(k=>k!==i&&light(k,false));light(i,true);signs[i].classList.add('win');face('wide');won=e.n;rec=e.rec||(placeOf(e.n)?{by:'',...placeOf(e.n)}:null);shownNow=e;near=whereAt();const b=signs[i].getBoundingClientRect();look(b.left+b.width/2,b.top+b.height/2);remember(won);endSay();bigSign(i)}
 /* 결과에는 다음에 할 일만: 식당 찾기, 다른 추천, 보내기. 나머지는 더 보기에 */
-const toEat=(n,p)=>p||!KAKAO||!nd.showModal?find(n,p):btn('nearby','근처 식당 보기','w');
+const toEat=(n,p)=>p||!KAKAO||!nd.showModal?find(n,p):btn('nearby',near?`${esc(near)} 근처 식당 찾기`:'이 메뉴 파는 근처 식당','w');
+/* 메뉴 소개: 어떤 음식인지 한 문장. 결과가 나올 때쯤 받아 두고, 못 받으면 비워 둠 */
+let ABOUT=null;
+const loadAbout=()=>loadAbout.p||(loadAbout.p=fetch('about.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{ABOUT=new Map(t.trim().split('\n').map(l=>l.split(':')));if(mode==='end')intro(won)}).catch(()=>{loadAbout.p=null}));
+function intro(n){if(!ABOUT)return void loadAbout();const d=ABOUT.get(n);if(!d||$('#ab'))return;const e=document.createElement('span');e.id='ab';e.textContent=josa(d,'이에요.','예요.');$('#sub').append(e)}
 const endMany=()=>!(ROOM&&ROOM.role!=='host')&&result&&result.list.length>1;
-function endSay(){const many=endMany();mode='end';
- say(`오늘은 ${won}`,(near&&!rec?`${star(near)} 근처로 찾아 드려요. `:'')+why({...shownNow,rec}),`${toEat(won,rec&&rec.p)}${many?btn('next','다른 추천','line'):''}${btn('share',canCard()?'결과 보내기':sendLabel('결과'),'line'+(many?'':' w'))}${md.showModal?btn('opts','더 보기','line w'):endMore()}`)}
-const endMore=()=>{const guest=ROOM&&ROOM.role!=='host';return `${endMany()&&result.k?btn('prev','이전 추천','line w'):''}${btn('place',rec&&!rec.by?'가 본 집 고치기':'가 본 집 추천','line w')}${KAKAO&&rec&&rec.p&&nd.showModal?btn('nearby','근처 식당 보기','line w'):''}${guest?'':btn(ROOM?'again':'start','다시 고르기','line w')}${rec&&rec.p?'':find(won)}`};
+function endSay(){const many=endMany(),tri=many&&md.showModal&&LOW.matches;mode='end';
+ say(`오늘은 ${won}`,why({...shownNow,rec}),`${toEat(won,rec&&rec.p)}${tri?'<div class="tri w">':''}${many?btn('next','다른 추천','line'):''}${btn('share',canCard()?'결과 보내기':sendLabel('결과'),'line'+(many?'':' w'))}${md.showModal?tri?btn('opts','더 보기','line'):'<button class="quiet w" data-do="opts">더 보기</button>':endMore()}${tri?'</div>':''}`);intro(won)}
+const endMore=()=>{const guest=ROOM&&ROOM.role!=='host';return `${endMany()&&result.k?btn('prev','이전 추천','line w'):''}${btn('place',rec&&!rec.by?'적어 둔 집 고치기':'맛있던 집 적기','line w')}${KAKAO&&rec&&rec.p&&nd.showModal?btn('nearby','근처 식당 보기','line w'):''}${guest?'':btn(ROOM?'again':'start','다시 고르기','line w')}${rec&&rec.p?'':(md.showModal?'<h3 class="w">지도에서 직접 찾기</h3>':'')+find(won)}`};
 /* 아래에서 올라오는 창 하나를 결과의 더 보기와 메뉴 종류에 같이 씀 */
 const md=$('#md');
 function sheet(t,html){$('#mdT').textContent=t;$('#mdL').innerHTML=html;md.showModal();md.scrollTop=0}
 md.onclick=e=>{const b=e.target.closest('button');if(e.target===md||b&&b.dataset.do==='shut')return md.close();if(!b)return;md.close();if(b.dataset.cat){lastDo='kinds';return cat(b.dataset.cat)}lastDo=b.dataset.do;DO[lastDo]()};
 function kinds(){const c=k=>`<button data-cat="${k[0]}" aria-pressed="${k[0]===catNow()}">${k[1]}</button>`,l=catList();
- sheet('메뉴 종류',`<div class="chips">${c(l[0])}</div><h3>당기는 쪽</h3><div class="chips">${l.filter(k=>k[0][0]==='d').map(c).join('')}</div><h3>음식</h3><div class="chips">${l.filter(k=>k[0][0]==='s'&&k[0]!=='s0').map(c).join('')}</div>${mode==='start'?`<h3>빼고 싶은 것</h3><div class="chips"><button data-do="avoid">${avoidName()}</button></div>`:''}`)}
+ sheet('메뉴 종류',`<div class="chips">${c(l[0])}</div><h3>당기는 쪽</h3><div class="chips">${l.filter(k=>k[0][0]==='d').map(c).join('')}</div><h3>음식</h3><div class="chips">${l.filter(k=>k[0][0]==='s'&&k[0]!=='s0').map(c).join('')}</div>${mayAvoid()?`<h3>빼고 싶은 것</h3><div class="chips"><button data-do="avoid">${avoidName()}</button></div>`:''}`)}
 /* 가 본 집: 결과가 나온 뒤에 적음. 이 기기에 남고, 방에서는 같이 고른 사람에게도 보임 */
-function place(){mode='place';const o=placeOf(won);say('가 본 집을 적어 주세요',`${near?star(near)+' 근처에서 ':''}${won} 맛있었던 곳이면 돼요.`,
+function place(){mode='place';const o=placeOf(won);say('맛있던 집을 적어 주세요',`${near?star(near)+' 근처에서 ':''}${won} 먹어 본 곳이면 돼요. 결과와 함께 보내져요.`,
   `<input class="box w" id="plc" maxlength="${PMAX}" autocomplete="off" aria-label="가 본 가게 이름" placeholder="가게 이름" value="${esc(o?o.p:'')}"><input class="box w" id="cmt" maxlength="${CMAX}" autocomplete="off" aria-label="추천 한마디" placeholder="한마디 (안 적어도 돼요)" value="${esc(o?o.c:'')}">`+btn('unplace','안 적을래요','line')+btn('saveplace','다 적었어요'));$('#plc').focus()}
 function saveplace(){const p=cut($('#plc').value,PMAX),c=p?cut($('#cmt').value,CMAX):'';keepPlace(won,p,c);if(p)rec={by:'',p,c};else if(rec&&!rec.by)rec=null;if(ROOM)setMe({my:{rd:roundNow(),n:won,p,c}});endSay()}
 /* 방: 결과가 나온 뒤 누가 가 본 집을 적으면 바로 보여 줌 */
@@ -682,7 +722,7 @@ cd.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const k=b.d
 cd.addEventListener('close',()=>{drawing++;act.querySelector('[data-do=share]')?.focus({preventScroll:true})});
 /* 결과 링크로 들어온 사람 */
 function received(n,p,a){n=n.slice(0,12);near=cut(a,AMAX);p=cut(p,PMAX);draw(0,ALLM.find(m=>m.n===n)||{n,d:'',r:1});street=-1;setStreet(0);mode='end';lock(true);M.forEach((m,i)=>light(i,m[0]===n));face('wide');won=n;
- say(`오늘은 ${n}`,(near&&!p?`${star(near)}에서 만나요. `:'')+(p?`친구 추천: ${star(p)}`:'친구가 보낸 결과예요.'),`${toEat(n,p)}${btn('fresh','나도 골라 보기','line w')}`)}
+ say(`오늘은 ${n}`,(near&&!p?`${star(near)}에서 만나요. `:'')+(p?`친구 추천: ${star(p)}`:'친구가 보낸 결과예요.'),`${toEat(n,p)}${btn('fresh','우리도 정해 보기','line w')}`);intro(n);bigSign(M.findIndex(m=>m[0]===n))}
 function fresh(){history.replaceState(history.state,'',location.pathname);dir='';draw(0);street=-1;start(0)}
 
 /* ---------- 여러 폰으로 같이 고르기 (Supabase Realtime, 서버에 저장하지 않음) ----------
@@ -697,7 +737,8 @@ const nameSet=a=>new Set((Array.isArray(a)?a:[]).slice(0,NAMES).map(x=>cut(x,NMA
 const pickOf=e=>({yes:nameSet(e.yes),no:nameSet(e.no),av:avOf(e.av)});
 const plOf=(e,n)=>{const o=e.pl&&has(e.pl,n)?e.pl[n]:null;return o&&cut(o.p,PMAX)?{p:cut(o.p,PMAX),c:cut(o.c,CMAX)}:null};
 const recOf=r=>r&&cut(r.p,PMAX)?{by:cut(r.by,8),p:cut(r.p,PMAX),c:cut(r.c,CMAX)}:null;
-const resOf=r=>{if(!r||!Array.isArray(r.list))return null;const list=r.list.slice(0,6).map(e=>({n:cut(e&&e.n,NMAX),y:int(e&&e.y,0,MAXP)?e.y:0,t:(Array.isArray(e&&e.t)?e.t:[]).slice(0,2).map(x=>cut(x,6)),no:!!(e&&e.no),w:e&&has(WXD,e.w)?e.w:'',rec:recOf(e&&e.rec)})).filter(e=>e.n);return list.length&&int(r.k,0,list.length-1)?{k:r.k,back:r.back===true,list}:null};
+const ovOf=e=>({o:(Array.isArray(e&&e.o)?e.o:[]).slice(0,2).map(x=>cut(x,6)).filter(Boolean),oa:!!(e&&e.oa)});
+const resOf=r=>{if(!r||!Array.isArray(r.list))return null;const list=r.list.slice(0,6).map(e=>({n:cut(e&&e.n,NMAX),y:int(e&&e.y,0,MAXP)?e.y:0,t:(Array.isArray(e&&e.t)?e.t:[]).slice(0,2).map(x=>cut(x,6)),no:!!(e&&e.no),...ovOf(e),w:e&&has(WXD,e.w)?e.w:'',rec:recOf(e&&e.rec)})).filter(e=>e.n);return list.length&&int(r.k,0,list.length-1)?{k:r.k,back:r.back===true,p:int(r.p,1,MAXP)?r.p:0,ov:r.ov?ovOf(r.ov):null,list}:null};
 const persist=()=>ROOM&&store.set(RKEY,{code:ROOM.code,role:ROOM.role,me:ROOM.me,t:Date.now()});
 function saved(){const o=store.get(RKEY);return o&&o.me&&o.me.id&&/^[A-Z0-9]{5}$/.test(o.code)&&Date.now()-o.t<(o.me.res?30*6e4:3*36e5)?o:null}
 function setMe(p){Object.assign(ROOM.me,p);ROOM.me.v++;persist();try{ROOM.ch&&ROOM.ch.track(ROOM.me)}catch{}}
@@ -746,7 +787,7 @@ function roomView(){
  const cm=JSON.stringify(host.cm);if(ROOM.cm!==cm){ROOM.cm=cm;putMenu(st,cleanMenu(host.cm))}if(mode==='room'&&street!==st){setStreet(st);lock(true)}
  if(!isHost&&!me.in){
   if(guests().length>=MAXP-1)return screen('full',()=>{quiet('room');say('자리가 다 찼어요','한 방에 6명까지 들어올 수 있어요.',btn('quit','따로 고르기','w'))});
-  return screen('join',()=>{street!==st&&setStreet(st);quiet('room');face('open');say(`${josa(hostName(),'이','가')} 불렀어요`,`${whereAt()?star(whereAt())+'에서 만나요. ':''}같이 고를 이름을 적어 주세요.`,nameBox()+btn('enter','들어가기','w'))})}
+  return screen('join',()=>{street!==st&&setStreet(st);quiet('room');face('open');say(`${josa(hostName(),'이','가')} 불렀어요`,`${whereAt()?star(whereAt())+'에서 만나요. ':''}각자 먹고 싶은 걸 고르면 *서로 맞는 메뉴*를 찾아요. 이름만 적어 주세요.`,nameBox()+btn('enter','들어가기','w'))})}
  if(res)return play(res,st);
  if(ROOM.shown)ROOM.shown=0;
  if(me.d===rd){
@@ -756,7 +797,7 @@ function roomView(){
   return screen('wait'+alone,()=>{quiet('room');face('shut');say('다 골랐어요',sub,isHost?btn('invited',sendLabel('초대 링크'),'line')+btn('publish','지금 결과 보기'):'')},sub)}
  if(isHost&&me.go!==rd){const g=guests(),sub=g.length?`${star(g.map(nameOf).join(', '))} 들어왔어요.`:'링크를 보내면 각자 폰에서 고를 수 있어요.';
   return screen('lobby',()=>{quiet('room');face('open');say(rd>1?'한 판 더':'친구를 부르세요',sub,(rd>1?bar()+swapBtn():nameBox())+btn('invited',sendLabel('초대 링크'),'line')+btn('goPick','고르기 시작'))},sub)}
- if(!isHost&&rd>1&&host.go!==rd)return screen('hold',()=>{quiet('room');face('shut');say('한 판 더',`${josa(hostName(),'이','가')} 골목을 고르는 중이에요.`,'')});
+ if(!isHost&&rd>1&&host.go!==rd)return screen('hold',()=>{quiet('room');face('shut');say('한 판 더',`${josa(hostName(),'이','가')} 메뉴를 고르는 중이에요.`,'')});
  screen('pick',()=>{picks=[];turn=0;base=null;dir='';if(!isHost)putMenu(st,cleanMenu(host.cm));setStreet(st);begin()})}
 function publish(){const rd=roundNow();toBase();const g=[ROOM.me,...guests().filter(e=>e.d===rd)],seen={},names=g.map(e=>{let n=nameOf(e),x=n,k=2;while(seen[x])x=n+k++;seen[x]=1;return x});
  const ps=g.map(pickOf),d=decide(ps);for(const e of d.list){const i=g.findIndex(x=>plOf(x,e.n));if(i>=0)e.rec={by:names[i],...plOf(g[i],e.n)}}
@@ -764,7 +805,7 @@ function publish(){const rd=roundNow();toBase();const g=[ROOM.me,...guests().fil
 async function play(res,st){const room=ROOM,r=resOf(res),key=res.rd+'/'+res.k;if(!r)return;if(room.shown===key)return late();if(mode==='place'&&room.shown)return;const quick=typeof room.shown==='string'&&room.shown.split('/')[0]===String(res.rd);room.busy=true;room.key='';room.shown=key;result=r;if(!quick&&street!==st&&!base)setStreet(st);
  await reveal(current(),quick);if(ROOM!==room)return;room.busy=false;
  roomView()}
-const invited=()=>{const n=saveName();if(n&&n!==ROOM.me.name)setMe({name:n});send(`${/^방장$/.test(ROOM.me.name)?'':ROOM.me.name+': '}${ROOM.me.at?ROOM.me.at+'에서 ':'오늘 '}뭐 먹을지 같이 골라요. 먹고 싶은 것과 싫은 것만 누르면 돼요.`,here()+'?room='+ROOM.code,'invited')};
+const invited=()=>{const n=saveName();if(n&&n!==ROOM.me.name)setMe({name:n});send(`${/^방장$/.test(ROOM.me.name)?'':ROOM.me.name+': '}${ROOM.me.at?ROOM.me.at+'에서 ':'오늘 '}뭐 먹을지 같이 정해요. 각자 먹고 싶은 것과 싫은 것만 누르면 서로 맞는 메뉴를 찾아 줘요.`,here()+'?room='+ROOM.code,'invited')};
 async function invite(){const b=act.querySelector('[data-do=invite]');b.disabled=true;b.textContent='방 만드는 중';
  try{await openRoom('host',newCode())}catch{start();note('연결이 안 돼요. 인터넷을 확인하고 다시 눌러 주세요.')}}
 const goPick=()=>{setMe({name:saveName()||ROOM.me.name,go:roundNow()});roomView()};
@@ -816,7 +857,7 @@ for(const d of document.querySelectorAll('dialog'))d.addEventListener('close',so
 document.addEventListener('click',soon);document.addEventListener('keyup',soon);
 
 /* 누르기 */
-const DO={kinds:()=>kinds(),opts:()=>sheet('더 보기',endMore()),edit,more,prev:()=>next(-1),mine:()=>showMine(),avoid:()=>openAvoid(),who:()=>who(),go,quick,next:()=>next(),nearby:()=>nearby(),place,saveplace,unplace:()=>endSay(),begin:()=>{handed=turn;begin()},finish,localReveal,start:()=>start(),invite,invited,goPick,enter,again,publish,quit,share,fresh};
+const DO={kinds:()=>kinds(),opts:()=>sheet('더 보기',endMore()),edit,more,prev:()=>next(-1),mine:()=>showMine(),avoid:()=>openAvoid(),who:()=>group(),solo:()=>solo(),go,quick,next:()=>next(),nearby:()=>nearby(),place,saveplace,unplace:()=>endSay(),begin:()=>{handed=turn;begin()},finish,localReveal,start:()=>start(),invite,invited,goPick,enter,again,publish,quit,share,fresh};
 act.onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.n){people=+b.dataset.n;who(pend);act.querySelector(`[data-n="${people}"]`).focus({preventScroll:true});return}
  if(b.dataset.side){side=b.dataset.side;return status()}
@@ -828,7 +869,7 @@ act.onkeydown=e=>{if(e.target.id==='at'&&e.key==='Enter'&&!e.isComposing){e.prev
  if(e.target.id==='nm'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();if(ROOM.role==='host')e.target.blur();else enter()}};
 wall.onclick=e=>{const s=e.target.closest('.sign');if(!s)return;const i=+s.dataset.i;
  navigator.vibrate&&!calm&&!wall.classList.contains('locked')&&navigator.vibrate(8);
- if(mode==='start'){if(!store.get('nyampick-people'))return who(i);via=quickly=false;handed=0;begin()}else if(mode==='who')go();
+ if(mode==='start'){if(!store.get('nyampick-people')){alone1=false;return who(i)}via=quickly=false;handed=0;begin()}else if(mode==='who')go();
  if(mode==='pick')press(i)};
 /* 키보드: 아무것도 고르지 않은 상태에서도 방향키와 엔터가 먹게 화면 전체에서 받음(사파리는 버튼을 눌러도 초점이 안 감) */
 const primary=()=>act.querySelector('[data-do=nearby]')||act.querySelector('.two .go')||[...act.querySelectorAll('.go:not(.line)')].pop()||act.querySelector('.go');
