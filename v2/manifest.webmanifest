@@ -1,27 +1,27 @@
 {
   "name": "냠픽",
   "short_name": "냠픽",
-  "description": "안 당기는 간판의 불을 끄세요. 끝까지 켜진 집에서 먹습니다.",
+  "description": "안 당기는 간판의 불을 끄세요. 끝까지 켜진 집에서 먹어요.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffd21f",
-  "theme_color": "#36444b",
+  "background_color": "#f7cb2d",
+  "theme_color": "#ccd4d6",
   "lang": "ko",
   "icons": [
     {
-      "src": "icons/icon-192.png?v=4",
+      "src": "icons/icon-192.png?v=6",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icons/icon-512.png?v=4",
+      "src": "icons/icon-512.png?v=6",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png?v=4",
+      "src": "icons/icon-512.png?v=6",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
