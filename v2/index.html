@@ -58,14 +58,14 @@ button{border:0;background:none;cursor:pointer;touch-action:manipulation}
 .sign span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4cqh;flex-direction:column;line-height:1}
 .sign b{font:400 26px/1 var(--f);font:400 min(calc(84cqw/var(--n)*var(--k,1)),calc(52cqh*var(--k,1)))/1 var(--f),var(--f2,sans-serif),'Pretendard Variable','Malgun Gothic',sans-serif;white-space:nowrap}
 .sign small{white-space:nowrap;line-height:1.1;font-size:clamp(13px,10cqmin,30px);font-weight:500;letter-spacing:.02em}
-.sign.want small,.sign.off small.by{font-weight:800}
+.sign.want small,.sign.off small.by{font-weight:800}.sign small.pk{background:var(--fg);color:var(--bg);padding:.28em .5em;margin:-.28em 0;border-radius:3px;letter-spacing:-.01em}
 .seg button{font-size:16px}
 .sign i{display:flex;align-items:center;justify-content:center;gap:clamp(4px,3cqmin,14px);font-style:normal;max-width:96cqw}
 .sign.v i{flex-direction:column;gap:1cqh}
 .sign svg{flex:none;width:clamp(14px,30cqh,104px);height:clamp(14px,30cqh,104px);fill:currentColor;stroke:none}
 .sign.v svg{width:min(38cqw,19cqh);height:min(38cqw,19cqh)}
 /* 좁은 간판은 그림과 이름만. 알릴 것이 있을 때만 그림 자리에 글을 보여 줌 */
-@container (max-width:118px){.sign small:not(.st){display:none}.sign i:has(.st) svg{display:none}}
+@container (max-width:118px){.sign small:not(.st){display:none}.sign i:has(.st) svg{display:none}.sign small.pk{padding:.1em .4em;margin:0}}@container (max-height:74px){.sign small.pk{padding:0 .35em;margin:0;line-height:1.15}.sign i:has(.pk) svg{display:none}}
 .sign svg .l{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}.sign svg .w{stroke-width:6}
 .sign svg .c{fill:none;stroke:var(--bg);stroke-width:2.6;stroke-linecap:round}.sign svg .d{fill:var(--bg)}
 .sign.off svg .c{stroke:var(--off)}.sign.off svg .d{fill:var(--off)}
@@ -207,7 +207,7 @@ h1{text-wrap:balance}@media (orientation:portrait){.first h1{font-size:clamp(23p
 #ndL{margin-bottom:10px}#ndL ul{list-style:none;display:grid;gap:8px;margin-top:8px}#ndL a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:11px 14px;border:2px solid var(--edge);border-radius:4px;color:inherit;text-decoration:none}
 #ndL svg{grid-row:1/3;width:30px;height:30px;fill:currentColor}#ndL svg .l{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}#ndL svg .w{stroke-width:6}
 #ndL b{font-size:18px;font-weight:800;overflow-wrap:anywhere}#ndL em{font-style:normal;font-weight:800;font-size:16px;white-space:nowrap}#ndL span{grid-column:2/-1;font-size:14px;color:var(--soft)}
-#nd{padding-bottom:0;scroll-padding:12px 0 84px}#ndQ{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}#ndQ .go{padding:0 18px}#nd footer{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px;padding:8px 0 max(12px,env(safe-area-inset-bottom));background:var(--panel)}#nd .go{min-height:48px;font-size:16px;padding:0 6px}#nd .two{display:contents}#ndL .go{width:100%;margin-top:10px}#md{padding-bottom:max(16px,env(safe-area-inset-bottom))}#mdL{display:grid;gap:8px;margin-top:12px}#mdL h3{margin-top:8px}#mdL .chips{margin-top:0}#md footer{margin-top:14px;display:grid}#md .go{min-height:48px;font-size:16px}
+#nd{padding-bottom:0;scroll-padding:12px 0 84px}#ndP button{padding:8px 0;margin:-8px 0;font-weight:700;color:var(--text);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}#ndL>.go{width:100%;margin-top:14px}#ndL>p{font-size:15px;line-height:1.45;color:var(--soft);margin-top:6px}#ndQ{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}#ndL #ndQ .go{width:auto;padding:0 18px;min-width:76px;min-height:0;margin:0;align-self:stretch}#nd footer{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px;padding:8px 0 max(12px,env(safe-area-inset-bottom));background:var(--panel)}#nd .go{min-height:48px;font-size:16px;padding:0 6px}#nd .two{display:contents}#ndL .go{width:100%;margin-top:10px}#md{padding-bottom:max(16px,env(safe-area-inset-bottom))}#mdL{display:grid;gap:8px;margin-top:12px}#mdL h3{margin-top:8px}#mdL .chips{margin-top:0}#md footer{margin-top:14px;display:grid}#md .go{min-height:48px;font-size:16px}
 .nv{display:grid;place-items:center;min-height:44px;font-size:15px;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
 #pd::backdrop,#ad::backdrop,#nd::backdrop,#md::backdrop,#cd::backdrop,#ed::backdrop{background:rgba(8,11,13,.7)}
 #ed form{height:100%;display:flex;flex-direction:column}
@@ -504,8 +504,8 @@ function start(k){mode='start';result=null;putMenu(CUSTOM,mine||SAMPLE);run++;tu
 let pend=-1,alone1=false,grp=people>1?people:2;
 function group(){alone1=false;people=grp;who()}
 function solo(){alone1=true;people=1;who()}
-function who(i){mode='who';loadAbout();if(people>1)grp=people;run++;pend=Number.isInteger(i)?i:-1;lock(false);say(alone1?'어디서 먹어요?':'몇 명이 먹어요?',people<2?'당기는 걸 눌러 봐도 되고, 바로 추천받아도 돼요.':'무엇을 골랐는지는 서로 안 보여요.',
- `${alone1?'':`<div class="people w" role="radiogroup" aria-label="같이 먹는 사람">${[1,2,3,4,5,6].map(n=>`<button role="radio" aria-checked="${n===people}" data-n="${n}">${n<2?'혼자':n+'명'}</button>`).join('')}</div>`}<input class="box w" id="at" maxlength="${AMAX}" autocomplete="off" aria-label="만날 곳" placeholder="${people<2?'동네나 역 이름':'어디서 만나요?'} (안 적어도 돼요)" value="${esc(at)}">${people<2?btn('quick','바로 추천','line')+btn('go','골라 보기'):btn('go','폰 하나로<small>돌려 가며 골라요</small>','line two2')+btn('invite','각자 폰으로<small>링크로 불러요</small>','two2')}`)}
+function who(i){mode='who';loadAbout();if(people>1)grp=people;run++;pend=Number.isInteger(i)?i:-1;lock(false);say(alone1?'어떻게 정할까요?':'몇 명이 먹어요?',people<2?'당기는 걸 눌러 봐도 되고, 바로 추천받아도 돼요.':'서로 안 보이니 *눈치 보지 말고* 골라요.',
+ `${alone1?'':`<div class="people w" role="radiogroup" aria-label="같이 먹는 사람">${(pend<0?[2,3,4,5,6]:[1,2,3,4,5,6]).map(n=>`<button role="radio" aria-checked="${n===people}" data-n="${n}">${n<2?'혼자':n+'명'}</button>`).join('')}</div>`}${people<2?btn('quick','바로 추천','line')+btn('go','골라 보기'):btn('go','폰 하나로<small>돌려 가며 골라요</small>','line two2')+btn('invite','각자 폰으로<small>링크로 불러요</small>','two2')}`)}
 function go(){via=true;quickly=false;handed=0;store.set('nyampick-people',people);const i=pend;pend=-1;begin();if(i>=0)signs[i].click()}
 function quick(){quickly=true;via=true;store.set('nyampick-people',1);turn=0;setBase();picks=[blank()];localReveal()}
 const wxPick=()=>{const l=M.map(([n])=>[n,fits(BYN.get(n))]).filter(x=>x[1]>.05).sort((a,b)=>b[1]-a[1]).slice(0,2);return l.length?l[Math.random()*l.length|0][0]:''};
@@ -535,18 +535,18 @@ function setBase(){base={k:street,m:STREETS[street].m,s:STREETS[street].s,dir}}
 function toBase(){if(!base)return;const o=STREETS[base.k];dir=base.dir;if(street===base.k&&o.m===base.m)return setStreet(street);o.m=base.m;o.s=base.s;street=-1;setStreet(base.k)}
 function begin(){mode='pick';loadAbout();run++;side='yes';if(!turn)setBase();picks[turn]=blank();toBase();lock(false);face('open');if(avoid.k.length+avoid.w.length)marks();status()}
 const myBad=n=>avoid.k.length+avoid.w.length>0&&(ROOM||turn===0)&&hits(n,avoid);
-const mark=i=>{const p=picks[turn],n=M[i][0],y=p.yes.has(n),x=p.no.has(n),t=signs[i].querySelector('small');signs[i].classList.toggle('want',y);tag(i);const bad=myBad(n);light(i,!x&&!bad);if(bad){t.textContent='못 먹어요';t.className='by st'}else if(y||x){t.textContent=y?'먹고 싶어요':'싫어요';t.className=y?'st':'by st'}};
+const mark=i=>{const p=picks[turn],n=M[i][0],y=p.yes.has(n),x=p.no.has(n),t=signs[i].querySelector('small');signs[i].classList.toggle('want',y);tag(i);const bad=myBad(n);light(i,!x&&!bad);if(bad){t.textContent='못 먹어요';t.className='by st'}else if(y||x){t.textContent=y?'먹고 싶어요':'싫어요';t.className=y?'st pk':'by st'}};
 const marks=()=>M.forEach((_,i)=>mark(i));
 function press(i){const p=picks[turn],n=M[i][0];if(myBad(n))return note('못 먹는 것으로 정해 둔 메뉴예요.');if(p.yes.delete(n)||p.no.delete(n)){mark(i);return status()}p[side].add(n);mark(i);side==='yes'?chew():act2('flat');status()}
 function status(){const p=picks[turn],y=p.yes.size,x=p.no.size,l=y>1?likeTags([p]):[],all=M.every(m=>p.yes.has(m[0])),free=street!==CUSTOM;
- say((!ROOM&&people>1?`${turn+1}번, `:'')+(side==='yes'?'뭐가 당겨요?':'싫은 건요?'),side==='no'?x?'다른 사람에겐 안 보여요.':'싫은 걸 *다 누르세요.* 다른 사람에겐 안 보여요.':l.length?`*${l.join(', ')}* 쪽이 당기는군요.`:y===1?'하나만 더 고르면 더 잘 맞아요.':y?'더 골라도 돼요.':'먹고 싶은 걸 *다 누르세요.* 여러 개도 돼요.',
+ say((!ROOM&&people>1?`${turn+1}번, `:'')+(side==='yes'?'뭐가 당겨요?':'싫은 건요?'),side==='no'?!ROOM&&people<2?x?'추천에서 뺄게요.':'싫은 걸 *다 누르세요.* 추천에서 뺄게요.':x?'누가 싫다고 했는지는 안 나와요.':'싫은 걸 *다 누르세요.* 누가 골랐는지는 안 나와요.':l.length?`*${l.join(', ')}* 쪽이 당기는군요.`:y===1?'하나만 더 고르면 더 잘 맞아요.':y?'더 골라도 돼요.':'먹고 싶은 걸 *다 누르세요.* 여러 개도 돼요.',
  `<div class="people seg w" role="radiogroup" aria-label="무엇을 고를지"><button role="radio" data-side="yes" aria-checked="${side==='yes'}">먹고 싶은 것${y?' '+y:''}</button><button role="radio" data-side="no" aria-checked="${side==='no'}">싫은 것${x?' '+x:''}</button></div>${free?bar():''}${free&&!all?btn('more','메뉴 바꾸기','line'):''}${btn('finish',ROOM||people>1?'다 골랐어요':y+x?'추천받기':'알아서 추천',free&&!all?'':'w')}`);if(y+x&&pd.showModal)$('#sub').insertAdjacentHTML('beforeend',` <button data-do="mine">고른 것 ${y+x}개 보기</button>`)}
 function finish(){const p=picks[turn]; if(ROOM){const pl={};[...p.yes].slice(0,NAMES).forEach(n=>{const o=placeOf(n);if(o&&Object.keys(pl).length<4)pl[n]=o});setMe({d:roundNow(),av:avoid,yes:[...p.yes].slice(0,NAMES),no:[...p.no].slice(0,NAMES),pl});return roomView()}
  turn++;
  if(people<2){turn=0;return localReveal()}
  if(turn>=people)return ready();
  passTo()}
-function passTo(){mode='pass';toBase();lock(true);face('shut');say(`${turn+1}번에게 넘겨 주세요`,`${turn}번이 고른 것은 안 보여요.`,btn('begin','받았어요','w'))}
+function passTo(){mode='pass';toBase();lock(true);face('shut');say(`${turn+1}번에게 넘겨 주세요`,`${turn}번이 고른 건 안 보여요. 눈치 보지 말고 골라요.`,btn('begin','받았어요','w'))}
 function ready(){mode='pass';toBase();lock(true);face('shut');say('다 골랐어요','이제 다 같이 보세요.',btn('localReveal','결과 보기','w'))}
 function localReveal(){toBase();result=decide(picks.map((p,i)=>i?p:{...p,av:avoid}),people<2);if(people<2)for(const e of result.list){const o=placeOf(e.n);if(o)e.rec={by:'',...o}}return reveal(current())}
 
@@ -638,7 +638,11 @@ function shops(){const {l,n,all}=ndV,w=wider(n),sure=l.filter(x=>x.g>1),of=g=>l.
   return `<li><a href="${x.place_url.replace('http:','https:')}" target="_blank" rel="noopener">${shopIcon(c,n)}<b>${esc(x.place_name)}</b><em>${d>0?far(d):''}</em><span>${esc([kind.replace(/,/g,'·'),x.road_address_name||x.address_name].filter(Boolean).join(', '))}</span></a></li>`};
  $('#ndL').innerHTML=[[3,`${n} 집`],[2,`${w} 집`],[1,(fromOf(n)||[])[1]],[0,`${n} 파는지 확인할 집`]].map(([g,t])=>{const a=shown.filter(x=>x.g===g);return a.length?`<h3>${esc(t)}</h3><ul>${a.map(card).join('')}</ul>`:''}).join('')+(o.length>cutAt?btn('all',`${o.length-cutAt}곳 더 보기`,'line'):'')}
 const far=m=>m<1000?Math.max(10,Math.round(m/10)*10)+'m':(m/1000).toFixed(1)+'km';
-async function nearby(){const me=++ndRun,n=won,spot=near,say2=t=>{if(me===ndRun)$('#ndP').textContent=t},askSpot=t=>{say2(t);if(me===ndRun)$('#ndL').innerHTML=`<form id="ndQ"><input class="box" maxlength="${AMAX}" autocomplete="off" aria-label="식당을 찾을 곳" placeholder="예: 평택역" value="${esc(spot)}"><button class="go">찾기</button></form>`};$('#ndT').textContent=`${n} 먹을 근처 식당`;$('#ndL').innerHTML='';$('#ndF').innerHTML=btn('shut','닫기','line')+find(n);
+/* 어디 근처에서 찾을지: 적어 둔 곳이 있으면 그곳, 이번에 위치를 쓴 사람은 내 위치, 아니면 먼저 물음. 방에서는 방장이 적은 곳을 친구에게도 알림 */
+const moved=v=>{near=v;if(!ROOM||ROOM.role==='host'){setAt(v);if(ROOM&&ROOM.me.at!==at)setMe({at})}const b=act.querySelector('[data-do=nearby]');if(b&&mode==='end')b.innerHTML=nearLabel()};
+const nearLabel=()=>near?`${esc(near)} 근처 식당 찾기`:'이 메뉴 파는 근처 식당';
+async function nearby(how){if(!near&&!how&&ROOM)near=whereAt();const me=++ndRun,n=won,spot=how==='me'?'':near,say2=(t,again)=>{if(me!==ndRun)return;$('#ndP').innerHTML=esc(t)+(again?' <button data-do="where">다른 곳에서 찾기</button>':'')},askSpot=(t,mine)=>{say2(t);if(me===ndRun)$('#ndL').innerHTML=`${mine?btn('here','내 위치 근처')+'<p>누르면 지금 위치를 카카오에 보내 찾아요. 저장하지 않아요.</p>':''}<form id="ndQ"><input class="box" maxlength="${AMAX}" autocomplete="off" aria-label="식당을 찾을 곳" placeholder="역이나 동네 (예: 평택역)" value="${esc(spot)}"><button class="go${mine?' line':''}">찾기</button></form>`};$('#ndT').textContent=`${n} 먹을 근처 식당`;$('#ndL').innerHTML='';$('#ndF').innerHTML=btn('shut','닫기','line')+find(n);
+ if(how==='ask'||!how&&!spot&&!town){askSpot('어디 근처에서 찾을까요?',!!navigator.geolocation);if(!nd.open)nd.showModal();if(how)(nd.querySelector('[data-do=here]')||$('#ndQ input')).focus();return}
  say2(spot?`${spot} 근처를 카카오맵에서 찾고 있어요.`:'가까운 곳을 찾으려고 지금 위치를 카카오에 보내요. 저장하지 않아요.');if(!nd.open)nd.showModal();
  try{const m=await loadKk();let c;
   if(spot){const l=await placesOf(m,spot,{size:1});if(!l.length)return askSpot(`“${spot}” 위치를 못 찾았어요. 역이나 동네 이름으로 다시 적어 주세요.`);c=new m.LatLng(l[0].y,l[0].x)}
@@ -648,19 +652,19 @@ async function nearby(){const me=++ndRun,n=won,spot=near,say2=t=>{if(me===ndRun)
   const S=m.services.SortBy,ask=(q,r,by)=>placesOf(m,q,{location:c,radius:r,size:15,sort:by,category_group_code:'FD6'}),w=wider(n);let q=n,l=(await Promise.all([ask(n,2000,S.ACCURACY),ask(n,2000,S.DISTANCE)])).flat();
   if(w&&w!==n&&alike(l,n).filter(x=>x.g>1).length<3){const more=await ask(w,2000,S.ACCURACY).catch(()=>[]);if(!l.length&&more.length)q=w;l=l.concat(more)}
   if(!l.length)l=await ask(q=n,10000,S.DISTANCE);
-  if(me!==ndRun||!nd.open)return;if(!l.length)return say2('가까운 곳을 못 찾았어요. 아래 지도에서 찾아 보세요.');
-  ndV={l:alike(l,n),n,all:false};if(!ndV.l.length)return say2('가까운 곳을 못 찾았어요. 아래 지도에서 찾아 보세요.');shops();nd.scrollTop=0;
-  say2(`${spot?spot:'내 위치'}에서 가까운 순이에요.${q!==n?` “${q}”로 찾았어요.`:''} 가게를 누르면 사진과 별점을 볼 수 있어요.`)}
+  if(me!==ndRun||!nd.open)return;if(!l.length)return say2('가까운 곳을 못 찾았어요. 아래 지도에서 찾아 보세요.',1);
+  ndV={l:alike(l,n),n,all:false};if(!ndV.l.length)return say2('가까운 곳을 못 찾았어요. 아래 지도에서 찾아 보세요.',1);shops();nd.scrollTop=0;
+  say2(`${spot?spot:'내 위치'}에서 가까운 순이에요.${q!==n?` “${q}”로 찾았어요.`:''} 가게를 누르면 사진과 별점을 볼 수 있어요.`,1)}
  catch{say2('지금은 식당을 불러올 수 없어요. 아래 지도에서 찾아 보세요.')}}
-nd.onsubmit=e=>{e.preventDefault();const v=cut($('#ndQ input').value,AMAX);if(!v)return $('#ndQ input').focus();near=v;if(!ROOM)setAt(v);nearby()};
-nd.onclick=e=>{const b=e.target.closest('button');if(e.target===nd||b&&b.dataset.do==='shut')nd.close();else if(b&&b.dataset.do==='all'){const k=$('#ndL').querySelectorAll('li').length;ndV.all=true;shops();$('#ndL').querySelectorAll('li a')[k]?.focus({preventScroll:true})}};nd.addEventListener('close',()=>ndRun++);
+nd.onsubmit=e=>{e.preventDefault();const v=cut($('#ndQ input').value,AMAX);if(!v)return $('#ndQ input').focus();moved(v);nearby()};
+nd.onclick=e=>{const b=e.target.closest('button');if(e.target===nd||b&&b.dataset.do==='shut')nd.close();else if(b&&b.dataset.do==='where')nearby('ask');else if(b&&b.dataset.do==='here'){moved('');nearby('me')}else if(b&&b.dataset.do==='all'){const k=$('#ndL').querySelectorAll('li').length;ndV.all=true;shops();$('#ndL').querySelectorAll('li a')[k]?.focus({preventScroll:true})}};nd.addEventListener('close',()=>ndRun++);
 const quote=(e,b)=>`${b?star(e.p):e.p}${e.c?` “${e.c}”`:''}`;
 const why=r=>r.rec?(r.rec.by?`${r.rec.by} 추천: ${quote(r.rec,1)}`:`가 본 집: ${quote(r.rec,1)}`):r.back?'모두 괜찮은 메뉴가 없어서, 반대가 가장 적은 걸로 골랐어요.':r.y>1?(r.y===r.p?`*${r.p===2?'둘 다':'모두'}* 이 메뉴를 골랐어요.`:`*${r.y}명이* 이 메뉴를 골랐어요.`):r.o&&r.o.length?both(r.o,r.oa,r.p,'*')+'.':r.none?'겹친 건 없어서, 서로 고른 것과 *가장 가까운* 메뉴로 정했어요.':r.y?(ROOM||people>1?'모두가 고른 것과 *가장 잘 맞아요.*':'고른 것 중에 *가장 잘 맞아요.*'):r.t&&r.t.length?`*${r.t.join(', ')}* ${r.w?`쪽이고, ${WXD[r.w]} 많이 찾아요.`:'쪽을 골라서 추천해요.'}`:r.w?`*${WXD[r.w]}* 많이 찾는 메뉴예요.`:r.no&&(ROOM||people>1)?'싫다는 사람이 없는 메뉴예요.':'이제 먹으러 가세요.';
 const find=(n,p)=>{const k=(near?near+' ':'')+(p||n),q=esc(k),a=(u,t,c='go')=>`<a class="${c}" href="${u}" target="_blank" rel="noopener" aria-label="${t}에서 ${q} 찾기">${t}</a>`;return `<div class="two w${KAKAO?' sub':''}">${a(mapUrl(k),'카카오맵')}${a('https://map.naver.com/p/search/'+encodeURIComponent(k),'네이버 지도','nv')}</div>`};
 let shownNow=null;
 function final(e,i){mode='end';lock(true);[...lit].forEach(k=>k!==i&&light(k,false));light(i,true);signs[i].classList.add('win');face('wide');won=e.n;rec=e.rec||(placeOf(e.n)?{by:'',...placeOf(e.n)}:null);shownNow=e;near=whereAt();const b=signs[i].getBoundingClientRect();look(b.left+b.width/2,b.top+b.height/2);remember(won);endSay();bigSign(i)}
 /* 결과에는 다음에 할 일만: 식당 찾기, 다른 추천, 보내기. 나머지는 더 보기에 */
-const toEat=(n,p)=>p||!KAKAO||!nd.showModal?find(n,p):btn('nearby',near?`${esc(near)} 근처 식당 찾기`:'이 메뉴 파는 근처 식당','w');
+const toEat=(n,p)=>p||!KAKAO||!nd.showModal?find(n,p):btn('nearby',nearLabel(),'w');
 /* 메뉴 소개: 어떤 음식인지 한 문장. 결과가 나올 때쯤 받아 두고, 못 받으면 비워 둠 */
 let ABOUT=null;
 const loadAbout=()=>loadAbout.p||(loadAbout.p=fetch('about.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{ABOUT=new Map(t.trim().split('\n').map(l=>l.split(':')));if(mode==='end')intro(won)}).catch(()=>{loadAbout.p=null}));
@@ -797,7 +801,7 @@ function roomView(){
  const cm=JSON.stringify(host.cm);if(ROOM.cm!==cm){ROOM.cm=cm;putMenu(st,cleanMenu(host.cm))}if(mode==='room'&&street!==st){setStreet(st);lock(true)}
  if(!isHost&&!me.in){
   if(guests().length>=MAXP-1)return screen('full',()=>{quiet('room');say('자리가 다 찼어요','한 방에 6명까지 들어올 수 있어요.',btn('quit','따로 고르기','w'))});
-  return screen('join',()=>{street!==st&&setStreet(st);quiet('room');face('open');say(`${josa(hostName(),'이','가')} 불렀어요`,`${whereAt()?star(whereAt())+'에서 만나요. ':''}각자 먹고 싶은 걸 고르면 *서로 맞는 메뉴*를 찾아요. 이름만 적어 주세요.`,nameBox()+btn('enter','들어가기','w'))})}
+  return screen('join',()=>{street!==st&&setStreet(st);quiet('room');face('open');say(`${josa(hostName(),'이','가')} 불렀어요`,`${whereAt()?star(whereAt())+'에서 만나요. ':''}고른 건 서로 안 보이니 편하게 골라요. *서로 맞는 메뉴*를 찾아 드려요.`,nameBox()+btn('enter','들어가기','w'))})}
  if(res)return play(res,st);
  if(ROOM.shown)ROOM.shown=0;
  if(me.d===rd){
@@ -873,9 +877,7 @@ act.onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.side){side=b.dataset.side;return status()}
  if(b.dataset.cat){cat(b.dataset.cat);if(e.detail===0)act.querySelector(`[data-cat="${b.dataset.cat}"]`)?.focus();return}
  lastDo=b.dataset.do;DO[lastDo]()};
-act.oninput=e=>{if(e.target.id==='at')setAt(e.target.value)};
-act.onkeydown=e=>{if(e.target.id==='at'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();primary()?.focus();return}
- if((e.target.id==='plc'||e.target.id==='cmt')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.id==='plc'?$('#cmt').focus():saveplace();return}
+act.onkeydown=e=>{if((e.target.id==='plc'||e.target.id==='cmt')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.id==='plc'?$('#cmt').focus():saveplace();return}
  if(e.target.id==='nm'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();if(ROOM.role==='host')e.target.blur();else enter()}};
 wall.onclick=e=>{const s=e.target.closest('.sign');if(!s)return;const i=+s.dataset.i;
  navigator.vibrate&&!calm&&!wall.classList.contains('locked')&&navigator.vibrate(8);
